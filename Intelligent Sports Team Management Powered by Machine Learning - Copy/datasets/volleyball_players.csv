@@ -1,0 +1,13 @@
+Player_ID,Player_Name,Country,Age,Position,Matches,Attack_Points,Attack_Accuracy,Aces,Blocks,Digs,Assists,Fitness_Score,Recent_Form,Injury_Count,Performance_Score
+VB001,Guru Prasanth S. V.,India,26,Opposite,18,214,61,18,24,76,21,91,89,1,90
+VB002,Amit Gulia,India,28,Outside Hitter,19,198,59,21,28,82,18,92,88,1,89
+VB003,Erin Varghese,India,28,Outside Hitter,17,176,57,16,22,71,15,88,84,2,86
+VB004,Muthusamy Appavu,India,29,Setter,20,82,63,12,19,68,241,94,91,0,92
+VB005,Ammarambath Shameemudheen,India,30,Middle Blocker,18,165,64,14,51,59,11,90,87,1,91
+VB006,Vinit Kumar,India,35,Opposite,19,207,60,17,32,73,16,89,86,2,88
+VB007,Nihal Jadav,India,22,Outside Hitter,16,181,58,20,25,88,14,95,93,0,92
+VB008,K R Rupesh,India,30,Outside Hitter,18,189,60,19,29,79,17,91,89,1,90
+VB009,Ashwal Rai,India,33,Middle Blocker,20,173,65,15,57,61,9,93,90,1,92
+VB010,Mallireddy Sai Shabarish,India,29,Middle Blocker,19,168,62,13,48,64,10,92,88,1,90
+VB011,Mohan Ukkrapandian,India,40,Setter,17,71,61,10,17,66,218,86,82,2,84
+VB012,Hari Prasad B. S.,India,28,Libero,20,12,45,8,9,157,35,94,91,0,91

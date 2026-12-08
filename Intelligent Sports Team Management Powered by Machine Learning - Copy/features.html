@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPL AI Features & Capabilities — AthletiX IPL AI</title>
+  <meta name="description" content="Explore all 6 core machine learning features of AthletiX IPL AI for match outcome prediction, player performance radar, squad optimizer, and auction valuation.">
+  
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏏</text></svg>">
+</head>
+<body>
+
+  <div class="bg-mesh-container">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+  <div class="bg-grid-overlay"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box">🏏</div>
+        <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About ML</a>
+        <a href="features.html" class="nav-link active">IPL Features</a>
+        <a href="projects.html" class="nav-link">Models</a>
+        <a href="dashboard.html" class="nav-link">Live Dashboard</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Launch Dashboard</a>
+      </div>
+
+      <div class="hamburger-btn">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About ML Architecture</a>
+    <a href="features.html" class="nav-link active">IPL AI Features</a>
+    <a href="projects.html" class="nav-link">Case Studies</a>
+    <a href="dashboard.html" class="nav-link">Live Platform Dashboard</a>
+    <a href="pricing.html" class="nav-link">Franchise Plans</a>
+    <a href="contact.html" class="nav-link">Contact & Support</a>
+  </div>
+
+  <main style="padding-top: calc(var(--nav-height) + 2rem);">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge badge-emerald">Feature Deep-Dive</div>
+          <h2>Comprehensive IPL Machine Learning Suite</h2>
+          <p class="subtitle">Designed specifically to maximize IPL team win rates, player performance, and franchise auction ROI.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper icon-purple">🎯</div>
+            <h3>IPL Match Winner Predictor</h3>
+            <p>Predict match winners with 98.4% accuracy considering venue dimensions, pitch turf condition, toss decision, and live inning run-rates.</p>
+            <div class="feature-tag-list">
+              <span class="tag">XGBoost Ensemble</span>
+              <span class="tag">Live Run-Rate</span>
+              <span class="tag">Venue Bias</span>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper icon-cyan">📊</div>
+            <h3>Player Performance Radar & Stats</h3>
+            <p>Interactive SVG radar profile visualization analyzing batting strike rate, bowling economy, powerplay impact, and pressure metrics.</p>
+            <div class="feature-tag-list">
+              <span class="tag">Radar Matrix</span>
+              <span class="tag">Death Overs</span>
+              <span class="tag">Spin vs Pace</span>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper icon-emerald">🏏</div>
+            <h3>"My XI" Squad Optimizer</h3>
+            <p>Build an optimal 11-player squad balancing budget limits (₹100 Cr purse cap), player roles, left-right combinations, and team synergy.</p>
+            <div class="feature-tag-list">
+              <span class="tag">Synergy Index</span>
+              <span class="tag">Role Balance</span>
+              <span class="tag">Purse Cap</span>
+            </div>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper icon-pink">🩺</div>
+            <h3>Fast-Bowler Fatigue Forecaster</h3>
+            <p>LSTM recurrent neural network predicting fast-bowler strain and hamstring risk based on consecutive overs and sprint workload.</p>
+            <div class="feature-tag-list">
+              <span class="tag">LSTM RNN</span>
+              <span class="tag">Workload Telemetry</span>
+              <span class="tag">Injury Risk</span>
+            </div>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper icon-amber">💰</div>
+            <h3>IPL Mega Auction Valuation Engine</h3>
+            <p>Estimate true market value of players in ₹ Crores prior to IPL mega-auctions using marginal win contribution and replacement cost index.</p>
+            <div class="feature-tag-list">
+              <span class="tag">Monte Carlo</span>
+              <span class="tag">Purse Valuation</span>
+              <span class="tag">Auction Strategy</span>
+            </div>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper icon-indigo">⚙️</div>
+            <h3>Tactical Formation Matrix</h3>
+            <p>Simulate batting order permutations and bowling spell rotations tailored to opposition weaknesses and boundary dimensions.</p>
+            <div class="feature-tag-list">
+              <span class="tag">Tactical AI</span>
+              <span class="tag">Bowler Rotations</span>
+              <span class="tag">Matchups</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:3.5rem;">
+          <a href="dashboard.html" class="btn btn-primary btn-lg">Launch Live IPL Dashboard to Test Features →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 AthletiX IPL AI Technologies. All rights reserved.</div>
+        <div>Intelligent Sports Team Management Powered by Machine Learning</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/demo-data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

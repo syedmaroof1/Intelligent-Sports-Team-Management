@@ -1,0 +1,19 @@
+Player_ID,Player_Name,Country,Age,Role,Matches,Runs,Batting_Average,Strike_Rate,Fifties,Centuries,Wickets,Economy,Bowling_Average,Catches,Fitness_Score,Recent_Form,Injury_Count,Performance_Score
+CR001,Rohit Sharma,India,39,Batsman,20,782,43.44,141.2,7,2,0,0,0,12,88,90,1,91
+CR002,Virat Kohli,India,37,Batsman,21,846,47.00,138.6,8,2,0,0,0,15,91,92,1,94
+CR003,Shubman Gill,India,27,Batsman,22,875,45.12,139.8,8,2,0,0,0,13,93,91,0,93
+CR004,KL Rahul,India,34,Wicketkeeper-Batsman,19,701,43.81,136.4,6,1,0,0,0,27,87,86,2,88
+CR005,Suryakumar Yadav,India,36,Batsman,21,768,40.42,169.1,6,2,0,0,0,14,90,89,1,92
+CR006,Rishabh Pant,India,29,Wicketkeeper-Batsman,20,654,38.47,151.3,5,1,0,0,0,31,89,88,1,90
+CR007,Hardik Pandya,India,33,All-Rounder,20,512,32.00,145.8,3,0,18,8.12,24.3,19,86,84,2,87
+CR008,Ravindra Jadeja,India,37,All-Rounder,21,493,35.21,132.5,3,0,24,7.21,22.1,18,90,88,1,91
+CR009,Jasprit Bumrah,India,32,Bowler,18,34,8.50,102.0,0,0,31,6.78,17.4,7,94,93,1,94
+CR010,Mohammed Siraj,India,32,Bowler,20,29,7.25,96.7,0,0,27,7.32,22.7,8,91,86,1,88
+CR011,Kuldeep Yadav,India,31,Bowler,19,41,10.25,108.4,0,0,25,6.91,20.2,9,89,90,1,90
+CR012,Arshdeep Singh,India,27,Bowler,21,26,8.67,118.2,0,0,29,7.58,21.5,6,92,89,0,91
+CR013,Shreyas Iyer,India,31,Batsman,20,721,42.41,137.1,6,1,0,0,0,16,90,87,1,89
+CR014,Yashasvi Jaiswal,India,24,Batsman,19,758,44.59,145.5,7,1,0,0,0,10,94,92,0,93
+CR015,Sanju Samson,India,31,Wicketkeeper-Batsman,18,611,40.73,152.7,5,1,0,0,0,24,88,90,1,89
+CR016,Axar Patel,India,32,All-Rounder,20,398,33.17,128.6,2,0,21,6.87,23.1,17,92,87,1,89
+CR017,Washington Sundar,India,26,All-Rounder,17,291,29.10,126.3,1,0,16,6.54,24.8,12,90,85,1,86
+CR018,Varun Chakravarthy,India,35,Bowler,19,18,6.00,90.0,0,0,26,6.72,19.6,5,87,88,2,88

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live IPL Management Dashboard — AthletiX IPL AI</title>
+  <meta name="description" content="Live interactive IPL machine learning dashboard: AI Match Outcome Predictor, Player Radar Stats, and Franchise Leaderboard.">
+  
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+
+  <div class="bg-mesh-container">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+  <div class="bg-grid-overlay"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Sticky Glass Header Navigation -->
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box">⚡</div>
+        <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="winners.html" class="nav-link">IPL Winners</a>
+        <a href="teams.html" class="nav-link">Franchises</a>
+        <a href="performance.html" class="nav-link">Performance</a>
+        <a href="player-history.html" class="nav-link">Player History</a>
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="about.html" class="nav-link">About ML</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="badge badge-emerald">
+          <span class="badge-pulse-dot"></span>
+          <span>ML Models Online</span>
+        </div>
+      </div>
+
+      <div class="hamburger-btn">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer Overlay -->
+  <div class="mobile-menu-overlay">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="winners.html" class="nav-link">IPL Trophy History</a>
+    <a href="teams.html" class="nav-link">Franchises</a>
+    <a href="performance.html" class="nav-link">Performance Analytics</a>
+    <a href="player-history.html" class="nav-link">Player Career History</a>
+    <a href="dashboard.html" class="nav-link active">Live Platform Dashboard</a>
+    <a href="about.html" class="nav-link">About ML Architecture</a>
+  </div>
+
+  <main style="padding-top: calc(var(--nav-height) + 1.5rem);">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge badge-emerald">
+            <span class="badge-pulse-dot"></span>
+            <span>Interactive Machine Learning Dashboard</span>
+          </div>
+          <h2>Live IPL Management Dashboard</h2>
+          <p class="subtitle">Simulate IPL T20 match outcomes, inspect player performance radar profiles, and track franchise leaderboards.</p>
+        </div>
+
+        <div class="platform-demo-container">
+          <!-- Sidebar Tabs -->
+          <div class="demo-sidebar">
+            <button class="demo-tab-btn active" data-tab-panel="panel-match-predictor">
+              <span class="tab-icon">⚡</span>
+              <span>Match Predictor</span>
+            </button>
+            <button class="demo-tab-btn" data-tab-panel="panel-player-radar">
+              <span class="tab-icon">📊</span>
+              <span>Player Radar & Stats</span>
+            </button>
+            <button class="demo-tab-btn" data-tab-panel="panel-leaderboard">
+              <span class="tab-icon">🏆</span>
+              <span>Franchise Leaderboard</span>
+            </button>
+          </div>
+
+          <!-- Content Panels Container -->
+          <div class="glass-card demo-content-panel" style="padding:2rem;">
+            
+            <!-- SUBPANEL 1: MATCH PREDICTOR -->
+            <div id="panel-match-predictor" class="demo-subpanel active">
+              <h3 style="font-size:1.4rem; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.5rem;">
+                <span>⚡ AI Match Outcome Simulator</span>
+              </h3>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+                <div>
+                  <label style="font-size:0.85rem; color:var(--text-muted); display:block; margin-bottom:0.4rem;">Select Team A</label>
+                  <select id="select-team-a" style="width:100%; padding:0.75rem; background:rgba(255,255,255,0.05); border:1px solid var(--border-glass); border-radius:var(--radius-md); color:#fff; font-weight:600;">
+                    <!-- Populated via JS -->
+                  </select>
+                </div>
+
+                <div>
+                  <label style="font-size:0.85rem; color:var(--text-muted); display:block; margin-bottom:0.4rem;">Select Team B</label>
+                  <select id="select-team-b" style="width:100%; padding:0.75rem; background:rgba(255,255,255,0.05); border:1px solid var(--border-glass); border-radius:var(--radius-md); color:#fff; font-weight:600;">
+                    <!-- Populated via JS -->
+                  </select>
+                </div>
+
+                <div>
+                  <label style="font-size:0.85rem; color:var(--text-muted); display:block; margin-bottom:0.4rem;">Select Stadium Venue</label>
+                  <select id="select-venue" style="width:100%; padding:0.75rem; background:rgba(255,255,255,0.05); border:1px solid var(--border-glass); border-radius:var(--radius-md); color:#fff; font-weight:600;">
+                    <!-- Populated via JS -->
+                  </select>
+                </div>
+              </div>
+
+              <button id="btn-run-simulation" class="btn btn-primary btn-lg" style="width:100%; margin-bottom:2rem;">
+                ⚡ Run AI Match Simulation
+              </button>
+
+              <!-- Simulation Output Box -->
+              <div id="sim-result-box" style="display:none; background:rgba(255,255,255,0.02); padding:1.75rem; border-radius:var(--radius-lg); border:1px solid var(--border-neon-glow);">
+                <div style="text-align:center; font-size:0.85rem; font-family:var(--font-mono); color:var(--accent-emerald-light); margin-bottom:1rem;">MODEL INFERENCE RESULTS</div>
+                
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                  <div>
+                    <div id="sim-team-a-name" style="font-size:1.3rem; font-weight:800; color:#f59e0b;">Chennai Super Kings</div>
+                    <div id="sim-prob-a" style="font-size:2.2rem; font-weight:900; color:#ffffff;">64%</div>
+                  </div>
+                  <div style="font-size:1.2rem; font-weight:800; color:var(--text-subtle);">VS</div>
+                  <div style="text-align:right;">
+                    <div id="sim-team-b-name" style="font-size:1.3rem; font-weight:800; color:#38bdf8;">Mumbai Indians</div>
+                    <div id="sim-prob-b" style="font-size:2.2rem; font-weight:900; color:#ffffff;">36%</div>
+                  </div>
+                </div>
+
+                <div class="win-bar-track" style="height:18px; margin-bottom:1.5rem;">
+                  <div id="sim-bar-a" class="win-bar-fill-a" style="width:64%;"></div>
+                  <div id="sim-bar-b" class="win-bar-fill-b" style="width:36%;"></div>
+                </div>
+
+                <div style="background:rgba(15,23,42,0.8); padding:1.25rem; border-radius:var(--radius-md); border:1px solid rgba(255,255,255,0.08);">
+                  <div style="font-weight:700; font-size:0.95rem; margin-bottom:0.5rem; color:var(--primary-indigo-light);">SHAP Feature Attribution Drivers:</div>
+                  <ul style="font-size:0.88rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.4rem;">
+                    <li>• Pitch condition alignment (+14.2% advantage to Team A)</li>
+                    <li>• Middle-order death overs partnership stability (+8.5% win boost)</li>
+                    <li>• Head-to-head win ratio in past 5 IPL seasons (+5.1% boost)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUBPANEL 2: PLAYER RADAR & PROFILE -->
+            <div id="panel-player-radar" class="demo-subpanel">
+              <h3 style="font-size:1.4rem; margin-bottom:1.5rem;">📊 Player Radar & Biometric Performance Profile</h3>
+
+              <div style="margin-bottom:1.5rem;">
+                <label style="font-size:0.85rem; color:var(--text-muted); display:block; margin-bottom:0.4rem;">Select Player Profile</label>
+                <select id="profile-player-select" style="width:100%; padding:0.85rem; background:rgba(255,255,255,0.05); border:1px solid var(--border-glass); border-radius:var(--radius-md); color:#fff; font-weight:600;">
+                  <!-- Dynamically populated -->
+                </select>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center;">
+                <div style="background:rgba(255,255,255,0.02); padding:1.75rem; border-radius:var(--radius-lg); border:1px solid var(--border-glass); text-align:center;">
+                  <div id="radar-player-name" style="font-size:1.6rem; font-weight:800; color:#fff;">Virat Kohli</div>
+                  <div id="radar-player-role" style="font-size:0.9rem; color:var(--accent-cyan-light); margin-bottom:1.5rem;">RCB • Batter</div>
+
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; text-align:left;">
+                    <div style="background:rgba(255,255,255,0.03); padding:0.85rem; border-radius:var(--radius-md);">
+                      <div style="font-size:0.75rem; color:var(--text-muted);">Batting Avg</div>
+                      <div id="radar-bat-avg" style="font-size:1.3rem; font-weight:800; color:#fff;">38.8</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.03); padding:0.85rem; border-radius:var(--radius-md);">
+                      <div style="font-size:0.75rem; color:var(--text-muted);">Strike Rate</div>
+                      <div id="radar-strike-rate" style="font-size:1.3rem; font-weight:800; color:#fff;">131.9</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.03); padding:0.85rem; border-radius:var(--radius-md);">
+                      <div style="font-size:0.75rem; color:var(--text-muted);">Synergy Score</div>
+                      <div id="radar-synergy-index" style="font-size:1.3rem; font-weight:800; color:var(--accent-emerald-light);">96</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.03); padding:0.85rem; border-radius:var(--radius-md);">
+                      <div style="font-size:0.75rem; color:var(--text-muted);">Estimated Price</div>
+                      <div id="radar-valuation" style="font-size:1.3rem; font-weight:800; color:#f59e0b;">₹15.0 Cr</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:flex; justify-content:center; align-items:center;">
+                  <svg width="260" height="260" viewBox="0 0 200 200">
+                    <polygon points="100,10 185,60 185,150 100,190 15,150 15,60" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+                    <polygon points="100,35 160,72 160,135 100,165 40,135 40,72" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                    <polygon points="100,20 170,68 150,140 100,175 30,140 45,68" fill="rgba(99,102,241,0.25)" stroke="#818cf8" stroke-width="2.5"/>
+                    <circle cx="100" cy="20" r="4" fill="#38bdf8"/>
+                    <circle cx="170" cy="68" r="4" fill="#38bdf8"/>
+                    <circle cx="150" cy="140" r="4" fill="#38bdf8"/>
+                    <circle cx="100" cy="175" r="4" fill="#38bdf8"/>
+                    <circle cx="30" cy="140" r="4" fill="#38bdf8"/>
+                    <circle cx="45" cy="68" r="4" fill="#38bdf8"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUBPANEL 3: FRANCHISE LEADERBOARD -->
+            <div id="panel-leaderboard" class="demo-subpanel">
+              <h3 style="font-size:1.4rem; margin-bottom:1.5rem;">🏆 Official IPL Franchise Leaderboard & Playoff Forecast</h3>
+              
+              <div style="overflow-x:auto;">
+                <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.95rem;">
+                  <thead>
+                    <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:var(--primary-indigo-light);">
+                      <th style="padding:1rem;">Rank</th>
+                      <th style="padding:1rem;">Franchise Team</th>
+                      <th style="padding:1rem;">IPL Titles</th>
+                      <th style="padding:1rem;">Historical Win Rate</th>
+                      <th style="padding:1rem;">Playoff Probability</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leaderboard-tbody">
+                    <!-- Dynamically rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 AthletiX IPL AI Technologies. All rights reserved.</div>
+        <div>Intelligent Sports Team Management Powered by Machine Learning</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/demo-data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

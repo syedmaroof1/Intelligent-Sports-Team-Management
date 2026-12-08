@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPL & WPL Sports Manager</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-brand">🏏 <span>Sports Manager</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="teams.html">Teams</a></li>
+    <li><a href="player-history.html">Players</a></li>
+    <li><a href="best-team.html">Best XI</a></li>
+    <li><a href="live-match.html">Live Match</a></li>
+    <li><a href="auction.html">Auction</a></li>
+    <li><a href="predictions.html">Predictions</a></li>
+  </ul>
+</div></nav>
+
+<section class="hero">
+  <div class="container">
+    <h1>IPL &amp; WPL Sports Management<br><span>Powered by Machine Learning</span></h1>
+    <p>Manage Men's IPL and Women's WPL teams, track 240 players, run AI auctions, simulate live matches and predict performance.</p>
+    <div class="hero-btns">
+      <a href="best-team.html"  class="btn btn-accent btn-lg">⭐ Build Best Team</a>
+      <a href="live-match.html" class="btn btn-lg" style="background:#fff;color:#1e3a8a;">🔴 Live Match</a>
+      <a href="auction-play.html" class="btn btn-lg" style="background:rgba(255,255,255,.15);color:#fff;border:1.5px solid #fff;">🎮 Play Auction</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats-strip">
+    <div><div class="s-num" id="s-ipl">150</div><div class="s-lbl">🏏 IPL Players</div></div>
+    <div><div class="s-num" id="s-wpl">90</div><div class="s-lbl">👩 WPL Players</div></div>
+    <div><div class="s-num">10</div><div class="s-lbl">IPL Franchises</div></div>
+    <div><div class="s-num">5</div><div class="s-lbl">WPL Franchises</div></div>
+    <div><div class="s-num" id="s-top">—</div><div class="s-lbl">Top Performer</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">What You Can Do</div>
+    <div class="quick-nav-grid">
+      <a href="dashboard.html" class="quick-card"><div class="icon">📊</div><h3>Dashboard</h3><p>IPL &amp; WPL stats, top players and team summaries</p></a>
+      <a href="teams.html" class="quick-card"><div class="icon">🛡️</div><h3>Teams</h3><p>All 10 IPL + 5 WPL franchises with full rosters</p></a>
+      <a href="player-history.html" class="quick-card"><div class="icon">📋</div><h3>All Players</h3><p>Search all 240 players — IPL &amp; WPL with labels</p></a>
+      <a href="best-team.html" class="quick-card" style="border-top:3px solid #f59e0b;"><div class="icon">⭐</div><h3>Best 18 Squad</h3><p>Auto-build best squad from IPL or WPL players</p></a>
+      <a href="live-match.html" class="quick-card" style="border-top:3px solid #ef4444;"><div class="icon">🔴</div><h3>Live Match</h3><p>AI match simulator with win probability</p></a>
+      <a href="auction.html" class="quick-card" style="border-top:3px solid #059669;"><div class="icon">💰</div><h3>AI Auction</h3><p>ML price predictions for all 240 players</p></a>
+      <a href="auction-play.html" class="quick-card" style="border-top:3px solid #7c3aed;"><div class="icon">🎮</div><h3>Play Auction</h3><p>Bid against AI bots — IPL or WPL mode</p></a>
+      <a href="predictions.html" class="quick-card" style="border-top:3px solid #0284c7;"><div class="icon">🔮</div><h3>Predictions</h3><p>ML predictions, rising stars and future trends</p></a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Two Leagues Covered</div>
+    <div class="grid-2">
+      <div class="card" style="border-top:4px solid #1e3a8a;">
+        <div style="font-size:2rem;margin-bottom:.5rem;">🏏</div>
+        <strong style="display:block;color:var(--primary-dark);font-size:1.1rem;margin-bottom:.5rem;">Men's IPL</strong>
+        <p style="font-size:.88rem;color:var(--text-muted);">150 players across 10 franchises — CSK, MI, RCB, KKR, GT, SRH, RR, DC, LSG, PBKS</p>
+      </div>
+      <div class="card" style="border-top:4px solid #7c3aed;">
+        <div style="font-size:2rem;margin-bottom:.5rem;">👩</div>
+        <strong style="display:block;color:#7c3aed;font-size:1.1rem;margin-bottom:.5rem;">Women's WPL</strong>
+        <p style="font-size:.88rem;color:var(--text-muted);">90 players across 5 franchises — RCB-W, DC-W, MI-W, UP Warriorz, Gujarat Giants</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><strong>Sports Team Management System</strong> — IPL &amp; WPL · Powered by MongoDB + ML</footer>
+
+<script>
+Promise.all([
+  fetch('http://localhost:3000/api/players?limit=200').then(r=>r.json()).catch(()=>({data:[]})),
+  fetch('http://localhost:3000/api/wpl?limit=200').then(r=>r.json()).catch(()=>({data:[]})),
+]).then(([ipl,wpl])=>{
+  const id=ipl.data||[], wd=wpl.data||[];
+  document.getElementById('s-ipl').textContent=id.length;
+  document.getElementById('s-wpl').textContent=wd.length;
+  if(id.length) document.getElementById('s-top').textContent=id[0].name.split(' ')[0];
+});
+</script>
+</body>
+</html>

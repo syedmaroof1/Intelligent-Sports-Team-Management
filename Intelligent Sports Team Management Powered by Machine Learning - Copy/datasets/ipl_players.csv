@@ -1,0 +1,151 @@
+Player_ID,Player_Name,Team,Role,Nationality,Age,IPL_Seasons,Matches,Innings_Bat,Runs,Batting_Avg,Strike_Rate,Fifties,Hundreds,Fours,Sixes,Highest_Score,Innings_Bowl,Wickets,Bowling_Avg,Economy,Best_Bowling,Catches,Fitness_Score,Recent_Form,Injury_Count,Performance_Score
+P001,Virat Kohli,Royal Challengers Bangalore,Batsman,Indian,35,17,237,230,8004,37.25,129.96,53,1,856,280,113,0,0,0.0,0.0,0/0,145,95,94,0,93
+P002,Rohit Sharma,Mumbai Indians,Batsman,Indian,37,17,243,230,6628,30.27,130.06,42,1,695,254,109,0,0,0.0,0.0,0/0,138,91,88,1,89
+P003,MS Dhoni,Chennai Super Kings,Wicketkeeper-Batsman,Indian,42,16,264,216,5243,39.42,135.92,24,0,363,342,84,0,0,0.0,0.0,0/0,214,85,82,0,88
+P004,Suresh Raina,Chennai Super Kings,Batsman,Indian,37,13,205,200,5528,32.52,136.73,38,1,510,278,100,0,0,0.0,0.0,0/0,106,80,75,2,81
+P005,AB de Villiers,Royal Challengers Bangalore,Batsman,Foreign,40,11,184,170,5162,39.71,151.68,33,0,390,357,133,0,0,0.0,0.0,0/0,100,92,90,0,91
+P006,David Warner,Sunrisers Hyderabad,Batsman,Foreign,37,12,184,182,6397,41.01,139.96,59,0,617,213,126,0,0,0.0,0.0,0/0,88,93,91,0,92
+P007,Shikhar Dhawan,Punjab Kings,Batsman,Indian,38,16,222,219,6769,35.69,127.11,50,0,845,138,105,0,0,0.0,0.0,0/0,90,86,83,1,85
+P008,KL Rahul,Lucknow Super Giants,Wicketkeeper-Batsman,Indian,32,10,132,126,4683,47.78,134.48,44,1,416,199,110,0,0,0.0,0.0,0/0,64,94,93,0,93
+P009,Rishabh Pant,Delhi Capitals,Wicketkeeper-Batsman,Indian,26,8,111,98,3284,35.69,148.06,19,0,303,185,99,0,0,0.0,0.0,0/0,102,90,91,1,90
+P010,Jasprit Bumrah,Mumbai Indians,Bowler,Indian,30,10,120,0,0,0.0,0.0,0,0,0,0,0,120,145,24.32,6.33,5/10,48,96,95,0,95
+P011,Lasith Malinga,Mumbai Indians,Bowler,Foreign,40,12,170,0,0,0.0,0.0,0,0,0,0,0,170,170,19.8,5.56,5/13,42,78,72,3,75
+P012,Ravichandran Ashwin,Rajasthan Royals,All-Rounder,Indian,37,14,212,62,673,10.2,99.26,0,0,62,22,42,212,180,28.13,6.97,4/11,88,87,85,0,86
+P013,Harbhajan Singh,Mumbai Indians,Bowler,Indian,43,13,163,18,108,7.2,101.88,0,0,12,4,23,163,150,26.2,7.08,5/18,56,72,65,2,68
+P014,Sunil Narine,Kolkata Knight Riders,All-Rounder,Foreign,35,12,162,115,1447,15.45,157.76,4,0,128,89,75,162,163,23.02,6.67,5/19,72,88,86,0,87
+P015,Andre Russell,Kolkata Knight Riders,All-Rounder,Foreign,36,10,117,95,2245,29.54,177.88,11,0,163,186,88,117,93,23.09,9.18,4/20,54,89,90,1,89
+P016,Hardik Pandya,Mumbai Indians,All-Rounder,Indian,30,9,114,98,2604,29.93,147.87,11,0,225,166,91,98,75,31.07,9.12,3/17,62,90,89,2,87
+P017,Kieron Pollard,Mumbai Indians,All-Rounder,Foreign,36,15,189,165,3412,28.67,147.02,15,0,270,227,83,98,62,35.1,9.19,3/11,75,82,80,1,82
+P018,Ravindra Jadeja,Chennai Super Kings,All-Rounder,Indian,35,15,226,135,2756,26.52,127.59,4,0,253,104,62,190,132,30.59,7.61,5/16,176,91,90,0,90
+P019,Dwayne Bravo,Chennai Super Kings,All-Rounder,Foreign,40,15,161,117,1595,18.54,129.67,2,0,104,97,50,159,183,24.41,8.34,4/22,68,78,74,2,76
+P020,Pat Cummins,Kolkata Knight Riders,Bowler,Foreign,31,7,72,22,286,17.87,126.54,0,0,21,18,39,68,70,26.54,8.88,4/14,30,88,90,1,88
+P021,Chris Gayle,Punjab Kings,Batsman,Foreign,44,11,142,136,4965,40.69,148.96,32,6,447,357,175,10,4,34.5,9.18,1/4,52,70,60,3,68
+P022,Gautam Gambhir,Kolkata Knight Riders,Batsman,Indian,42,12,154,148,4217,31.23,123.68,36,0,512,77,95,0,0,0.0,0.0,0/0,60,72,65,2,68
+P023,Yuvraj Singh,Punjab Kings,All-Rounder,Indian,42,10,132,111,2750,28.25,133.69,18,1,260,148,83,60,40,31.5,8.47,3/12,50,68,60,3,65
+P024,Shubman Gill,Gujarat Titans,Batsman,Indian,24,6,80,77,2685,37.28,132.55,19,1,297,80,104,0,0,0.0,0.0,0/0,45,92,94,0,93
+P025,Yashasvi Jaiswal,Rajasthan Royals,Batsman,Indian,22,3,42,41,1810,47.63,163.51,12,1,176,92,124,0,0,0.0,0.0,0/0,20,93,96,0,95
+P026,Faf du Plessis,Royal Challengers Bangalore,Batsman,Foreign,39,8,110,107,3441,35.47,134.13,23,0,374,110,96,0,0,0.0,0.0,0/0,54,87,86,1,86
+P027,Quinton de Kock,Lucknow Super Giants,Wicketkeeper-Batsman,Foreign,31,7,92,88,2730,33.29,136.22,17,0,294,88,104,0,0,0.0,0.0,0/0,68,88,87,0,88
+P028,Dinesh Karthik,Royal Challengers Bangalore,Wicketkeeper-Batsman,Indian,38,16,229,165,4842,26.58,136.73,22,0,418,262,97,0,0,0.0,0.0,0/0,148,82,80,1,81
+P029,Robin Uthappa,Rajasthan Royals,Wicketkeeper-Batsman,Indian,38,15,205,194,4952,27.82,130.37,29,0,543,152,88,4,2,21.5,7.88,1/3,134,78,72,2,74
+P030,Ambati Rayudu,Chennai Super Kings,Batsman,Indian,38,15,195,178,4349,28.99,131.84,24,0,453,141,88,14,4,44.25,8.58,1/3,72,80,77,2,78
+P031,Ajinkya Rahane,Kolkata Knight Riders,Batsman,Indian,35,14,166,154,3889,30.23,123.2,27,0,449,73,98,0,0,0.0,0.0,0/0,65,81,78,1,79
+P032,Manish Pandey,Sunrisers Hyderabad,Batsman,Indian,34,15,186,165,3750,26.42,121.91,22,0,406,82,83,0,0,0.0,0.0,0/0,55,80,77,2,78
+P033,Sanju Samson,Rajasthan Royals,Wicketkeeper-Batsman,Indian,29,11,153,143,3829,28.34,136.82,18,0,370,166,101,0,0,0.0,0.0,0/0,98,88,89,0,88
+P034,Ishan Kishan,Mumbai Indians,Wicketkeeper-Batsman,Indian,25,7,105,97,2644,28.97,136.13,15,0,280,138,99,0,0,0.0,0.0,0/0,72,87,85,1,85
+P035,Prithvi Shaw,Delhi Capitals,Batsman,Indian,24,7,89,85,2080,26.33,147.66,9,0,279,75,99,0,0,0.0,0.0,0/0,42,84,82,2,82
+P036,Devdutt Padikkal,Rajasthan Royals,Batsman,Indian,23,5,62,60,1831,32.69,130.62,13,1,205,55,101,0,0,0.0,0.0,0/0,28,86,87,0,86
+P037,Ruturaj Gaikwad,Chennai Super Kings,Batsman,Indian,27,5,66,64,2301,37.72,135.55,18,1,262,54,101,0,0,0.0,0.0,0/0,34,89,91,0,90
+P038,Tilak Varma,Mumbai Indians,Batsman,Indian,21,2,30,29,942,36.23,133.52,6,0,105,40,89,0,0,0.0,0.0,0/0,16,88,92,0,89
+P039,Rinku Singh,Kolkata Knight Riders,Batsman,Indian,26,5,62,48,1086,32.9,149.37,5,0,98,68,59,0,0,0.0,0.0,0/0,28,87,91,0,88
+P040,Tristan Stubbs,Mumbai Indians,Batsman,Foreign,23,2,26,24,623,31.15,162.24,3,0,62,44,79,0,0,0.0,0.0,0/0,14,85,89,0,86
+P041,Mohammed Shami,Gujarat Titans,Bowler,Indian,33,10,120,8,44,8.8,104.76,0,0,5,2,16,120,100,23.11,8.36,4/16,48,88,87,1,87
+P042,Bhuvneshwar Kumar,Sunrisers Hyderabad,Bowler,Indian,34,13,160,18,86,7.16,100.0,0,0,8,3,18,160,155,24.73,7.36,5/19,52,85,83,2,83
+P043,Mohammed Siraj,Royal Challengers Bangalore,Bowler,Indian,30,8,108,8,32,5.33,88.88,0,0,3,1,10,108,90,28.35,8.95,4/21,38,86,87,1,86
+P044,Arshdeep Singh,Punjab Kings,Bowler,Indian,25,6,74,4,16,8.0,84.21,0,0,1,1,9,74,77,27.9,8.45,4/15,28,88,90,0,89
+P045,Avesh Khan,Lucknow Super Giants,Bowler,Indian,27,5,60,4,18,6.0,90.0,0,0,2,0,10,60,55,29.78,9.54,4/18,22,85,84,1,84
+P046,Trent Boult,Rajasthan Royals,Bowler,Foreign,34,6,72,4,12,6.0,85.71,0,0,1,0,9,72,87,19.62,7.41,4/18,30,87,86,1,86
+P047,Kagiso Rabada,Punjab Kings,Bowler,Foreign,29,7,86,6,26,6.5,92.85,0,0,2,1,14,86,100,23.26,8.29,4/21,34,90,91,0,90
+P048,Josh Hazlewood,Royal Challengers Bangalore,Bowler,Foreign,33,4,52,2,6,3.0,75.0,0,0,1,0,4,52,50,22.78,7.53,3/18,22,87,86,1,86
+P049,Umesh Yadav,Kolkata Knight Riders,Bowler,Indian,36,12,136,8,34,5.66,91.89,0,0,3,1,12,136,120,25.4,8.6,5/17,44,80,76,2,78
+P050,Deepak Chahar,Chennai Super Kings,Bowler,Indian,31,9,98,28,215,12.64,103.86,0,0,22,8,35,88,84,24.1,7.34,4/13,42,85,83,1,83
+P051,Shardul Thakur,Kolkata Knight Riders,All-Rounder,Indian,32,10,120,64,575,12.23,119.41,0,0,52,28,36,110,97,30.9,9.62,4/21,46,82,80,2,80
+P052,Axar Patel,Delhi Capitals,All-Rounder,Indian,30,10,118,68,786,16.37,133.56,1,0,72,38,38,118,112,28.27,7.04,3/17,58,87,86,0,86
+P053,Washington Sundar,Sunrisers Hyderabad,All-Rounder,Indian,24,8,80,42,424,14.96,123.25,1,0,38,18,25,78,63,27.98,7.42,4/15,36,85,87,0,86
+P054,Krunal Pandya,Lucknow Super Giants,All-Rounder,Indian,32,9,112,84,1723,24.61,126.39,6,0,148,88,55,96,85,31.47,7.97,4/24,52,82,80,1,81
+P055,Moeen Ali,Chennai Super Kings,All-Rounder,Foreign,36,6,76,58,1045,21.76,151.59,4,0,88,74,58,64,63,28.46,8.42,3/14,38,83,82,1,82
+P056,Glenn Maxwell,Royal Challengers Bangalore,All-Rounder,Foreign,35,11,130,110,2771,28.05,154.55,12,0,253,178,95,66,34,36.82,9.06,3/17,54,86,87,0,87
+P057,Marcus Stoinis,Lucknow Super Giants,All-Rounder,Foreign,34,8,98,82,1888,26.58,148.23,7,0,172,112,73,64,44,32.9,9.34,3/18,44,85,84,1,84
+P058,Liam Livingstone,Punjab Kings,All-Rounder,Foreign,30,4,52,48,1256,29.44,165.26,6,0,108,96,76,28,16,35.25,10.32,2/12,24,86,88,1,86
+P059,Sam Curran,Punjab Kings,All-Rounder,Foreign,25,5,64,54,825,18.33,137.27,2,0,74,52,44,60,62,24.0,8.53,4/11,28,86,87,0,87
+P060,Mitchell Starc,Kolkata Knight Riders,Bowler,Foreign,34,2,26,4,18,9.0,100.0,0,0,2,1,14,26,28,22.28,7.77,3/20,12,87,89,1,87
+P061,Mayank Agarwal,Punjab Kings,Batsman,Indian,33,10,128,121,3479,31.61,138.61,20,1,366,122,106,0,0,0.0,0.0,0/0,52,82,78,2,79
+P062,Virender Sehwag,Delhi Capitals,Batsman,Indian,45,8,104,104,2728,29.65,151.72,13,0,334,120,118,0,0,0.0,0.0,0/0,36,70,60,3,65
+P063,Sourav Ganguly,Kolkata Knight Riders,Batsman,Indian,51,3,59,58,1349,25.45,118.31,6,0,175,28,72,0,0,0.0,0.0,0/0,18,65,55,3,60
+P064,Yusuf Pathan,Kolkata Knight Riders,All-Rounder,Indian,41,12,174,143,3204,27.13,145.54,12,0,261,230,100,68,50,34.64,8.76,3/17,68,72,65,3,68
+P065,Irfan Pathan,Sunrisers Hyderabad,All-Rounder,Indian,39,6,78,48,628,15.7,117.1,0,0,58,30,32,74,64,23.01,8.14,4/15,30,70,62,3,66
+P066,RP Singh,Mumbai Indians,Bowler,Indian,39,7,88,10,42,6.0,87.5,0,0,4,1,11,84,73,22.88,7.25,4/12,28,68,60,3,64
+P067,S Sreesanth,Rajasthan Royals,Bowler,Indian,40,5,57,6,18,4.5,75.0,0,0,1,0,8,54,47,24.34,8.62,4/10,18,65,55,4,60
+P068,Shane Warne,Rajasthan Royals,Bowler,Foreign,54,3,55,14,52,5.77,76.47,0,0,5,1,14,54,57,19.44,6.78,4/16,22,60,55,4,57
+P069,Adam Gilchrist,Sunrisers Hyderabad,Wicketkeeper-Batsman,Foreign,52,5,83,80,1476,21.11,138.24,8,0,166,80,91,0,0,0.0,0.0,0/0,70,65,55,4,60
+P070,Jacques Kallis,Kolkata Knight Riders,All-Rounder,Foreign,48,6,98,92,1878,24.38,107.91,6,0,208,46,89,40,30,27.1,7.22,2/14,72,68,60,3,64
+P071,Brendon McCullum,Kolkata Knight Riders,Wicketkeeper-Batsman,Foreign,42,5,66,65,1520,24.51,134.51,8,0,186,70,158,0,0,0.0,0.0,0/0,42,70,62,3,66
+P072,Matthew Hayden,Chennai Super Kings,Batsman,Foreign,52,2,30,30,572,20.42,116.96,2,0,66,24,58,0,0,0.0,0.0,0/0,14,65,55,4,60
+P073,Sachin Tendulkar,Mumbai Indians,Batsman,Indian,50,6,78,75,2334,34.84,119.82,13,0,282,64,100,0,0,0.0,0.0,0/0,36,75,68,3,71
+P074,Shaun Marsh,Punjab Kings,Batsman,Foreign,41,6,71,68,2477,37.52,129.38,18,0,289,76,115,0,0,0.0,0.0,0/0,32,72,65,3,68
+P075,Paul Collingwood,Delhi Capitals,All-Rounder,Foreign,47,4,56,44,729,20.25,118.24,0,0,72,28,44,30,20,32.5,8.74,2/18,24,65,55,4,60
+P076,Sangakkara Kumar,Sunrisers Hyderabad,Wicketkeeper-Batsman,Foreign,46,4,62,59,1461,27.56,120.56,7,0,156,48,80,0,0,0.0,0.0,0/0,48,68,60,4,63
+P077,Murali Vijay,Chennai Super Kings,Batsman,Indian,39,8,91,87,2070,26.19,124.36,13,0,253,50,88,0,0,0.0,0.0,0/0,40,74,68,2,70
+P078,Aakash Chopra,Kolkata Knight Riders,Batsman,Indian,46,2,20,20,320,16.84,98.46,0,0,38,6,52,0,0,0.0,0.0,0/0,10,62,55,4,57
+P079,Pragyan Ojha,Sunrisers Hyderabad,Bowler,Indian,37,10,124,6,22,5.5,88.0,0,0,2,0,9,122,109,22.82,6.52,5/21,40,74,68,3,71
+P080,Piyush Chawla,Mumbai Indians,Bowler,Indian,35,16,175,24,164,9.64,108.6,0,0,15,8,30,168,157,27.52,7.92,4/17,62,78,74,2,75
+P081,Amit Mishra,Delhi Capitals,Bowler,Indian,41,15,154,22,140,8.75,109.37,0,0,12,7,29,150,166,23.92,7.34,5/17,48,76,70,3,73
+P082,Kuldeep Yadav,Kolkata Knight Riders,Bowler,Indian,29,9,104,6,24,6.0,80.0,0,0,2,0,10,102,101,23.17,8.1,5/13,40,86,87,1,86
+P083,Yuzvendra Chahal,Rajasthan Royals,Bowler,Indian,33,12,148,14,54,6.75,95.23,0,0,4,1,11,148,187,21.17,7.59,5/14,56,87,86,0,86
+P084,Rahul Chahar,Mumbai Indians,Bowler,Indian,24,7,76,8,36,7.2,102.85,0,0,3,1,13,76,73,28.08,7.8,4/27,28,83,82,1,82
+P085,Varun Chakravarthy,Kolkata Knight Riders,Bowler,Indian,32,5,64,6,24,6.0,85.71,0,0,2,0,10,64,68,23.22,7.27,5/20,24,84,85,1,84
+P086,Ravi Bishnoi,Lucknow Super Giants,Bowler,Indian,23,4,52,4,14,7.0,93.33,0,0,1,0,8,52,59,23.44,7.23,4/16,20,85,87,0,86
+P087,Noor Ahmad,Gujarat Titans,Bowler,Foreign,20,2,26,2,4,4.0,80.0,0,0,0,0,4,26,29,20.55,7.32,4/17,10,83,88,0,85
+P088,Rashid Khan,Gujarat Titans,Bowler,Foreign,25,7,84,18,146,11.69,133.03,0,0,12,10,31,84,112,20.82,6.33,3/9,40,94,95,0,94
+P089,Suryakumar Yadav,Mumbai Indians,Batsman,Indian,33,8,123,113,3431,36.9,143.43,21,0,322,184,117,0,0,0.0,0.0,0/0,52,93,95,0,94
+P090,Nicholas Pooran,Lucknow Super Giants,Wicketkeeper-Batsman,Foreign,28,7,86,76,1938,28.2,157.45,9,0,172,142,103,0,0,0.0,0.0,0/0,62,88,89,1,88
+P091,Jos Buttler,Rajasthan Royals,Wicketkeeper-Batsman,Foreign,33,8,95,92,3582,40.25,148.93,25,4,352,204,124,0,0,0.0,0.0,0/0,58,92,93,0,92
+P092,David Miller,Gujarat Titans,Batsman,Foreign,34,13,154,122,3320,30.45,141.34,14,0,277,209,95,0,0,0.0,0.0,0/0,62,87,86,1,86
+P093,Tim David,Mumbai Indians,Batsman,Foreign,28,3,40,36,882,28.45,158.27,3,0,72,70,68,0,0,0.0,0.0,0/0,18,87,89,0,88
+P094,Shimron Hetmyer,Rajasthan Royals,Batsman,Foreign,27,7,74,63,1613,27.81,154.0,7,0,138,110,73,0,0,0.0,0.0,0/0,34,85,87,0,86
+P095,Sherfane Rutherford,Kolkata Knight Riders,Batsman,Foreign,25,3,36,30,642,26.75,162.62,2,0,58,54,62,0,0,0.0,0.0,0/0,16,83,87,0,84
+P096,Abhishek Sharma,Sunrisers Hyderabad,All-Rounder,Indian,23,5,58,52,1432,31.15,195.62,8,1,146,88,101,32,18,28.44,10.56,2/14,26,86,92,0,89
+P097,Travis Head,Sunrisers Hyderabad,Batsman,Foreign,30,2,28,27,889,34.19,191.17,5,1,98,52,102,0,0,0.0,0.0,0/0,14,89,94,0,91
+P098,Heinrich Klaasen,Sunrisers Hyderabad,Wicketkeeper-Batsman,Foreign,32,4,52,48,1480,34.41,162.63,8,0,132,106,104,0,0,0.0,0.0,0/0,38,88,91,0,89
+P099,Pat Cummins,Kolkata Knight Riders,Bowler,Foreign,31,7,72,22,286,17.87,126.54,0,0,21,18,39,72,72,26.54,8.88,4/14,30,88,90,1,88
+P100,Hardik Pandya,Royal Challengers Bangalore,All-Rounder,Indian,30,9,114,98,2604,29.93,147.87,11,0,225,166,91,98,75,31.07,9.12,3/17,62,90,89,2,87
+P101,Sai Sudharsan,Gujarat Titans,Batsman,Indian,22,3,42,40,1314,35.51,131.79,9,0,144,42,104,0,0,0.0,0.0,0/0,22,86,90,0,87
+P102,Shahrukh Khan,Punjab Kings,Batsman,Indian,28,4,52,44,882,22.61,148.23,3,0,80,58,59,0,0,0.0,0.0,0/0,22,82,83,1,82
+P103,Riyan Parag,Rajasthan Royals,All-Rounder,Indian,22,6,70,60,1312,24.29,143.87,4,0,118,76,68,32,14,35.21,9.37,2/18,28,84,87,0,84
+P104,Aryan Juyal,Royal Challengers Bangalore,Wicketkeeper-Batsman,Indian,19,1,14,12,214,22.55,129.09,0,0,22,14,48,0,0,0.0,0.0,0/0,8,78,80,0,78
+P105,Anuj Rawat,Royal Challengers Bangalore,Wicketkeeper-Batsman,Indian,23,4,44,38,868,25.52,130.42,4,0,88,42,72,0,0,0.0,0.0,0/0,28,80,81,1,80
+P106,Rahul Tripathi,Sunrisers Hyderabad,Batsman,Indian,32,8,102,94,2339,28.52,135.11,13,0,254,80,88,0,0,0.0,0.0,0/0,44,82,80,2,80
+P107,Nitish Rana,Kolkata Knight Riders,All-Rounder,Indian,29,8,98,88,2226,27.83,130.35,12,0,232,74,88,28,10,44.8,9.36,2/20,40,82,80,1,81
+P108,Venkatesh Iyer,Kolkata Knight Riders,All-Rounder,Indian,29,4,52,46,1298,30.42,135.27,6,0,138,60,82,26,14,33.78,8.79,3/18,24,84,85,0,84
+P109,Deepak Hooda,Lucknow Super Giants,All-Rounder,Indian,29,10,114,94,2050,26.28,143.66,8,0,200,100,76,26,12,41.41,9.49,2/15,40,82,80,2,80
+P110,Sai Kishore,Gujarat Titans,Bowler,Indian,27,4,48,4,14,7.0,77.77,0,0,1,0,6,48,47,27.74,7.0,4/24,18,82,83,0,82
+P111,Mohit Sharma,Gujarat Titans,Bowler,Indian,34,9,106,8,34,6.8,89.47,0,0,3,1,14,104,91,26.87,8.33,5/18,36,80,81,2,80
+P112,Dushmantha Chameera,Mumbai Indians,Bowler,Foreign,32,3,36,2,6,6.0,85.71,0,0,0,0,6,36,32,27.65,9.44,3/14,14,80,79,2,79
+P113,Mukesh Kumar,Delhi Capitals,Bowler,Indian,27,3,38,2,8,8.0,88.88,0,0,1,0,8,38,38,27.15,8.29,3/16,14,82,83,0,82
+P114,Sandeep Sharma,Punjab Kings,Bowler,Indian,30,12,138,8,32,5.33,88.88,0,0,3,0,10,138,127,28.39,8.03,5/17,46,78,76,2,77
+P115,Kamlesh Nagarkoti,Kolkata Knight Riders,Bowler,Indian,25,5,52,2,6,6.0,75.0,0,0,0,0,6,52,41,31.29,9.42,3/22,18,80,80,1,79
+P116,Anrich Nortje,Delhi Capitals,Bowler,Foreign,30,5,60,4,12,6.0,80.0,0,0,1,0,6,60,58,24.12,8.57,4/14,22,86,85,1,85
+P117,Lockie Ferguson,Gujarat Titans,Bowler,Foreign,32,5,58,2,8,8.0,88.88,0,0,1,0,6,58,60,23.51,8.62,4/20,24,84,83,1,83
+P118,Gerald Coetzee,Mumbai Indians,Bowler,Foreign,24,2,24,2,4,4.0,66.66,0,0,0,0,4,24,22,24.27,9.71,3/18,10,82,84,0,83
+P119,Alzarri Joseph,Mumbai Indians,Bowler,Foreign,27,4,46,2,6,6.0,75.0,0,0,0,0,6,46,44,24.72,9.17,4/12,16,84,83,1,83
+P120,Simarjeet Singh,Chennai Super Kings,Bowler,Indian,24,3,36,2,8,8.0,88.88,0,0,1,0,8,36,28,32.46,9.58,3/14,12,80,81,0,80
+P121,Tushar Deshpande,Chennai Super Kings,Bowler,Indian,29,3,36,4,12,6.0,85.71,0,0,1,0,8,34,29,29.96,9.55,3/26,12,78,79,1,78
+P122,Matheesha Pathirana,Chennai Super Kings,Bowler,Foreign,21,2,26,2,6,6.0,75.0,0,0,0,0,6,26,35,19.94,8.71,4/10,10,84,88,0,86
+P123,Maheesh Theekshana,Chennai Super Kings,Bowler,Foreign,24,3,38,4,14,7.0,82.35,0,0,1,0,8,38,39,22.02,7.67,3/10,14,83,84,0,83
+P124,Alzarri Joseph,Gujarat Titans,Bowler,Foreign,27,2,22,2,4,4.0,66.66,0,0,0,0,4,22,20,24.3,9.45,3/12,8,82,83,0,82
+P125,Jaydev Unadkat,Rajasthan Royals,Bowler,Indian,32,14,148,14,78,7.09,109.85,0,0,7,2,16,144,147,24.12,8.09,5/26,48,80,78,2,78
+P126,Daniel Vettori,Royal Challengers Bangalore,All-Rounder,Foreign,45,6,76,42,414,13.79,114.38,0,0,38,14,30,74,70,22.88,6.78,4/20,38,68,60,4,64
+P127,Michael Hussey,Chennai Super Kings,Batsman,Foreign,49,6,80,75,1977,30.87,122.97,14,0,228,44,83,0,0,0.0,0.0,0/0,30,70,62,3,66
+P128,Dwayne Smith,Sunrisers Hyderabad,All-Rounder,Foreign,41,6,70,64,1411,23.9,134.26,5,0,136,72,56,30,20,35.85,9.06,2/16,26,70,62,3,65
+P129,Justin Kemp,Rajasthan Royals,All-Rounder,Foreign,46,2,32,28,464,17.92,112.62,1,0,48,20,34,18,10,38.2,8.48,2/18,12,65,55,4,60
+P130,Johan Botha,Delhi Capitals,All-Rounder,Foreign,44,4,52,36,540,17.41,108.43,1,0,54,18,40,44,30,33.86,7.98,3/19,20,66,58,4,62
+P131,Wriddhiman Saha,Sunrisers Hyderabad,Wicketkeeper-Batsman,Indian,39,14,171,133,2427,22.18,124.39,7,0,254,90,115,0,0,0.0,0.0,0/0,148,78,72,2,74
+P132,Naman Ojha,Sunrisers Hyderabad,Wicketkeeper-Batsman,Indian,40,9,88,72,1292,21.19,117.99,5,0,128,48,68,0,0,0.0,0.0,0/0,72,72,65,3,68
+P133,Matthew Wade,Mumbai Indians,Wicketkeeper-Batsman,Foreign,36,4,52,46,954,23.26,128.02,4,0,100,44,63,0,0,0.0,0.0,0/0,42,74,70,2,71
+P134,Rilee Rossouw,Punjab Kings,Batsman,Foreign,34,2,28,26,668,27.83,171.79,4,0,72,44,71,0,0,0.0,0.0,0/0,12,82,84,1,82
+P135,Finn Allen,Royal Challengers Bangalore,Batsman,Foreign,24,3,36,34,844,28.13,182.25,4,0,96,56,82,0,0,0.0,0.0,0/0,16,82,85,1,83
+P136,Phil Salt,Kolkata Knight Riders,Batsman,Foreign,27,3,36,35,1148,33.76,177.98,5,0,124,72,114,0,0,0.0,0.0,0/0,16,85,88,0,86
+P137,Tom Kohler-Cadmore,Delhi Capitals,Batsman,Foreign,28,2,24,22,472,25.51,156.02,2,0,52,30,68,0,0,0.0,0.0,0/0,10,78,80,1,78
+P138,Rahmanullah Gurbaz,Kolkata Knight Riders,Wicketkeeper-Batsman,Foreign,22,2,26,25,738,30.75,167.57,4,0,78,50,105,0,0,0.0,0.0,0/0,20,82,86,0,83
+P139,Prabhsimran Singh,Punjab Kings,Wicketkeeper-Batsman,Indian,22,4,46,42,1088,28.63,160.7,6,0,116,66,101,0,0,0.0,0.0,0/0,32,82,85,0,83
+P140,Jonny Bairstow,Punjab Kings,Wicketkeeper-Batsman,Foreign,34,5,56,52,1508,30.77,143.09,9,0,162,76,97,0,0,0.0,0.0,0/0,46,84,82,1,83
+P141,Jason Roy,Sunrisers Hyderabad,Batsman,Foreign,33,3,36,35,847,24.91,149.38,4,0,98,44,82,0,0,0.0,0.0,0/0,14,78,74,2,76
+P142,Aaron Finch,Royal Challengers Bangalore,Batsman,Foreign,37,5,58,55,1271,24.44,131.78,6,0,138,52,90,0,0,0.0,0.0,0/0,22,74,68,3,71
+P143,Steve Smith,Rajasthan Royals,Batsman,Foreign,34,8,92,84,2333,30.43,126.75,14,0,262,58,88,0,0,0.0,0.0,0/0,44,82,80,1,80
+P144,Chris Lynn,Kolkata Knight Riders,Batsman,Foreign,34,5,56,52,1501,31.91,152.48,9,0,164,92,105,0,0,0.0,0.0,0/0,22,78,74,2,76
+P145,Ravi Ashwin,Punjab Kings,Bowler,Indian,37,14,212,62,673,10.2,99.26,0,0,62,22,42,212,180,28.13,6.97,4/11,88,84,82,1,83
+P146,Ravindra Jadeja,Gujarat Titans,All-Rounder,Indian,35,15,226,135,2756,26.52,127.59,4,0,253,104,62,190,132,30.59,7.61,5/16,176,91,90,0,90
+P147,Shaun Tait,Rajasthan Royals,Bowler,Foreign,40,3,42,2,4,4.0,66.66,0,0,0,0,4,42,35,24.65,9.35,3/14,14,65,55,4,60
+P148,Morne Morkel,Kolkata Knight Riders,Bowler,Foreign,39,4,48,4,8,4.0,72.72,0,0,1,0,4,48,44,24.72,8.27,3/19,16,70,62,3,65
+P149,Wayne Parnell,Delhi Capitals,Bowler,Foreign,34,5,60,8,44,8.8,97.77,0,0,4,2,14,58,49,27.95,8.62,3/22,20,70,62,3,65
+P150,Thisara Perera,Kolkata Knight Riders,All-Rounder,Foreign,36,3,38,28,452,19.65,147.55,1,0,46,28,34,22,18,29.55,9.88,2/14,14,68,62,3,64

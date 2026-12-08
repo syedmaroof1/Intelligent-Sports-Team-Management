@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — IPL & WPL Manager</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-brand">🏏 <span>Sports Manager</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="teams.html">Teams</a></li>
+    <li><a href="player-history.html">Players</a></li>
+    <li><a href="best-team.html">Best XI</a></li>
+    <li><a href="live-match.html">Live Match</a></li>
+    <li><a href="auction.html">Auction</a></li>
+    <li><a href="predictions.html">Predictions</a></li>
+  </ul>
+</div></nav>
+
+<div class="page-header">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+    <div><h1>📊 Dashboard — IPL &amp; WPL</h1><p>Live stats from all 240 players (150 IPL + 90 WPL) in MongoDB</p></div>
+    <div id="db-pill" class="db-pill"><div class="db-dot"></div> Connecting...</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Overview -->
+  <div class="overview-strip">
+    <div class="ov-card"><div class="ov-num" id="ov-ipl">—</div><div class="ov-label">🏏 IPL Players</div></div>
+    <div class="ov-card" style="border-top-color:#7c3aed;"><div class="ov-num" style="color:#7c3aed;" id="ov-wpl">—</div><div class="ov-label">👩 WPL Players</div></div>
+    <div class="ov-card" style="border-top-color:#059669;"><div class="ov-num" style="color:#059669;" id="ov-total">—</div><div class="ov-label">Total Players</div></div>
+    <div class="ov-card" style="border-top-color:#f59e0b;"><div class="ov-num" style="color:#f59e0b;">10</div><div class="ov-label">IPL Franchises</div></div>
+    <div class="ov-card" style="border-top-color:#a855f7;"><div class="ov-num" style="color:#a855f7;">5</div><div class="ov-label">WPL Franchises</div></div>
+  </div>
+
+  <!-- League tabs -->
+  <div style="display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+    <button class="btn btn-primary btn-sm dash-tab active" data-tab="ipl">🏏 Men's IPL</button>
+    <button class="btn btn-outline btn-sm dash-tab" data-tab="wpl">👩 Women's WPL</button>
+  </div>
+
+  <!-- IPL section -->
+  <div id="tab-ipl">
+    <div class="dash-grid">
+      <div class="card">
+        <div class="card-header"><span class="card-title">🏆 Top 15 IPL Players</span><a href="player-history.html" class="btn btn-outline btn-sm">All Players</a></div>
+        <div class="table-wrapper"><table class="top-table">
+          <thead><tr><th>#</th><th>Player</th><th>Team</th><th>Role</th><th>Runs</th><th>Wkts</th><th>Score</th></tr></thead>
+          <tbody id="top-ipl-tbody"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">🛡️ IPL Team Summary</span><a href="teams.html" class="btn btn-outline btn-sm">View Teams</a></div>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Team</th><th>Players</th><th>Avg Score</th><th>Best Player</th></tr></thead>
+          <tbody id="ipl-team-tbody"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WPL section -->
+  <div id="tab-wpl" style="display:none;">
+    <div class="dash-grid">
+      <div class="card">
+        <div class="card-header"><span class="card-title">🏆 Top 15 WPL Players</span><a href="player-history.html" class="btn btn-outline btn-sm">All Players</a></div>
+        <div class="table-wrapper"><table class="top-table">
+          <thead><tr><th>#</th><th>Player</th><th>Team</th><th>Role</th><th>Runs</th><th>Wkts</th><th>Score</th></tr></thead>
+          <tbody id="top-wpl-tbody"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">🛡️ WPL Team Summary</span><a href="teams.html" class="btn btn-outline btn-sm">View Teams</a></div>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>Team</th><th>Players</th><th>Avg Score</th><th>Best Player</th></tr></thead>
+          <tbody id="wpl-team-tbody"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer"><strong>Sports Team Management System</strong> — IPL &amp; WPL Live Data</footer>
+
+<script>
+const sc=v=>{const c=v>=90?'#059669':v>=75?'#d97706':'#dc2626';return `<strong style="color:${c}">${v}</strong>`;};
+
+document.querySelectorAll('.dash-tab').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.dash-tab').forEach(b=>{b.classList.remove('btn-primary','active');b.classList.add('btn-outline');});
+  btn.classList.add('btn-primary','active'); btn.classList.remove('btn-outline');
+  document.getElementById('tab-ipl').style.display=btn.dataset.tab==='ipl'?'block':'none';
+  document.getElementById('tab-wpl').style.display=btn.dataset.tab==='wpl'?'block':'none';
+}));
+
+document.addEventListener('DOMContentLoaded',async()=>{
+  try{
+    const h=await fetch('http://localhost:3000/api/health').then(r=>r.json());
+    const pill=document.getElementById('db-pill');
+    pill.innerHTML=`<div class="db-dot"></div> ${h.db==='connected'?'MongoDB Connected':'DB Offline'}`;
+    if(h.db!=='connected') pill.className='db-pill offline';
+  }catch(e){ document.getElementById('db-pill').className='db-pill offline'; document.getElementById('db-pill').innerHTML='<div class="db-dot offline"></div> Server Offline'; }
+
+  const [ij,wj]=await Promise.all([
+    fetch('http://localhost:3000/api/players?limit=200&sort=-performance_score').then(r=>r.json()).catch(()=>({data:[]})),
+    fetch('http://localhost:3000/api/wpl?limit=200&sort=-performance_score').then(r=>r.json()).catch(()=>({data:[]})),
+  ]);
+  const ipl=ij.data||[], wpl=wj.data||[];
+
+  document.getElementById('ov-ipl').textContent=ipl.length;
+  document.getElementById('ov-wpl').textContent=wpl.length;
+  document.getElementById('ov-total').textContent=ipl.length+wpl.length;
+
+  const row=(p,i)=>`<tr><td>${i+1}</td><td><strong>${p.name}</strong></td><td style="font-size:.82rem">${p.team||'—'}</td><td><span class="badge badge-gray" style="font-size:.7rem">${p.role||'—'}</span></td><td>${p.runs||0}</td><td>${p.wickets||0}</td><td>${sc(p.performance_score||0)}</td></tr>`;
+  document.getElementById('top-ipl-tbody').innerHTML=ipl.slice(0,15).map(row).join('');
+  document.getElementById('top-wpl-tbody').innerHTML=wpl.slice(0,15).map(row).join('');
+
+  const teamSummary=(players,tbodyId)=>{
+    const teams=[...new Set(players.map(p=>p.team).filter(Boolean))].sort();
+    document.getElementById(tbodyId).innerHTML=teams.map(t=>{
+      const sq=players.filter(p=>p.team===t);
+      const avg=Math.round(sq.reduce((s,p)=>s+(p.performance_score||0),0)/Math.max(1,sq.length));
+      return `<tr><td><strong>${t}</strong></td><td>${sq.length}</td><td>${sc(avg)}</td><td>${sq[0]?.name||'—'}</td></tr>`;
+    }).join('');
+  };
+  teamSummary(ipl,'ipl-team-tbody');
+  teamSummary(wpl,'wpl-team-tbody');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play Live Auction — IPL & WPL</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    /* League selector */
+    .league-select{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:700px;margin:2rem auto;}
+    @media(max-width:600px){.league-select{grid-template-columns:1fr;}}
+    .league-card{border-radius:14px;padding:2rem;color:#fff;text-align:center;cursor:pointer;border:3px solid transparent;transition:all .18s;}
+    .league-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.2);}
+    .league-card.selected{border-color:#fbbf24;box-shadow:0 0 0 4px rgba(251,191,36,.3);}
+    .league-card .ico{font-size:3rem;margin-bottom:.75rem;}
+    .league-card h2{font-size:1.4rem;font-weight:900;margin:0 0 .4rem;}
+    .league-card p{font-size:.88rem;opacity:.85;margin:0;}
+    .league-card .meta{margin-top:.75rem;font-size:.8rem;opacity:.75;}
+
+    /* Setup */
+    .setup-screen{max-width:720px;margin:1.5rem auto;}
+    .team-pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.85rem;margin-top:1.25rem;}
+    .team-pick{border:2px solid var(--border);border-radius:10px;padding:1rem;cursor:pointer;text-align:center;transition:all .15s;background:#fff;}
+    .team-pick:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
+    .team-pick.selected{border-width:3px;background:#eff6ff;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+    .team-pick .logo{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;color:#fff;margin:0 auto .5rem;}
+    .team-pick .name{font-weight:800;color:var(--primary-dark);font-size:.88rem;}
+    .team-pick .sub{font-size:.74rem;color:var(--text-muted);margin-top:.15rem;}
+
+    /* Game */
+    .game-layout{display:grid;grid-template-columns:1fr 310px;gap:1.5rem;}
+    @media(max-width:900px){.game-layout{grid-template-columns:1fr;}}
+
+    /* Stage */
+    .stage{border-radius:14px;padding:2rem;text-align:center;position:relative;overflow:hidden;}
+    .stage-ipl{background:linear-gradient(135deg,#1e3a8a,#2563eb);}
+    .stage-wpl{background:linear-gradient(135deg,#6d28d9,#a855f7);}
+    .stage *{color:#fff;}
+    .lot-badge{display:inline-block;background:rgba(255,255,255,.2);padding:.3rem 1rem;border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:1rem;}
+    .player-name{font-size:2.2rem;font-weight:900;margin-bottom:.25rem;}
+    .player-role{font-size:.95rem;opacity:.85;margin-bottom:.2rem;}
+    .player-stats{font-size:.82rem;opacity:.72;margin-bottom:1.25rem;}
+    .current-bid{font-size:3.2rem;font-weight:900;color:#fbbf24;margin:.5rem 0;}
+    .bid-label{font-size:.78rem;opacity:.7;margin-bottom:.2rem;}
+    .leader{font-size:1rem;font-weight:800;margin-bottom:1.25rem;}
+    .leader.you{color:#fbbf24;}.leader.bot{color:#f87171;}
+
+    .action-bar{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;}
+    .btn-bid{background:#fbbf24;color:#1e3a8a;font-weight:900;padding:.75rem 2rem;border-radius:10px;border:none;cursor:pointer;font-size:1.05rem;transition:all .15s;}
+    .btn-bid:hover:not(:disabled){background:#f59e0b;transform:scale(1.05);}
+    .btn-bid:disabled{opacity:.4;cursor:not-allowed;}
+    .btn-pass{background:rgba(255,255,255,.15);color:#fff;font-weight:700;padding:.75rem 1.75rem;border-radius:10px;border:2px solid rgba(255,255,255,.4);cursor:pointer;font-size:.95rem;}
+    .btn-pass:hover{background:rgba(255,255,255,.25);}
+
+    .bots-row{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin-top:.75rem;}
+    .bot-chip{padding:.25rem .7rem;border-radius:999px;font-size:.72rem;font-weight:700;border:2px solid transparent;background:rgba(255,255,255,.15);color:#fff;}
+    .bot-chip.leading{border-color:#fbbf24;background:rgba(251,191,36,.25);color:#fbbf24;}
+    .bot-chip.out{opacity:.28;text-decoration:line-through;}
+    .bot-chip.you{background:#fbbf24;color:#1e3a8a;font-weight:900;}
+
+    .timer-bar{height:5px;background:rgba(255,255,255,.2);border-radius:999px;margin-top:1rem;overflow:hidden;}
+    .timer-fill{height:100%;background:#fbbf24;border-radius:999px;transition:width 1s linear;}
+    .bid-hint{font-size:.76rem;opacity:.7;margin-top:.6rem;}
+
+    /* Sidebar */
+    .sidebar-panel{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:.85rem;}
+    .sidebar-panel h3{font-size:.9rem;font-weight:800;color:var(--primary-dark);margin-bottom:.65rem;}
+    .purse-display{font-size:2rem;font-weight:900;color:#059669;text-align:center;margin:.4rem 0;}
+    .purse-display.low{color:#dc2626;}
+    .purse-bar{height:9px;background:#f3f4f6;border-radius:999px;overflow:hidden;margin:.4rem 0;}
+    .purse-bar-fill{height:100%;border-radius:999px;transition:width .4s;}
+    .squad-list{max-height:260px;overflow-y:auto;}
+    .squad-item{display:flex;justify-content:space-between;align-items:center;padding:.42rem 0;border-bottom:1px solid #f3f4f6;font-size:.82rem;}
+    .squad-item:last-child{border:none;}
+    .squad-item .sn{font-weight:700;color:var(--primary-dark);}
+    .squad-item .sp{font-weight:800;color:#059669;}
+
+    .log-box{background:#0f172a;font-family:monospace;font-size:.76rem;padding:.75rem;border-radius:8px;height:160px;overflow-y:auto;}
+    .log-box .ll{padding:.07rem 0;border-bottom:1px solid rgba(255,255,255,.04);}
+    .log-box .sold{color:#fbbf24;font-weight:700;}
+    .log-box .pass{color:#94a3b8;}
+    .log-box .you{color:#60a5fa;font-weight:700;}
+    .log-ipl .ll{color:#4ade80;}
+    .log-wpl .ll{color:#c4b5fd;}
+
+    /* End */
+    .end-screen{text-align:center;padding:3rem 1.5rem;}
+    .end-trophy{font-size:4rem;margin-bottom:1rem;}
+    .end-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1rem;max-width:600px;margin:1.5rem auto;}
+  </style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-brand">🏏 <span>IPL Manager</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="teams.html">Teams</a></li><li><a href="player-history.html">Players</a></li>
+    <li><a href="best-team.html">Best XI</a></li><li><a href="live-match.html">Live Match</a></li>
+    <li><a href="auction.html">Auction</a></li><li><a href="predictions.html">Predictions</a></li>
+  </ul>
+</div></nav>
+
+<div class="page-header"><div class="container">
+  <h1>🎮 Play Live Auction</h1>
+  <p>Pick Men's IPL or Women's WPL — bid against AI bots and build your dream squad</p>
+</div></div>
+
+<div class="container" style="padding-bottom:3rem;">
+
+  <!-- ══════════ SCREEN 1: LEAGUE SELECT ══════════ -->
+  <div id="screen-league">
+    <div style="text-align:center;margin-bottom:1rem;font-size:1rem;font-weight:700;color:var(--primary-dark);">Step 1 — Choose League</div>
+    <div class="league-select">
+      <div class="league-card" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);" onclick="selectLeague('ipl')" id="card-ipl">
+        <div class="ico">🏏</div>
+        <h2>Men's IPL</h2>
+        <p>Bid for all 150 IPL players across 10 franchises</p>
+        <div class="meta">150 Players · 10 Teams · ₹120Cr Purse</div>
+      </div>
+      <div class="league-card" style="background:linear-gradient(135deg,#6d28d9,#a855f7);" onclick="selectLeague('wpl')" id="card-wpl">
+        <div class="ico">👩</div>
+        <h2>Women's WPL</h2>
+        <p>Bid for all 90 WPL players across 5 franchises</p>
+        <div class="meta">90 Players · 5 Teams · ₹60Cr Purse</div>
+      </div>
+    </div>
+    <div id="league-next" style="display:none;text-align:center;margin-top:1rem;">
+      <button class="btn btn-primary btn-lg" id="btn-league-next">Next: Pick Your Team →</button>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN 2: TEAM SETUP ══════════ -->
+  <div id="screen-setup" style="display:none;" class="setup-screen">
+    <div class="card" style="padding:1.75rem;">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;">
+        <button class="btn btn-outline btn-sm" onclick="goBack()">← Back</button>
+        <div>
+          <h2 style="font-size:1.2rem;color:var(--primary-dark);margin:0;">Step 2 — Pick Your Franchise</h2>
+          <p style="font-size:.85rem;color:var(--text-muted);margin:0;" id="setup-subtitle">AI bots control the other teams</p>
+        </div>
+      </div>
+      <div class="team-pick-grid" id="team-pick-grid"></div>
+      <div id="setup-next" style="display:none;margin-top:1.5rem;text-align:center;">
+        <div style="margin-bottom:1rem;display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;">
+          <div>
+            <label style="font-size:.82rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:.3rem;">Your Purse (₹ Cr)</label>
+            <input type="number" id="purse-input" value="120" min="10" max="300" style="text-align:center;font-size:1.4rem;font-weight:800;width:110px;padding:.55rem;border:2px solid var(--border);border-radius:8px;">
+          </div>
+          <div>
+            <label style="font-size:.82rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:.3rem;">Timer per Player (secs)</label>
+            <input type="number" id="timer-input" value="8" min="4" max="20" style="text-align:center;font-size:1.4rem;font-weight:800;width:90px;padding:.55rem;border:2px solid var(--border);border-radius:8px;">
+          </div>
+        </div>
+        <button class="btn btn-lg" id="btn-start-game" style="min-width:220px;">🚀 Start Auction</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN 3: GAME ══════════ -->
+  <div id="screen-game" style="display:none;">
+    <div class="game-layout">
+      <div>
+        <!-- Stage -->
+        <div class="stage" id="stage">
+          <div class="lot-badge">LOT <span id="lot-num">1</span> / <span id="lot-total">150</span></div>
+          <div class="player-name" id="g-name">—</div>
+          <div class="player-role" id="g-role">—</div>
+          <div class="player-stats" id="g-stats">—</div>
+          <div class="bid-label">CURRENT BID</div>
+          <div class="current-bid" id="g-bid">₹0 Cr</div>
+          <div class="leader" id="g-leader">Loading...</div>
+          <div class="bots-row" id="bots-row"></div>
+          <div class="action-bar" id="action-bar" style="display:none;">
+            <button class="btn-bid" id="btn-bid">🔨 Bid ₹<span id="next-bid">0.5</span> Cr</button>
+            <button class="btn-pass" id="btn-pass">✋ Pass</button>
+          </div>
+          <div class="bid-hint" id="bid-hint"></div>
+          <div class="timer-bar"><div class="timer-fill" id="timer-fill" style="width:100%;"></div></div>
+        </div>
+        <!-- Log -->
+        <div class="sidebar-panel" style="margin-top:1rem;">
+          <h3>📋 Live Auction Log</h3>
+          <div class="log-box" id="game-log"></div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div>
+        <div class="sidebar-panel">
+          <h3>💼 Your Purse — <span id="team-label-side">—</span></h3>
+          <div class="purse-display" id="my-purse">₹120 Cr</div>
+          <div class="purse-bar"><div class="purse-bar-fill" id="purse-fill" style="width:100%;background:#059669;"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:.76rem;color:var(--text-muted);">
+            <span>Spent: ₹<span id="my-spent">0</span>Cr</span>
+            <span>Players: <span id="my-count">0</span></span>
+          </div>
+        </div>
+        <div class="sidebar-panel">
+          <h3>🏏 Your Squad (<span id="squad-count">0</span>)</h3>
+          <div class="squad-list" id="squad-list"><p style="color:var(--text-muted);font-size:.82rem;text-align:center;padding:1rem;">No players yet</p></div>
+        </div>
+        <div class="sidebar-panel">
+          <h3>🤖 AI Franchises</h3>
+          <div id="bots-status" style="font-size:.8rem;"></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-quit" style="width:100%;margin-top:.5rem;">🏁 End Auction Early</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN 4: END ══════════ -->
+  <div id="screen-end" style="display:none;" class="end-screen">
+    <div class="end-trophy" id="end-trophy">🏆</div>
+    <h2 id="end-title">Auction Complete!</h2>
+    <p style="font-size:.95rem;color:var(--text-muted);" id="end-subtitle"></p>
+    <div class="end-stats" id="end-stats"></div>
+    <div style="max-width:580px;margin:1.5rem auto;">
+      <h3 style="font-size:1.05rem;color:var(--primary-dark);margin-bottom:.75rem;">Your Final Squad</h3>
+      <div class="card table-wrapper">
+        <table><thead><tr><th>#</th><th>Player</th><th>Role</th><th>Price Paid</th></tr></thead>
+        <tbody id="end-squad"></tbody></table>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-lg" onclick="location.reload()">🔄 Play Again</button>
+      <a href="auction.html" class="btn btn-outline btn-lg">← Auction Hub</a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer"><strong>IPL Team Management System</strong> — Interactive AI Auction Game</footer>
+
+<script>
+// ── CONSTANTS ──────────────────────────────────────────────────────────────────
+const IPL_TEAMS={
+  'Chennai Super Kings':'#f59e0b','Mumbai Indians':'#0284c7','Royal Challengers Bangalore':'#ef4444',
+  'Kolkata Knight Riders':'#7c3aed','Gujarat Titans':'#0f766e','Sunrisers Hyderabad':'#f97316',
+  'Rajasthan Royals':'#ec4899','Delhi Capitals':'#3b82f6','Lucknow Super Giants':'#06b6d4','Punjab Kings':'#e11d48'
+};
+const IPL_CODE={
+  'Chennai Super Kings':'CSK','Mumbai Indians':'MI','Royal Challengers Bangalore':'RCB',
+  'Kolkata Knight Riders':'KKR','Gujarat Titans':'GT','Sunrisers Hyderabad':'SRH',
+  'Rajasthan Royals':'RR','Delhi Capitals':'DC','Lucknow Super Giants':'LSG','Punjab Kings':'PBKS'
+};
+const WPL_TEAMS={
+  'Royal Challengers Bangalore Women':'#ef4444','Delhi Capitals Women':'#3b82f6',
+  'Mumbai Indians Women':'#0284c7','UP Warriorz':'#f97316','Gujarat Giants Women':'#059669'
+};
+const WPL_CODE={
+  'Royal Challengers Bangalore Women':'RCB-W','Delhi Capitals Women':'DC-W',
+  'Mumbai Indians Women':'MI-W','UP Warriorz':'UPW','Gujarat Giants Women':'GG-W'
+};
+
+// ── STATE ──────────────────────────────────────────────────────────────────────
+let league='ipl', TEAMS={}, CODES={};
+let allPlayers=[], myTeam='', myPurse=120, mySpent=0, mySquad=[];
+let botPurses={}, botSquads={}, botStatus={};
+let aQueue=[], aIdx=0, currentBid=0, currentLeader=null, bidIncrement=0.5;
+let roundActive=false, timerSeconds=8, timerInterval=null;
+
+// ── LEAGUE SELECT ──────────────────────────────────────────────────────────────
+function selectLeague(l){
+  league=l;
+  document.getElementById('card-ipl').classList.toggle('selected',l==='ipl');
+  document.getElementById('card-wpl').classList.toggle('selected',l==='wpl');
+  document.getElementById('league-next').style.display='block';
+}
+
+document.getElementById('btn-league-next').onclick=()=>{
+  if(!league){alert('Pick a league first!');return;}
+  TEAMS=league==='ipl'?IPL_TEAMS:WPL_TEAMS;
+  CODES=league==='ipl'?IPL_CODE:WPL_CODE;
+  const purse=league==='ipl'?120:60;
+  document.getElementById('purse-input').value=purse;
+
+  // Build team picks
+  const grid=document.getElementById('team-pick-grid');
+  grid.innerHTML=Object.keys(TEAMS).map(t=>`
+    <div class="team-pick" data-team="${t}" onclick="pickTeam('${t}')" style="border-color:transparent;">
+      <div class="logo" style="background:${TEAMS[t]};">${CODES[t]}</div>
+      <div class="name">${t}</div>
+      <div class="sub">${CODES[t]} · ${league==='wpl'?'WPL':'IPL'} Franchise</div>
+    </div>`).join('');
+
+  document.getElementById('setup-subtitle').textContent=`${Object.keys(TEAMS).length-1} AI bots control the other ${league==='wpl'?'WPL':'IPL'} franchises`;
+  document.getElementById('btn-start-game').style.background=league==='wpl'?'#7c3aed':'var(--primary)';
+
+  document.getElementById('screen-league').style.display='none';
+  document.getElementById('screen-setup').style.display='block';
+};
+
+function goBack(){
+  document.getElementById('screen-setup').style.display='none';
+  document.getElementById('screen-league').style.display='block';
+}
+
+function pickTeam(team){
+  myTeam=team;
+  document.querySelectorAll('.team-pick').forEach(p=>{
+    p.classList.remove('selected');
+    p.style.borderColor='transparent';
+  });
+  const el=document.querySelector(`[data-team="${team}"]`);
+  el.classList.add('selected');
+  el.style.borderColor=TEAMS[team];
+  document.getElementById('setup-next').style.display='block';
+}
+
+// ── START GAME ─────────────────────────────────────────────────────────────────
+document.getElementById('btn-start-game').onclick=async()=>{
+  myPurse=parseFloat(document.getElementById('purse-input').value)||120;
+  timerSeconds=parseInt(document.getElementById('timer-input').value)||8;
+
+  const url=league==='ipl'
+    ?'http://localhost:3000/api/players?limit=200'
+    :'http://localhost:3000/api/wpl?limit=200';
+  try{
+    const j=await fetch(url).then(r=>r.json());
+    allPlayers=j.data||[];
+    if(!allPlayers.length){alert('No players found in DB. Run: node seed.js');return;}
+  }catch{alert('Cannot connect. Run: node server.js');return;}
+
+  // Init bots
+  Object.keys(TEAMS).filter(t=>t!==myTeam).forEach(t=>{
+    botPurses[t]=myPurse; botSquads[t]=[]; botStatus[t]='active';
+  });
+  mySpent=0; mySquad=[];
+
+  // Queue sorted by performance score
+  aQueue=[...allPlayers].sort((a,b)=>(b.performance_score||0)-(a.performance_score||0));
+  aIdx=0;
+
+  // Set stage style
+  const stage=document.getElementById('stage');
+  stage.className='stage '+(league==='wpl'?'stage-wpl':'stage-ipl');
+  document.getElementById('game-log').className='log-box '+(league==='wpl'?'log-wpl':'log-ipl');
+  document.getElementById('team-label-side').textContent=CODES[myTeam]||myTeam;
+  document.getElementById('lot-total').textContent=aQueue.length;
+
+  document.getElementById('screen-setup').style.display='none';
+  document.getElementById('screen-game').style.display='block';
+
+  glog(`🎯 ${CODES[myTeam]} (YOU) joins ${league.toUpperCase()} auction · Purse ₹${myPurse}Cr`);
+  updateSidebar();
+  startNextPlayer();
+};
+
+// ── LOG ────────────────────────────────────────────────────────────────────────
+function glog(msg,cls=''){
+  const d=document.getElementById('game-log');
+  d.innerHTML+=`<div class="ll ${cls}">${msg}</div>`;
+  d.scrollTop=d.scrollHeight;
+}
+
+// ── SIDEBAR ────────────────────────────────────────────────────────────────────
+function updateSidebar(){
+  const rem=myPurse-mySpent;
+  document.getElementById('my-purse').textContent=`₹${rem.toFixed(1)} Cr`;
+  document.getElementById('my-purse').className='purse-display'+(rem<(myPurse*.15)?' low':'');
+  document.getElementById('my-spent').textContent=mySpent.toFixed(1);
+  document.getElementById('my-count').textContent=mySquad.length;
+  document.getElementById('squad-count').textContent=mySquad.length;
+  const pct=Math.round((mySpent/myPurse)*100);
+  document.getElementById('purse-fill').style.width=pct+'%';
+  document.getElementById('purse-fill').style.background=rem<(myPurse*.15)?'#dc2626':'#059669';
+  document.getElementById('squad-list').innerHTML=mySquad.length
+    ?mySquad.map(p=>`<div class="squad-item"><div><span class="sn">${p.name}</span> <span style="font-size:.7rem;color:var(--text-muted)">· ${p.role}</span></div><span class="sp">₹${p.price}Cr</span></div>`).join('')
+    :'<p style="color:var(--text-muted);font-size:.82rem;text-align:center;padding:.75rem;">No players yet</p>';
+  document.getElementById('bots-status').innerHTML=Object.keys(TEAMS).filter(t=>t!==myTeam).map(t=>{
+    const sp=botSquads[t].reduce((s,p)=>s+p.price,0);
+    const rem=botPurses[t]-sp;
+    return `<div style="display:flex;justify-content:space-between;padding:.28rem 0;border-bottom:1px solid #f3f4f6;">
+      <span style="font-weight:700;color:${TEAMS[t]};font-size:.8rem;">${CODES[t]}</span>
+      <span style="font-size:.78rem;">₹${rem.toFixed(1)}Cr · ${botSquads[t].length}pl</span>
+    </div>`;
+  }).join('');
+}
+
+// ── NEXT PLAYER ────────────────────────────────────────────────────────────────
+function startNextPlayer(){
+  if(aIdx>=aQueue.length){endAuction();return;}
+  const p=aQueue[aIdx];
+  // Base price from ML predicted price stored in DB, fallback to score-based
+  currentBid=p.ml_predicted_price
+    ? Math.max(0.5, Math.round(p.ml_predicted_price*0.6*10)/10)
+    : parseFloat(((p.performance_score||50)*0.08).toFixed(1));
+  bidIncrement=league==='wpl'?0.3:0.5;
+  currentLeader=null; roundActive=true;
+  Object.keys(TEAMS).forEach(t=>{if(t!==myTeam) botStatus[t]='active';});
+
+  document.getElementById('lot-num').textContent=aIdx+1;
+  document.getElementById('g-name').textContent=p.name+(p.is_captain?' 👑':'');
+  document.getElementById('g-role').textContent=`${p.role} · ${p.team} · ${p.nationality||'Indian'}`;
+  document.getElementById('g-stats').textContent=
+    `Score: ${p.performance_score} · Runs: ${p.runs||0} · Wkts: ${p.wickets||0} · `+
+    `Avg: ${p.batting_avg||'—'} · SR: ${p.strike_rate||'—'} · `+
+    `Form: ${p.recent_form||'—'} · Fitness: ${p.fitness_score||'—'}`;
+  document.getElementById('g-bid').textContent=`₹${currentBid} Cr`;
+  document.getElementById('g-leader').textContent='Base price set — Bid now!';
+  document.getElementById('g-leader').className='leader';
+  renderChips();
+  document.getElementById('action-bar').style.display='flex';
+  document.getElementById('btn-bid').disabled=false;
+  document.getElementById('btn-pass').disabled=false;
+  document.getElementById('next-bid').textContent=(currentBid+bidIncrement).toFixed(1);
+  document.getElementById('bid-hint').textContent=`Your purse: ₹${(myPurse-mySpent).toFixed(1)}Cr remaining`;
+  glog(`\n📋 LOT ${aIdx+1}: ${p.name} (${p.role}) · Base ₹${currentBid}Cr · ML Value: ₹${p.ml_predicted_price||'—'}Cr`);
+  startTimer();
+}
+
+function renderChips(){
+  document.getElementById('bots-row').innerHTML=
+    `<div class="bot-chip you">${CODES[myTeam]} (YOU)</div>`+
+    Object.keys(TEAMS).filter(t=>t!==myTeam).map(t=>
+      `<div class="bot-chip ${currentLeader===t?'leading':''} ${botStatus[t]==='out'?'out':''}" id="chip-${t.replace(/\s/g,'_')}">${CODES[t]}</div>`
+    ).join('');
+}
+
+// ── TIMER ──────────────────────────────────────────────────────────────────────
+function startTimer(){
+  let t=timerSeconds;
+  document.getElementById('timer-fill').style.transition=`width ${timerSeconds}s linear`;
+  document.getElementById('timer-fill').style.width='100%';
+  clearInterval(timerInterval);
+  setTimeout(()=>{
+    document.getElementById('timer-fill').style.transition=`width ${timerSeconds}s linear`;
+    document.getElementById('timer-fill').style.width='0%';
+  },50);
+  timerInterval=setInterval(()=>{
+    t--;
+    if(t<=0){ clearInterval(timerInterval); aiBidRound(); }
+  },1000);
+}
+
+// ── YOU BID / PASS ─────────────────────────────────────────────────────────────
+document.getElementById('btn-bid').onclick=()=>{
+  if(!roundActive) return;
+  const next=parseFloat((currentBid+bidIncrement).toFixed(1));
+  if(mySpent+next>myPurse){alert(`Not enough purse! You have ₹${(myPurse-mySpent).toFixed(1)}Cr left.`);return;}
+  currentBid=next; currentLeader=myTeam;
+  document.getElementById('g-bid').textContent=`₹${currentBid} Cr`;
+  document.getElementById('g-leader').textContent=`🎯 ${CODES[myTeam]} (YOU) is leading!`;
+  document.getElementById('g-leader').className='leader you';
+  document.getElementById('next-bid').textContent=(currentBid+bidIncrement).toFixed(1);
+  renderChips();
+  glog(`🔨 ${CODES[myTeam]} (YOU) bids ₹${currentBid}Cr`,'you');
+  startTimer();
+};
+
+document.getElementById('btn-pass').onclick=()=>{
+  if(!roundActive) return;
+  glog(`✋ ${CODES[myTeam]} (YOU) passes`,'pass');
+  document.getElementById('action-bar').style.display='none';
+  clearInterval(timerInterval);
+  aiFinalRound();
+};
+
+// ── AI BID ROUND (after your timer expires) ────────────────────────────────────
+function aiBidRound(){
+  let someoneBid=false;
+  Object.keys(TEAMS).forEach(t=>{
+    if(t===myTeam||botStatus[t]==='out') return;
+    const p=aQueue[aIdx];
+    const mlVal=p.ml_predicted_price||((p.performance_score||50)*0.15);
+    const valuation=mlVal*(0.75+Math.random()*.7);
+    const remaining=botPurses[t]-botSquads[t].reduce((s,x)=>s+x.price,0);
+    const next=parseFloat((currentBid+bidIncrement).toFixed(1));
+    const hasRole=botSquads[t].filter(x=>x.role===p.role).length;
+    const needRole=p.role==='Bowler'?hasRole<4:p.role==='Batsman'?hasRole<3:hasRole<2;
+    if(valuation>=next && remaining>=next && needRole && Math.random()>0.3){
+      currentBid=next; currentLeader=t; someoneBid=true;
+      document.getElementById('g-bid').textContent=`₹${currentBid} Cr`;
+      document.getElementById('g-leader').textContent=`🤖 ${CODES[t]} is leading`;
+      document.getElementById('g-leader').className='leader bot';
+      document.getElementById('next-bid').textContent=(currentBid+bidIncrement).toFixed(1);
+      renderChips();
+      glog(`🤖 ${CODES[t]} bids ₹${currentBid}Cr`);
+    } else {
+      botStatus[t]='out';
+      renderChips();
+    }
+  });
+
+  if(!someoneBid && currentLeader===myTeam){ sellToYou(); }
+  else if(!someoneBid && currentLeader && currentLeader!==myTeam){ sellToBot(currentLeader); }
+  else if(!someoneBid && !currentLeader){
+    glog(`❌ ${aQueue[aIdx].name} UNSOLD`,'pass');
+    aIdx++; setTimeout(startNextPlayer,1500);
+  } else { startTimer(); }
+}
+
+// ── AI FINAL ROUND (you passed) ────────────────────────────────────────────────
+function aiFinalRound(){
+  let more=true;
+  while(more){
+    more=false;
+    Object.keys(TEAMS).forEach(t=>{
+      if(t===myTeam||botStatus[t]==='out') return;
+      const p=aQueue[aIdx];
+      const mlVal=p.ml_predicted_price||((p.performance_score||50)*0.15);
+      const valuation=mlVal*(0.75+Math.random()*.7);
+      const remaining=botPurses[t]-botSquads[t].reduce((s,x)=>s+x.price,0);
+      const next=parseFloat((currentBid+bidIncrement).toFixed(1));
+      if(valuation>=next && remaining>=next && Math.random()>0.4){
+        currentBid=next; currentLeader=t; more=true;
+        document.getElementById('g-bid').textContent=`₹${currentBid} Cr`;
+        document.getElementById('g-leader').textContent=`🤖 ${CODES[t]} is leading`;
+        document.getElementById('g-leader').className='leader bot';
+        renderChips();
+        glog(`🤖 ${CODES[t]} bids ₹${currentBid}Cr`);
+      } else { botStatus[t]='out'; renderChips(); }
+    });
+  }
+  if(currentLeader && currentLeader!==myTeam){ sellToBot(currentLeader); }
+  else {
+    glog(`❌ ${aQueue[aIdx].name} UNSOLD`,'pass');
+    aIdx++; setTimeout(startNextPlayer,1500);
+  }
+}
+
+// ── SELL ───────────────────────────────────────────────────────────────────────
+function sellToYou(){
+  roundActive=false; clearInterval(timerInterval);
+  const p=aQueue[aIdx];
+  mySpent+=currentBid; mySquad.push({...p,price:currentBid});
+  document.getElementById('action-bar').style.display='none';
+  document.getElementById('g-leader').textContent=`✅ SOLD to ${CODES[myTeam]} (YOU)!`;
+  document.getElementById('g-leader').className='leader you';
+  glog(`✅ SOLD: ${p.name} → ${CODES[myTeam]} (YOU) ₹${currentBid}Cr`,'sold');
+  updateSidebar(); aIdx++;
+  setTimeout(startNextPlayer,2500);
+}
+
+function sellToBot(team){
+  roundActive=false; clearInterval(timerInterval);
+  const p=aQueue[aIdx];
+  botSquads[team].push({...p,price:currentBid});
+  document.getElementById('action-bar').style.display='none';
+  document.getElementById('g-leader').textContent=`✅ SOLD to ${CODES[team]}`;
+  document.getElementById('g-leader').className='leader bot';
+  glog(`✅ SOLD: ${p.name} → ${CODES[team]} ₹${currentBid}Cr`,'sold');
+  updateSidebar(); aIdx++;
+  setTimeout(startNextPlayer,2500);
+}
+
+// ── END AUCTION ────────────────────────────────────────────────────────────────
+function endAuction(){
+  clearInterval(timerInterval);
+  document.getElementById('screen-game').style.display='none';
+  document.getElementById('screen-end').style.display='block';
+  const rem=myPurse-mySpent;
+  const best=mySquad.length?[...mySquad].sort((a,b)=>b.price-a.price)[0]:null;
+  document.getElementById('end-trophy').textContent=league==='wpl'?'👩':'🏆';
+  document.getElementById('end-title').textContent=`${CODES[myTeam]} — ${league.toUpperCase()} Auction Complete!`;
+  document.getElementById('end-subtitle').textContent=`Bought ${mySquad.length} players · Spent ₹${mySpent.toFixed(1)}Cr · ₹${rem.toFixed(1)}Cr left`;
+  document.getElementById('end-stats').innerHTML=`
+    <div class="stat-box"><div class="stat-num">${mySquad.length}</div><div class="stat-label">Players Bought</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:#dc2626;">₹${mySpent.toFixed(1)}Cr</div><div class="stat-label">Total Spent</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:#059669;">₹${rem.toFixed(1)}Cr</div><div class="stat-label">Remaining</div></div>
+    <div class="stat-box"><div class="stat-num" style="font-size:.88rem;">${best?.name||'—'}</div><div class="stat-label">Biggest Buy ₹${best?.price||0}Cr</div></div>`;
+  document.getElementById('end-squad').innerHTML=mySquad.length
+    ?mySquad.map((p,i)=>`<tr><td>${i+1}</td><td><strong>${p.name}</strong></td><td style="font-size:.82rem">${p.role}</td><td style="font-weight:800;color:#059669;">₹${p.price}Cr</td></tr>`).join('')
+    :'<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No players bought</td></tr>';
+}
+
+document.getElementById('btn-quit').onclick=()=>{if(confirm('End auction now?'))endAuction();};
+</script>
+</body>
+</html>

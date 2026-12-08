@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Players — IPL & WPL Manager</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/player-history.css">
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-brand">🏏 <span>Sports Manager</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="teams.html">Teams</a></li><li><a href="player-history.html" class="active">Players</a></li>
+    <li><a href="best-team.html">Best XI</a></li><li><a href="live-match.html">Live Match</a></li>
+    <li><a href="auction.html">Auction</a></li><li><a href="predictions.html">Predictions</a></li>
+  </ul>
+</div></nav>
+
+<div class="page-header"><div class="container">
+  <h1>📋 All Players — IPL &amp; WPL</h1>
+  <p>Search, filter and sort all 240 players (150 IPL + 90 WPL) from MongoDB</p>
+</div></div>
+
+<div class="container">
+
+  <!-- League tabs -->
+  <div style="display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+    <button class="btn btn-primary btn-sm ph-league active" data-league="ipl">🏏 IPL Players (150)</button>
+    <button class="btn btn-outline btn-sm ph-league" data-league="wpl">👩 WPL Players (90)</button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-bar">
+    <label>Search:</label>
+    <input type="search" id="ph-search" placeholder="Name or team...">
+    <label id="ph-team-label">Team:</label>
+    <select id="ph-team"><option value="">All Teams</option></select>
+    <label>Role:</label>
+    <select id="ph-role">
+      <option value="">All Roles</option>
+      <option>Batsman</option><option>Bowler</option>
+      <option>All-Rounder</option><option>Wicketkeeper-Batsman</option>
+    </select>
+    <label>Nat.:</label>
+    <select id="ph-nat"><option value="">All</option><option>Indian</option><option>Foreign</option></select>
+    <label>Sort:</label>
+    <select id="ph-sort">
+      <option value="-performance_score">Score ↓</option>
+      <option value="-runs">Runs ↓</option>
+      <option value="-wickets">Wickets ↓</option>
+      <option value="-strike_rate">Strike Rate ↓</option>
+      <option value="-matches">Matches ↓</option>
+      <option value="name">Name A–Z</option>
+    </select>
+    <button class="btn btn-primary btn-sm" id="ph-apply">Apply</button>
+    <button class="btn btn-outline btn-sm" id="ph-reset">Reset</button>
+  </div>
+
+  <div class="results-count" id="results-count"></div>
+  <div id="ph-loading" class="spinner">Loading players...</div>
+
+  <div class="card table-wrapper" id="ph-wrap" style="display:none;">
+    <table id="ph-table">
+      <thead><tr>
+        <th>#</th><th>Player</th><th>Team</th><th>Role</th><th>Nat.</th>
+        <th>Age</th><th>Matches</th><th>Runs</th><th>Bat Avg</th>
+        <th>Strike Rate</th><th>50s</th><th>100s</th><th>Wickets</th>
+        <th>Economy</th><th>Fitness</th><th>Form</th><th>Label</th><th>ML Price</th><th>Score</th>
+      </tr></thead>
+      <tbody id="ph-tbody"></tbody>
+    </table>
+  </div>
+  <div class="pagination" id="pg"></div>
+</div>
+
+<footer class="footer"><strong>Sports Team Management System</strong> — IPL &amp; WPL Live Data</footer>
+
+<script>
+const PS=25; let all=[], filtered=[], page=1, currentLeague='ipl';
+
+const sc=v=>{const c=v>=90?'#059669':v>=75?'#d97706':'#dc2626';return `<strong style="color:${c}">${v}</strong>`;};
+
+function labelBadge(l){
+  const map={Elite:'#fef3c7:color:#92400e',Strong:'#d1fae5:color:#065f46',Average:'#dbeafe:color:#1d4ed8',Weak:'#fee2e2:color:#991b1b'};
+  const s=map[l]||'#f3f4f6:color:#374151'; const [bg,c]=s.split(':');
+  return `<span style="background:${bg};${c};padding:1px 7px;border-radius:999px;font-size:.7rem;font-weight:700;">${l||'—'}</span>`;
+}
+function roleStyle(r){
+  const map={Batsman:'#dbeafe:color:#1d4ed8',Bowler:'#d1fae5:color:#065f46','All-Rounder':'#fef3c7:color:#92400e','Wicketkeeper-Batsman':'#ede9fe:color:#5b21b6'};
+  const s=map[r]||'#f3f4f6:color:#374151'; const [bg,c]=s.split(':');
+  return `<span style="background:${bg};${c};padding:1px 7px;border-radius:999px;font-size:.7rem;font-weight:700;">${r||'—'}</span>`;
+}
+
+function render(){
+  const start=(page-1)*PS, slice=filtered.slice(start,start+PS);
+  document.getElementById('ph-tbody').innerHTML=slice.map((p,i)=>`<tr>
+    <td style="color:var(--text-muted)">${start+i+1}</td>
+    <td style="font-weight:700;color:var(--primary-dark)">${p.name}${p.is_captain?' 👑':''}</td>
+    <td style="font-size:.82rem">${p.team||'—'}</td>
+    <td>${roleStyle(p.role)}</td>
+    <td><span style="background:${p.nationality==='Indian'?'#dbeafe':'#fef3c7'};color:${p.nationality==='Indian'?'#1d4ed8':'#92400e'};padding:1px 6px;border-radius:999px;font-size:.7rem;font-weight:700;">${p.nationality||'Indian'}</span></td>
+    <td>${p.age||'—'}</td><td>${p.matches||0}</td>
+    <td style="font-weight:700">${p.runs||0}</td><td>${p.batting_avg||'—'}</td>
+    <td>${p.strike_rate||'—'}</td><td>${p.fifties||0}</td><td>${p.hundreds||0}</td>
+    <td style="color:#059669;font-weight:700">${p.wickets||0}</td>
+    <td>${p.economy||'—'}</td><td>${p.fitness_score||'—'}</td>
+    <td>${p.recent_form||'—'}</td>
+    <td>${labelBadge(p.performance_label)}</td>
+    <td style="font-weight:700;color:#059669">${p.ml_predicted_price?'₹'+p.ml_predicted_price+'Cr':'—'}</td>
+    <td>${sc(p.performance_score||0)}</td>
+  </tr>`).join('');
+  document.getElementById('results-count').innerHTML=`Showing <strong>${start+1}–${Math.min(start+PS,filtered.length)}</strong> of <strong>${filtered.length}</strong> players`;
+  document.getElementById('ph-wrap').style.display='block';
+  const tot=Math.ceil(filtered.length/PS);
+  document.getElementById('pg').innerHTML=tot>1?Array.from({length:tot},(_,i)=>i+1).map(p=>`<button class="page-btn${p===page?' active':''}" onclick="goPage(${p})">${p}</button>`).join(''):'';
+}
+
+function goPage(p){page=p;render();window.scrollTo({top:0});}
+
+function applyFilters(){
+  const s=document.getElementById('ph-search').value.toLowerCase();
+  const t=document.getElementById('ph-team').value;
+  const r=document.getElementById('ph-role').value;
+  const nat=document.getElementById('ph-nat').value;
+  const sort=document.getElementById('ph-sort').value;
+  const desc=sort.startsWith('-'), key=sort.replace('-','');
+  filtered=all.filter(p=>{
+    return(!s||p.name.toLowerCase().includes(s)||(p.team||'').toLowerCase().includes(s))
+      &&(!t||p.team===t)&&(!r||p.role===r)&&(!nat||p.nationality===nat);
+  }).sort((a,b)=>{
+    if(key==='name') return desc?b.name.localeCompare(a.name):a.name.localeCompare(b.name);
+    return desc?(b[key]||0)-(a[key]||0):(a[key]||0)-(b[key]||0);
+  });
+  page=1; render();
+}
+
+async function loadLeague(league){
+  currentLeague=league;
+  document.getElementById('ph-loading').style.display='flex';
+  document.getElementById('ph-wrap').style.display='none';
+  document.getElementById('pg').innerHTML='';
+  document.getElementById('results-count').textContent='Loading...';
+  document.getElementById('ph-search').value='';
+  document.getElementById('ph-team').value='';
+  document.getElementById('ph-role').value='';
+  document.getElementById('ph-nat').value='';
+  document.getElementById('ph-sort').value='-performance_score';
+
+  const url=league==='ipl'
+    ?'http://localhost:3000/api/players?limit=200'
+    :'http://localhost:3000/api/wpl?limit=200';
+  try{
+    const j=await fetch(url).then(r=>r.json());
+    all=j.data||[];
+    filtered=[...all];
+    document.getElementById('ph-loading').style.display='none';
+
+    const sel=document.getElementById('ph-team');
+    sel.innerHTML='<option value="">All Teams</option>';
+    [...new Set(all.map(p=>p.team).filter(Boolean))].sort().forEach(t=>{
+      const o=document.createElement('option'); o.value=o.textContent=t; sel.appendChild(o);
+    });
+    render();
+  }catch(e){
+    document.getElementById('ph-loading').innerHTML='<div class="alert alert-error">Cannot connect — run <code>node server.js</code></div>';
+  }
+}
+
+document.querySelectorAll('.ph-league').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.ph-league').forEach(b=>{b.classList.remove('btn-primary','active');b.classList.add('btn-outline');});
+  btn.classList.add('btn-primary','active'); btn.classList.remove('btn-outline');
+  loadLeague(btn.dataset.league);
+}));
+
+document.getElementById('ph-apply').onclick=applyFilters;
+document.getElementById('ph-search').onkeyup=e=>{if(e.key==='Enter')applyFilters();};
+document.getElementById('ph-reset').onclick=()=>{
+  ['ph-search','ph-team','ph-role','ph-nat'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ph-sort').value='-performance_score';
+  filtered=[...all]; page=1; render();
+};
+
+document.addEventListener('DOMContentLoaded',()=>loadLeague('ipl'));
+</script>
+</body>
+</html>

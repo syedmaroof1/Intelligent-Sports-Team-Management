@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Page-Specific Stylesheet: performance.html (Player Performance Radar)
+   ========================================================================== */
+
+.radar-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.radar-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  text-align: left;
+}

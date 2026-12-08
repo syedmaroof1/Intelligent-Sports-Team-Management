@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Franchise Pricing & Subscriptions — AthletiX IPL AI</title>
+  <meta name="description" content="Flexible enterprise pricing plans for official IPL teams, cricket academies, and sports analysts.">
+  
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/pricing.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏏</text></svg>">
+</head>
+<body>
+
+  <div class="bg-mesh-container">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+  <div class="bg-grid-overlay"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box">🏏</div>
+        <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About ML</a>
+        <a href="features.html" class="nav-link">IPL Features</a>
+        <a href="projects.html" class="nav-link">Models</a>
+        <a href="dashboard.html" class="nav-link">Live Dashboard</a>
+        <a href="pricing.html" class="nav-link active">Pricing</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Launch Dashboard</a>
+      </div>
+
+      <div class="hamburger-btn">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About ML Architecture</a>
+    <a href="features.html" class="nav-link">IPL AI Features</a>
+    <a href="projects.html" class="nav-link">Case Studies</a>
+    <a href="dashboard.html" class="nav-link">Live Platform Dashboard</a>
+    <a href="pricing.html" class="nav-link active">Franchise Plans</a>
+    <a href="contact.html" class="nav-link">Contact & Support</a>
+  </div>
+
+  <main style="padding-top: calc(var(--nav-height) + 2rem);">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge badge-cyan">Pricing & Plans</div>
+          <h2>IPL Franchise Tier Subscriptions</h2>
+          <p class="subtitle">Flexible enterprise pricing for professional teams, academies, and cricket analysts.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:2rem;">
+          <div class="glass-card">
+            <h3 style="font-size:1.5rem; margin-bottom:0.5rem;">Analyst Tier</h3>
+            <div style="font-size:2.2rem; font-weight:800; margin-bottom:1.5rem;">$499 <span style="font-size:0.9rem; color:var(--text-muted);">/mo</span></div>
+            <ul style="color:var(--text-muted); font-size:0.92rem; display:flex; flex-direction:column; gap:0.75rem; margin-bottom:2rem;">
+              <li>✓ Match Predictor API</li>
+              <li>✓ Basic Player Radar Stats</li>
+              <li>✓ Standard Email Support</li>
+            </ul>
+            <button class="btn btn-secondary" style="width:100%;" onclick="showToast('Selected Analyst Plan', 'info')">Get Started</button>
+          </div>
+
+          <div class="glass-card" style="border-color:var(--primary-indigo-light); box-shadow:var(--shadow-glow);">
+            <div class="badge badge-emerald" style="margin-bottom:1rem;">MOST POPULAR</div>
+            <h3 style="font-size:1.5rem; margin-bottom:0.5rem;">Pro Franchise</h3>
+            <div style="font-size:2.2rem; font-weight:800; margin-bottom:1.5rem;">$2,499 <span style="font-size:0.9rem; color:var(--text-muted);">/mo</span></div>
+            <ul style="color:var(--text-muted); font-size:0.92rem; display:flex; flex-direction:column; gap:0.75rem; margin-bottom:2rem;">
+              <li>✓ Full Match Predictor & Tactical Simulator</li>
+              <li>✓ Unlimited "My XI" Squad Optimizations</li>
+              <li>✓ SHAP Explainability Reports</li>
+              <li>✓ 24/7 Dedicated Sports Data Scientist</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="showToast('Selected Pro Franchise Plan', 'success')">Start Pro Trial</button>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size:1.5rem; margin-bottom:0.5rem;">Elite Enterprise</h3>
+            <div style="font-size:2.2rem; font-weight:800; margin-bottom:1.5rem;">Custom</div>
+            <ul style="color:var(--text-muted); font-size:0.92rem; display:flex; flex-direction:column; gap:0.75rem; margin-bottom:2rem;">
+              <li>✓ Custom On-Premise ML Training</li>
+              <li>✓ Dedicated Bowler Biometric Sensors</li>
+              <li>✓ Full Auction Live Room Integration</li>
+            </ul>
+            <button class="btn btn-secondary" style="width:100%;" onclick="showToast('Contacting Enterprise Sales Team', 'info')">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 AthletiX IPL AI Technologies. All rights reserved.</div>
+        <div>Intelligent Sports Team Management Powered by Machine Learning</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/demo-data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

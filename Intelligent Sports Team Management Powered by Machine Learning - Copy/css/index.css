@@ -1,0 +1,418 @@
+/* ==========================================================================
+   Page-Specific Stylesheet: index.html (Homepage)
+   File: css/index.css
+   Description: Detailed styling for the Hero section, live widget mockup, 
+                architecture diagrams, statistics banner, and responsive layouts.
+   ========================================================================== */
+
+/* ── 1. Hero Section Layout ─────────────────────────────────────────── */
+/* Set top padding to account for fixed header plus spacing */
+.hero-section {
+  padding-top: calc(var(--nav-height) + 3rem); /* Add space below sticky nav */
+  padding-bottom: 6rem;                        /* Spacing at the bottom of hero section */
+  min-height: 90vh;                             /* Take up at least 90% of screen height */
+  display: flex;                                /* Use flexbox to center content vertically */
+  align-items: center;                          /* Align children along vertical axis */
+  position: relative;                           /* Establish positioning context for particle canvas */
+}
+
+/* Two-column grid container for main text and 3D visual preview */
+.hero-grid {
+  display: grid;                                /* Enable CSS Grid layout */
+  grid-template-columns: 1.1fr 0.9fr;          /* Give text column slightly more width than visual column */
+  gap: 3.5rem;                                  /* Space between text and visual card */
+  align-items: center;                          /* Align items vertically in center */
+}
+
+/* Left column content alignment wrapper */
+.hero-content {
+  display: flex;                                /* Flex layout for vertical stack */
+  flex-direction: column;                       /* Stack elements vertically */
+  align-items: flex-start;                      /* Align content to left edge */
+}
+
+/* Main headline typography */
+.hero-title {
+  font-size: clamp(2.5rem, 5.5vw, 4.2rem);      /* Fluid font scaling based on viewport width */
+  line-height: 1.08;                            /* Tight line height for bold display title */
+  margin: 1.25rem 0 1.5rem 0;                    /* Vertical margins */
+  letter-spacing: -0.03em;                      /* Slightly tighter letter spacing for clean look */
+}
+
+/* Sub-headline description text */
+.hero-description {
+  font-size: 1.15rem;                           /* Readable paragraph text size */
+  color: var(--text-muted);                     /* Slate muted text color token */
+  max-width: 580px;                             /* Limit line length for optimal reading ergonomics */
+  margin-bottom: 2.25rem;                       /* Bottom margin before action buttons */
+  line-height: 1.7;                             /* Comfortable line spacing */
+}
+
+/* Call-to-action button layout group */
+.hero-cta-group {
+  display: flex;                                /* Flexbox for horizontal button arrangement */
+  align-items: center;                          /* Align buttons vertically */
+  gap: 1.25rem;                                 /* Gap between primary and secondary buttons */
+  flex-wrap: wrap;                              /* Allow wrapping on smaller screens */
+}
+
+/* Hero section bottom metric stats strip */
+.hero-trust-metrics {
+  margin-top: 3rem;                             /* Top margin from action buttons */
+  display: flex;                                /* Horizontal layout for stats */
+  align-items: center;                          /* Vertical alignment */
+  gap: 2.5rem;                                  /* Horizontal space between stat items */
+  padding-top: 2rem;                            /* Top padding for separator border */
+  border-top: 1px solid rgba(255, 255, 255, 0.08); /* Subtle glass separator line */
+}
+
+/* Individual stat number container */
+.trust-item {
+  display: flex;                                /* Flex container */
+  flex-direction: column;                       /* Stack number above label */
+}
+
+/* Metric number font styling */
+.trust-item .num {
+  font-family: var(--font-heading);             /* Display font family */
+  font-size: 1.8rem;                            /* Large number size */
+  font-weight: 800;                             /* Extra bold weight */
+  color: #ffffff;                               /* Crisp white color */
+}
+
+/* Metric label text styling */
+.trust-item .label {
+  font-size: 0.85rem;                           /* Small label font size */
+  color: var(--text-muted);                     /* Slate muted color */
+}
+
+/* ── 2. Hero Visual Mockup Card ───────────────────────────────────────── */
+/* Positioning container for visual preview card and floating chips */
+.hero-visual-wrapper {
+  position: relative;                           /* Anchor for absolute positioned floating chips */
+}
+
+/* Main glowing glassmorphism preview box */
+.hero-visual-card {
+  background: rgba(15, 23, 42, 0.8);             /* Dark semi-transparent slate background */
+  backdrop-filter: blur(24px) saturate(180%);   /* Glass backdrop blur effect */
+  border: 1px solid var(--border-glass-hover);   /* Subtle indigo border glow */
+  border-radius: var(--radius-xl);              /* Curved rounded corners */
+  padding: 1.75rem;                             /* Card padding */
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(99, 102, 241, 0.2); /* Deep shadow with glow */
+  position: relative;                           /* Internal stack context */
+  overflow: hidden;                             /* Clip internal overflow */
+}
+
+/* Top bar header inside preview card */
+.hero-visual-header {
+  display: flex;                                /* Horizontal layout */
+  align-items: center;                          /* Vertically align header elements */
+  justify-content: space-between;               /* Push content to edges */
+  margin-bottom: 1.5rem;                        /* Bottom margin */
+  padding-bottom: 1rem;                         /* Bottom padding */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Card divider line */
+}
+
+/* macOS style window control dot container */
+.header-dots {
+  display: flex;                                /* Horizontal row */
+  gap: 6px;                                     /* Spacing between dots */
+}
+
+/* Base style for window dots */
+.header-dots span {
+  width: 10px;                                  /* Dot width */
+  height: 10px;                                 /* Dot height */
+  border-radius: 50%;                           /* Circular shape */
+  background: rgba(255, 255, 255, 0.2);          /* Default grey fallback color */
+}
+
+/* Individual window dot colors (Red, Yellow, Green) */
+.header-dots span:nth-child(1) { background: #ef4444; } /* Red close button dot */
+.header-dots span:nth-child(2) { background: #f59e0b; } /* Yellow minimize button dot */
+.header-dots span:nth-child(3) { background: #10b981; } /* Green maximize button dot */
+
+/* Match prediction box wrapper */
+.match-predict-preview {
+  display: flex;                                /* Flex column */
+  flex-direction: column;                       /* Vertical layout */
+  gap: 1.25rem;                                 /* Gap between inner elements */
+}
+
+/* Match clash row container */
+.teams-clash-box {
+  display: flex;                                /* Horizontal flex layout */
+  align-items: center;                          /* Align elements vertically */
+  justify-content: space-between;               /* Distribute team A, vs badge, and team B */
+  background: rgba(255, 255, 255, 0.03);        /* Light glass background fill */
+  padding: 1.25rem;                             /* Box padding */
+  border-radius: var(--radius-md);              /* Medium border radius */
+  border: 1px solid rgba(255, 255, 255, 0.05);  /* Faint border */
+}
+
+/* Individual team badge pill */
+.team-pill {
+  display: flex;                                /* Horizontal flex layout */
+  align-items: center;                          /* Align team logo avatar with team text */
+  gap: 0.75rem;                                 /* Space between logo avatar and team name */
+  font-weight: 700;                             /* Bold text */
+  font-size: 1.1rem;                            /* Team name text size */
+}
+
+/* Circular avatar container for IPL franchise logo text */
+.team-logo-avatar {
+  width: 44px;                                  /* Avatar width */
+  height: 44px;                                 /* Avatar height */
+  border-radius: 50%;                           /* Circular shape */
+  display: flex;                                /* Center text inside avatar */
+  align-items: center;                          /* Vertical centering */
+  justify-content: center;                      /* Horizontal centering */
+  font-weight: 800;                             /* Extra bold font weight */
+  font-size: 0.9rem;                            /* Text font size */
+}
+
+/* CSK Yellow Gold Avatar Gradient */
+.csk-avatar {
+  background: linear-gradient(135deg, #f59e0b, #d97706); /* Gold gradient */
+  color: #000;                                           /* Dark text contrast */
+}
+
+/* MI Electric Blue Avatar Gradient */
+.mi-avatar {
+  background: linear-gradient(135deg, #0284c7, #1e40af);  /* Blue gradient */
+  color: #fff;                                           /* White text contrast */
+}
+
+/* VS Badge style */
+.vs-badge {
+  font-size: 0.8rem;                            /* Small uppercase font size */
+  font-weight: 800;                             /* Extra bold font */
+  color: var(--text-subtle);                    /* Subtle grey color */
+  background: rgba(255, 255, 255, 0.05);        /* Pill background fill */
+  padding: 0.25rem 0.6rem;                      /* Internal padding */
+  border-radius: var(--radius-sm);              /* Small border radius */
+}
+
+/* Win Probability Bar Container */
+.win-prob-wrapper {
+  display: flex;                                /* Flex column container */
+  flex-direction: column;                       /* Vertical stack */
+  gap: 0.5rem;                                  /* Gap between header text and progress bar */
+}
+
+/* Probability percentages header */
+.win-prob-header {
+  display: flex;                                /* Flex row layout */
+  justify-content: space-between;               /* Push team percentages to sides */
+  font-size: 0.85rem;                           /* Small font size */
+  font-weight: 600;                             /* Semi-bold font weight */
+}
+
+/* Progress bar outer track */
+.win-bar-track {
+  height: 14px;                                 /* Bar height */
+  background: rgba(255, 255, 255, 0.1);        /* Dark transparent track background */
+  border-radius: var(--radius-full);            /* Pill shape rounded edges */
+  overflow: hidden;                             /* Clip inner progress bars */
+  display: flex;                                /* Flex container for filled segments */
+}
+
+/* Team A progress bar segment fill */
+.win-bar-fill-a {
+  height: 100%;                                 /* Full track height */
+  background: var(--grad-amber);                /* CSK Gold gradient */
+  width: 64%;                                   /* 64% win probability fill width */
+}
+
+/* Team B progress bar segment fill */
+.win-bar-fill-b {
+  height: 100%;                                 /* Full track height */
+  background: var(--grad-cyan);                 /* MI Blue gradient */
+  width: 36%;                                   /* 36% win probability fill width */
+}
+
+/* Floating telemetry badges overlaid on visual preview */
+.floating-glass-chip {
+  position: absolute;                           /* Absolute positioning relative to wrapper */
+  background: rgba(15, 23, 42, 0.85);          /* Semi-transparent slate background */
+  backdrop-filter: blur(16px);                  /* Strong backdrop glass blur */
+  border: 1px solid var(--border-neon-glow);    /* Glowing indigo border */
+  padding: 0.85rem 1.25rem;                      /* Internal chip padding */
+  border-radius: var(--radius-md);              /* Medium border radius */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.3); /* Neon glow shadow */
+  display: flex;                                /* Horizontal layout */
+  align-items: center;                          /* Align icon and text */
+  gap: 0.75rem;                                 /* Space between icon and text */
+  z-index: 10;                                  /* Render above preview card */
+  animation: floatChip 6s ease-in-out infinite alternate; /* Floating bobbing animation */
+}
+
+/* Top-right floating chip positioning */
+.chip-1 { top: -20px; right: -20px; }
+
+/* Bottom-left floating chip positioning with animation delay */
+.chip-2 { bottom: -20px; left: -20px; animation-delay: -3s; }
+
+/* Floating animation keyframe definition */
+@keyframes floatChip {
+  0% { transform: translateY(0); }             /* Start position */
+  100% { transform: translateY(-12px); }       /* Move upward by 12px */
+}
+
+/* ── 3. Architecture Diagram & Features Layout ────────────────────────── */
+/* Two-column layout grid for machine learning architecture section */
+.about-grid {
+  display: grid;                                /* Grid layout */
+  grid-template-columns: 1fr 1fr;              /* Equal two-column split */
+  gap: 4rem;                                    /* Gap between columns */
+  align-items: center;                          /* Center items vertically */
+}
+
+/* Architecture node stack wrapper */
+.architecture-diagram {
+  display: flex;                                /* Flex column layout */
+  flex-direction: column;                       /* Stack arch nodes vertically */
+  gap: 1.25rem;                                 /* Space between nodes */
+}
+
+/* Individual Machine Learning Architecture Pipeline Node */
+.arch-node {
+  display: flex;                                /* Horizontal layout */
+  align-items: center;                          /* Align icon and description */
+  gap: 1.25rem;                                 /* Gap between icon and text */
+  padding: 1.25rem 1.5rem;                      /* Internal node padding */
+  border-radius: var(--radius-md);              /* Medium rounded corners */
+  background: rgba(255, 255, 255, 0.02);        /* Glass background fill */
+  border: 1px solid var(--border-glass);        /* Faint glass border */
+  transition: var(--transition-fast);           /* Smooth hover animation transition */
+}
+
+/* Hover state for architecture node */
+.arch-node:hover {
+  background: rgba(99, 102, 241, 0.08);         /* Indigo tint fill on hover */
+  border-color: var(--primary-indigo-light);   /* Indigo border highlight */
+  transform: translateX(6px);                   /* Subtle slide right animation */
+}
+
+/* Architecture Node Icon Container */
+.arch-icon {
+  width: 50px;                                  /* Icon container width */
+  height: 50px;                                 /* Icon container height */
+  border-radius: 14px;                          /* Rounded square shape */
+  background: rgba(99, 102, 241, 0.15);        /* Soft indigo background tint */
+  color: var(--primary-indigo-light);           /* Indigo icon color */
+  display: flex;                                /* Center icon inside container */
+  align-items: center;                          /* Vertical centering */
+  justify-content: center;                      /* Horizontal centering */
+  font-size: 1.5rem;                            /* Font icon size */
+  flex-shrink: 0;                               /* Prevent icon from shrinking */
+}
+
+/* Features Grid Layout */
+.features-grid {
+  display: grid;                                /* Grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); /* Responsive auto-fit columns */
+  gap: 2rem;                                    /* Gap between feature cards */
+}
+
+/* Individual Feature Card */
+.feature-card {
+  display: flex;                                /* Vertical flex layout */
+  flex-direction: column;                       /* Stack icon, title, description */
+  gap: 1rem;                                    /* Vertical spacing */
+  height: 100%;                                 /* Stretch to full grid row height */
+}
+
+/* Feature Icon Wrapper Box */
+.feature-icon-wrapper {
+  width: 60px;                                  /* Icon container width */
+  height: 60px;                                 /* Icon container height */
+  border-radius: 16px;                          /* Rounded corners */
+  display: flex;                                /* Flexbox center */
+  align-items: center;                          /* Vertical centering */
+  justify-content: center;                      /* Horizontal centering */
+  font-size: 1.75rem;                           /* Icon size */
+  margin-bottom: 0.5rem;                        /* Spacing below icon */
+}
+
+/* Color Variant: Purple Icon Accent */
+.icon-purple {
+  background: rgba(168, 85, 247, 0.15);         /* Soft purple tint */
+  color: #c084fc;                               /* Light purple icon color */
+  border: 1px solid rgba(168, 85, 247, 0.3);    /* Subtle purple border */
+}
+
+/* Color Variant: Cyan Icon Accent */
+.icon-cyan {
+  background: rgba(6, 182, 212, 0.15);          /* Soft cyan tint */
+  color: #38bdf8;                               /* Light cyan icon color */
+  border: 1px solid rgba(6, 182, 212, 0.3);     /* Subtle cyan border */
+}
+
+/* Color Variant: Emerald Icon Accent */
+.icon-emerald {
+  background: rgba(16, 185, 129, 0.15);         /* Soft emerald tint */
+  color: #34d399;                               /* Light emerald icon color */
+  border: 1px solid rgba(16, 185, 129, 0.3);    /* Subtle emerald border */
+}
+
+/* ── 4. Statistics Banner Container ──────────────────────────────────── */
+.stats-banner {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 27, 75, 0.8)); /* Deep indigo gradient */
+  border: 1px solid var(--border-neon-glow);    /* Glowing indigo outer border */
+  border-radius: var(--radius-xl);              /* Curved border radius */
+  padding: 3.5rem 2rem;                         /* Internal banner padding */
+  box-shadow: var(--shadow-lg), var(--shadow-glow); /* Outer glow box shadow */
+}
+
+/* Statistics Grid - 4 Columns */
+.stats-grid {
+  display: grid;                                /* Grid layout */
+  grid-template-columns: repeat(4, 1fr);        /* 4 equal columns */
+  gap: 2rem;                                    /* Column spacing */
+  text-align: center;                           /* Center text alignment */
+}
+
+/* Individual Stat Box */
+.stat-box {
+  display: flex;                                /* Flex column */
+  flex-direction: column;                       /* Stack stat number above label */
+  align-items: center;                          /* Align to center */
+}
+
+/* Stat Number Typography */
+.stat-number {
+  font-family: var(--font-heading);             /* Display font family */
+  font-size: clamp(2.5rem, 4vw, 3.5rem);        /* Fluid large text size */
+  font-weight: 900;                             /* Black extra bold font weight */
+  line-height: 1;                               /* Tight line height */
+  margin-bottom: 0.5rem;                        /* Bottom margin */
+}
+
+/* Stat Label Typography */
+.stat-label {
+  font-size: 0.95rem;                           /* Sub-label font size */
+  color: var(--text-muted);                     /* Slate muted color */
+  font-weight: 500;                             /* Medium weight */
+}
+
+/* ── 5. Responsive Media Queries ─────────────────────────────────────── */
+/* Tablet Breakpoint (<= 1024px) */
+@media (max-width: 1024px) {
+  .hero-grid, .about-grid {
+    grid-template-columns: 1fr;                  /* Collapse two-column grids to a single column */
+    gap: 3rem;                                  /* Reduced spacing */
+  }
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;             /* Convert 4-column stats grid to 2x2 grid */
+  }
+}
+
+/* Mobile Breakpoint (<= 768px) */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;                 /* Stack all stats vertically in single column */
+  }
+}
+

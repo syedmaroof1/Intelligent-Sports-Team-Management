@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Page-Specific Stylesheet: winners.html (IPL Winners & Season Predictor)
+   ========================================================================== */
+
+.team-logo-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.csk-avatar { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; }
+.mi-avatar { background: linear-gradient(135deg, #0284c7, #1e40af); color: #fff; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+}
+
+tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Live Match — IPL Manager</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    .ml-banner{background:linear-gradient(135deg,#1e3a8a,#1a56db);color:#fff;padding:1.1rem 1.5rem;border-radius:10px;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;}
+    .match-box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.75rem;box-shadow:var(--shadow);margin-bottom:1.25rem;}
+    .vs-row{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.25rem;flex-wrap:wrap;}
+    .ts{flex:1;min-width:200px;}
+    .ts label{display:block;font-size:.8rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;}
+    .ts select{width:100%;padding:.6rem;border:1.5px solid var(--border);border-radius:8px;font-size:.92rem;font-weight:600;}
+    .vs-badge{background:var(--primary-dark);color:#fff;padding:.4rem 1rem;border-radius:999px;font-weight:800;}
+    .prob-bar{height:30px;border-radius:999px;overflow:hidden;display:flex;margin:1rem 0;}
+    .bar-a{background:linear-gradient(90deg,#f59e0b,#d97706);display:flex;align-items:center;padding-left:12px;font-weight:800;font-size:.88rem;color:#fff;transition:width .7s ease;}
+    .bar-b{background:linear-gradient(90deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-weight:800;font-size:.88rem;color:#fff;transition:width .7s ease;}
+    .sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;}
+    .sc-box{background:#f9fafb;border:1px solid var(--border);border-radius:8px;padding:1rem;}
+    .sc-box h4{font-size:.88rem;font-weight:800;margin-bottom:.6rem;color:var(--primary-dark);}
+    .sc-line{display:flex;justify-content:space-between;font-size:.82rem;padding:.2rem 0;border-bottom:1px solid #f0f0f0;}
+    .sc-line:last-child{border:none;}
+    .ball-feed{background:#0f172a;color:#e2e8f0;font-family:monospace;font-size:.82rem;padding:1rem;border-radius:8px;height:200px;overflow-y:auto;margin-top:1rem;}
+    .bl{padding:.1rem 0;border-bottom:1px solid rgba(255,255,255,.04);}
+    .six{color:#fbbf24;font-weight:700;}.four{color:#34d399;}.wkt{color:#f87171;font-weight:700;}.dot{color:#94a3b8;}
+    .over-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.5rem;margin-top:.75rem;}
+    .ov-box{background:#fff;border:1px solid var(--border);border-radius:6px;padding:.5rem .75rem;font-size:.78rem;}
+    .factor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin-bottom:1rem;}
+    .f-box{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.75rem;text-align:center;}
+    .f-box .fv{font-size:1.3rem;font-weight:800;color:var(--primary);}
+    .f-box .fl{font-size:.72rem;color:var(--text-muted);}
+    .inn-score{font-size:1.8rem;font-weight:900;color:var(--primary-dark);}
+    .rr{display:inline-block;padding:.15rem .6rem;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:.8rem;margin-left:.4rem;}
+    .ml-conf{font-size:.8rem;background:#d1fae5;color:#065f46;padding:.3rem .8rem;border-radius:999px;font-weight:700;display:inline-block;margin-top:.5rem;}
+  </style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-brand">🏏 <span>IPL Manager</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="teams.html">Teams</a></li><li><a href="player-history.html">Players</a></li>
+    <li><a href="best-team.html">Best XI</a></li><li><a href="live-match.html" class="active">Live Match</a></li>
+    <li><a href="auction.html">Auction</a></li><li><a href="predictions.html">Predictions</a></li>
+  </ul>
+</div></nav>
+
+<div class="page-header"><div class="container">
+  <h1>🔴 AI Live Match Simulator</h1>
+  <p>RandomForest ML model (77.8% accuracy) predicts win probability · Over-by-over T20 simulation from real player stats</p>
+</div></div>
+
+<div class="container">
+
+  <div class="ml-banner">
+    <div style="font-size:2rem;">🤖</div>
+    <div style="flex:1">
+      <h3 style="font-size:.95rem;font-weight:800;margin:0 0 .2rem;">ML Match Engine — RandomForest Classifier</h3>
+      <p style="font-size:.8rem;opacity:.8;margin:0;">Features: Batting Avg diff, Strike Rate diff, Wickets diff, Economy diff, Fitness diff, Form diff · Venue-adjusted predictions</p>
+    </div>
+    <div id="ml-st" style="padding:.4rem .9rem;border-radius:999px;background:rgba(255,255,255,.15);font-size:.8rem;font-weight:700;white-space:nowrap;">Checking ML...</div>
+  </div>
+
+  <div class="match-box">
+    <div class="vs-row">
+      <div class="ts"><label>Team A (Batting First)</label><select id="ta"></select></div>
+      <div class="vs-badge">VS</div>
+      <div class="ts"><label>Team B</label><select id="tb"></select></div>
+      <div class="ts"><label>Venue / Pitch</label>
+        <select id="venue">
+          <option value="neutral">Neutral — Balanced</option>
+          <option value="batting">Batting-friendly Pitch</option>
+          <option value="spin">Spin-friendly Pitch</option>
+          <option value="pace">Pace-friendly Pitch</option>
+          <option value="home-a">Home of Team A</option>
+          <option value="home-b">Home of Team B</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-lg" id="btn-sim" style="flex:1;">🔴 Run AI Match Simulation</button>
+      <button class="btn btn-outline" id="btn-quick" style="flex:1;">⚡ Quick Prediction Only</button>
+    </div>
+  </div>
+
+  <div id="match-out" style="display:none;">
+
+    <!-- Win probability -->
+    <div class="match-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+        <div style="text-align:center;flex:1;">
+          <div id="ta-n" style="font-size:1rem;font-weight:800;color:var(--primary-dark);"></div>
+          <div id="ta-p" style="font-size:2.5rem;font-weight:900;color:#d97706;"></div>
+          <div style="font-size:.78rem;color:var(--text-muted);">Win Probability</div>
+        </div>
+        <div style="font-size:1.3rem;font-weight:900;color:var(--text-muted);">VS</div>
+        <div style="text-align:center;flex:1;">
+          <div id="tb-n" style="font-size:1rem;font-weight:800;color:var(--primary-dark);"></div>
+          <div id="tb-p" style="font-size:2.5rem;font-weight:900;color:#3b82f6;"></div>
+          <div style="font-size:.78rem;color:var(--text-muted);">Win Probability</div>
+        </div>
+      </div>
+      <div class="prob-bar"><div class="bar-a" id="bar-a">—</div><div class="bar-b" id="bar-b">—</div></div>
+      <div id="winner-box" style="margin-top:.75rem;padding:.85rem 1rem;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;font-weight:700;color:#15803d;"></div>
+      <div class="ml-conf" id="ml-conf-badge"></div>
+    </div>
+
+    <!-- ML Factor breakdown -->
+    <div class="match-box">
+      <div style="font-weight:800;margin-bottom:.75rem;color:var(--primary-dark);">🤖 ML Feature Analysis</div>
+      <div class="factor-grid" id="factor-grid"></div>
+    </div>
+
+    <!-- Innings scorecards -->
+    <div class="match-box">
+      <div style="font-weight:800;margin-bottom:.75rem;">📊 Simulated Innings</div>
+      <div class="sc-grid">
+        <div class="sc-box"><h4 id="i1t"></h4><div class="inn-score" id="i1s"></div><div id="i1d"></div></div>
+        <div class="sc-box"><h4 id="i2t"></h4><div class="inn-score" id="i2s"></div><div id="i2d"></div></div>
+      </div>
+    </div>
+
+    <!-- Over grid -->
+    <div class="match-box" id="overs-box">
+      <div style="font-weight:800;margin-bottom:.6rem;">📋 Over-by-Over</div>
+      <div class="over-grid" id="over-grid"></div>
+    </div>
+
+    <!-- Commentary -->
+    <div class="match-box">
+      <div style="font-weight:800;margin-bottom:.6rem;">🎙️ Ball-by-Ball Commentary</div>
+      <div class="ball-feed" id="ball-log"></div>
+    </div>
+
+    <!-- Team comparison -->
+    <div class="match-box">
+      <div style="font-weight:800;margin-bottom:.6rem;">📈 Team Comparison</div>
+      <div class="sc-grid"><div class="sc-box" id="cmp-a"></div><div class="sc-box" id="cmp-b"></div></div>
+    </div>
+
+  </div>
+</div>
+<footer class="footer"><strong>IPL Team Management System</strong> — ML-powered match simulation</footer>
+
+<script>
+const API='http://localhost:3000/api', ML='http://localhost:3000/api/ml';
+const TEAMS=['Chennai Super Kings','Mumbai Indians','Royal Challengers Bangalore','Kolkata Knight Riders','Gujarat Titans','Sunrisers Hyderabad','Rajasthan Royals','Delhi Capitals','Lucknow Super Giants','Punjab Kings'];
+const TC={'Chennai Super Kings':'CSK','Mumbai Indians':'MI','Royal Challengers Bangalore':'RCB','Kolkata Knight Riders':'KKR','Gujarat Titans':'GT','Sunrisers Hyderabad':'SRH','Rajasthan Royals':'RR','Delhi Capitals':'DC','Lucknow Super Giants':'LSG','Punjab Kings':'PBKS'};
+
+let players=[];
+function sq(team){return players.filter(p=>p.team===team);}
+function batStr(s){const b=s.filter(p=>['Batsman','Wicketkeeper-Batsman','All-Rounder'].includes(p.role));return b.length?b.reduce((a,p)=>a+(p.batting_avg||25)*.5+(p.strike_rate||120)*.05+(p.performance_score||60)*.3,0)/b.length:55;}
+function bowlStr(s){const b=s.filter(p=>['Bowler','All-Rounder'].includes(p.role));return b.length?b.reduce((a,p)=>a+(p.performance_score||60)*.5+Math.max(0,10-(p.economy||8))*3+(p.wickets||0)*.05,0)/b.length:55;}
+function avg(s,k){return s.reduce((a,p)=>a+(p[k]||0),0)/Math.max(1,s.length);}
+
+function simInnings(batT, bowlT, venue, target=null){
+  const bs=sq(batT), bw=sq(bowlT);
+  let baseRR=7+(batStr(bs)-bowlStr(bw))*.07+(avg(bs,'recent_form')/100-0.75)*2;
+  if(venue==='batting')baseRR+=1.2;
+  if(venue==='spin')baseRR+=(['Chennai Super Kings','Rajasthan Royals'].includes(bowlT)?-0.8:0.4);
+  if(venue==='pace')baseRR+=(['Gujarat Titans','Sunrisers Hyderabad'].includes(bowlT)?-0.8:0.4);
+  if(venue==='home-b')baseRR-=0.6;
+  baseRR=Math.max(5,Math.min(12,baseRR));
+  let runs=0,wkts=0; const overs=[],balls=[];
+  const batters=[...bs].filter(p=>['Batsman','Wicketkeeper-Batsman','All-Rounder'].includes(p.role)).sort((a,b)=>(b.runs||0)-(a.runs||0));
+  const bowlers=[...bw].filter(p=>['Bowler','All-Rounder'].includes(p.role)).sort((a,b)=>(b.wickets||0)-(a.wickets||0));
+  for(let ov=1;ov<=20;ov++){
+    if(wkts>=10)break;
+    let mul=ov<=6?1.15:ov>=16?1.2:1.0;
+    if(target&&ov>10){const need=target-runs,req=need/(20-ov+1);mul*=req>12?.75:req>9?.9:1.1;}
+    const ovR=Math.round(Math.max(0,baseRR*mul*(0.8+Math.random()*.4)));
+    const ovW=Math.random()<(.12+(wkts>5?.08:0)+(ov>15?.05:0)-(avg(bs,'fitness_score')/100*.1))?1:0;
+    runs+=ovR;wkts+=ovW;
+    overs.push({ov,runs:ovR,wkts:ovW,total:runs,twkts:wkts});
+    const bowler=bowlers[(ov-1)%Math.max(1,bowlers.length)]?.name||'Bowler';
+    const batter=batters[Math.min(wkts,batters.length-1)]?.name||'Batsman';
+    let c=`Over ${ov} · <span style="color:#94a3b8">${batter}</span> vs <span style="color:#94a3b8">${bowler}</span> — `;
+    if(ovR>=12)c+=`<span class="six">💥 ${ovR} runs (BIG OVER!)</span>`;
+    else if(ovR<=3)c+=`<span class="dot">🎯 ${ovR} runs (tight)</span>`;
+    else c+=`${ovR} runs`;
+    if(ovW)c+=` &nbsp;<span class="wkt">⚡ WICKET!</span>`;
+    c+=` &nbsp;<span style="color:#64748b">(${runs}/${wkts})</span>`;
+    balls.push(c);
+  }
+  return{score:runs,wickets:Math.min(wkts,10),overs,balls};
+}
+
+function scl(k,v){return `<div class="sc-line"><span>${k}</span><strong>${v}</strong></div>`;}
+
+function cmpBox(id,team){
+  const s=sq(team);
+  const tb=[...s].filter(p=>p.role==='Batsman').sort((a,b)=>(b.runs||0)-(a.runs||0))[0];
+  const bw=[...s].filter(p=>p.role==='Bowler').sort((a,b)=>(b.wickets||0)-(a.wickets||0))[0];
+  document.getElementById(id).innerHTML=`<h4>${TC[team]||team} — Squad Stats</h4>
+    ${scl('Squad size',s.length)}
+    ${scl('Batting strength',Math.round(batStr(s)))}
+    ${scl('Bowling strength',Math.round(bowlStr(s)))}
+    ${scl('Avg fitness',Math.round(avg(s,'fitness_score')))}
+    ${scl('Avg form',Math.round(avg(s,'recent_form')))}
+    ${scl('Top batsman',tb?.name||'—')}
+    ${scl('Top bowler',bw?.name||'—')}`;
+}
+
+async function runSim(quick){
+  const ta=document.getElementById('ta').value, tb=document.getElementById('tb').value, venue=document.getElementById('venue').value;
+  if(ta===tb){alert('Select two different teams.');return;}
+  const btn=document.getElementById('btn-sim');
+  btn.disabled=true; btn.textContent='⏳ Simulating...';
+
+  // ML prediction
+  let pA=50, pB=50, mlConf='—', mlWinner=ta;
+  try{
+    const mr=await fetch(`${ML}/predict-match`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({team_a:ta,team_b:tb,venue})}).then(r=>r.json());
+    if(!mr.error){pA=mr.win_prob_a; pB=mr.win_prob_b; mlConf=mr.confidence+'%'; mlWinner=mr.predicted_winner;}
+  } catch{ /* use simulation fallback */ }
+
+  if(!quick){
+    const i1=simInnings(ta,tb,venue), i2=simInnings(tb,ta,venue,i1.score+1);
+    // Blend ML prob with score-based
+    const scoreDiff=i1.score-i2.score;
+    pA=Math.round((pA+50+scoreDiff*.4)/2); pA=Math.max(10,Math.min(90,pA)); pB=100-pA;
+    mlWinner=pA>pB?ta:tb;
+
+    document.getElementById('i1t').textContent=`${TC[ta]||ta} — 1st Innings`;
+    document.getElementById('i1s').innerHTML=`${i1.score}/${i1.wickets}<span class="rr">RR ${(i1.score/20).toFixed(2)}</span>`;
+    document.getElementById('i1d').innerHTML=scl('Overs',20)+scl('Wickets',i1.wickets)+scl('Best over',Math.max(...i1.overs.map(o=>o.runs)));
+
+    document.getElementById('i2t').textContent=`${TC[tb]||tb} — 2nd Innings (Target ${i1.score+1})`;
+    document.getElementById('i2s').innerHTML=`${i2.score}/${i2.wickets}<span class="rr">RR ${(i2.score/20).toFixed(2)}</span>`;
+    document.getElementById('i2d').innerHTML=scl('Overs',20)+scl('Wickets',i2.wickets)+scl('Target',i1.score+1)+scl('Result',i2.score>i1.score?'✅ Chased':'❌ Defended');
+
+    document.getElementById('over-grid').innerHTML=i1.overs.map(o=>`<div class="ov-box"><div style="font-weight:800;color:var(--primary);font-size:.8rem;">Over ${o.ov}</div><div>${o.runs}${o.wkts?' ⚡':''}  runs</div><div style="color:var(--text-muted)">${o.total}/${o.twkts}</div></div>`).join('');
+    document.getElementById('ball-log').innerHTML=[...i1.balls,...i2.balls.map(b=>`[2nd] ${b}`)].map(b=>`<div class="bl">${b}</div>`).join('');
+    document.getElementById('overs-box').style.display='block';
+  } else {
+    document.getElementById('overs-box').style.display='none';
+    document.getElementById('i1t').textContent=ta+' (est.)'; document.getElementById('i1s').innerHTML='Quick Mode';document.getElementById('i1d').innerHTML='';
+    document.getElementById('i2t').textContent=tb+' (est.)'; document.getElementById('i2s').innerHTML='Quick Mode';document.getElementById('i2d').innerHTML='';
+  }
+
+  document.getElementById('ta-n').textContent=ta; document.getElementById('tb-n').textContent=tb;
+  document.getElementById('ta-p').textContent=pA+'%'; document.getElementById('tb-p').textContent=pB+'%';
+  document.getElementById('bar-a').style.width=pA+'%'; document.getElementById('bar-a').textContent=pA+'%';
+  document.getElementById('bar-b').style.width=pB+'%'; document.getElementById('bar-b').textContent=pB+'%';
+  document.getElementById('winner-box').innerHTML=`🏆 ML Predicted Winner: <strong>${mlWinner}</strong> with <strong>${Math.max(pA,pB)}%</strong> win probability`;
+  document.getElementById('ml-conf-badge').textContent=`🤖 ML Confidence: ${mlConf} · Model: RandomForest 77.8% accuracy`;
+
+  // Factor grid
+  const sa=sq(ta),sb=sq(tb);
+  document.getElementById('factor-grid').innerHTML=[
+    ['Batting Str A',Math.round(batStr(sa))],['Batting Str B',Math.round(batStr(sb))],
+    ['Bowling Str A',Math.round(bowlStr(sa))],['Bowling Str B',Math.round(bowlStr(sb))],
+    ['Avg Fitness A',Math.round(avg(sa,'fitness_score'))],['Avg Fitness B',Math.round(avg(sb,'fitness_score'))],
+    ['Avg Form A',Math.round(avg(sa,'recent_form'))],['Avg Form B',Math.round(avg(sb,'recent_form'))],
+  ].map(([l,v])=>`<div class="f-box"><div class="fv">${v}</div><div class="fl">${l}</div></div>`).join('');
+
+  cmpBox('cmp-a',ta); cmpBox('cmp-b',tb);
+  document.getElementById('match-out').style.display='block';
+  document.getElementById('match-out').scrollIntoView({behavior:'smooth'});
+  btn.disabled=false; btn.textContent='🔴 Run AI Match Simulation';
+}
+
+document.addEventListener('DOMContentLoaded',async()=>{
+  try{const h=await fetch(`${ML}/health`).then(r=>r.json());document.getElementById('ml-st').textContent='🟢 ML Online';document.getElementById('ml-st').style.background='rgba(16,185,129,.25)';}
+  catch{document.getElementById('ml-st').textContent='🔴 ML Offline';document.getElementById('ml-st').style.background='rgba(239,68,68,.25)';}
+  const j=await fetch(`${API}/players?limit=200`).then(r=>r.json()).catch(()=>({data:[]}));
+  players=j.data||[];
+  TEAMS.forEach(t=>{[document.getElementById('ta'),document.getElementById('tb')].forEach(s=>{const o=document.createElement('option');o.value=o.textContent=t;s.appendChild(o);});});
+  document.getElementById('tb').value='Mumbai Indians';
+});
+
+document.getElementById('btn-sim').onclick=()=>runSim(false);
+document.getElementById('btn-quick').onclick=()=>runSim(true);
+</script>
+</body>
+</html>

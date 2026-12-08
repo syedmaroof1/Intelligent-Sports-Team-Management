@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPL Player History & Career Database — AthletiX IPL AI</title>
+  <meta name="description" content="Comprehensive IPL player career history, matches played, total runs scored, wickets taken, strike rates, and auction price history database.">
+  
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/player-history.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
+</head>
+<body>
+
+  <div class="bg-mesh-container">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+  <div class="bg-grid-overlay"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box">📜</div>
+        <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="winners.html" class="nav-link">IPL Winners</a>
+        <a href="teams.html" class="nav-link">Franchises</a>
+        <a href="performance.html" class="nav-link">Performance</a>
+        <a href="player-history.html" class="nav-link active">Player History</a>
+        <a href="squad-builder.html" class="nav-link">My XI Builder</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="about.html" class="nav-link">About ML</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Launch Dashboard</a>
+      </div>
+
+      <div class="hamburger-btn">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="winners.html" class="nav-link">IPL Trophy History</a>
+    <a href="teams.html" class="nav-link">Franchises</a>
+    <a href="performance.html" class="nav-link">Performance Analytics</a>
+    <a href="player-history.html" class="nav-link active">Player Career History</a>
+    <a href="squad-builder.html" class="nav-link">My XI Squad Builder</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+  </div>
+
+  <main style="padding-top: calc(var(--nav-height) + 2rem);">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge badge-emerald">Historical Database</div>
+          <h2>IPL Player Career History & Telemetry</h2>
+          <p class="subtitle">Filter and inspect complete career records, matches, runs, wickets, strike rates, and auction pricing for marquee IPL legends.</p>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:2rem; flex-wrap:wrap;">
+          <input type="text" id="history-search-input" placeholder="🔍 Search player by name or team..." style="flex:1; min-width:280px; padding:0.85rem 1.25rem; background:rgba(255,255,255,0.05); border:1px solid var(--border-glass); border-radius:var(--radius-full); color:#fff;">
+          
+          <select id="history-team-filter" style="padding:0.85rem 1.25rem; background:rgba(255,255,255,0.05); border:1px solid var(--border-glass); border-radius:var(--radius-full); color:#fff; font-weight:600;">
+            <option value="all">All Franchises</option>
+            <option value="CSK">Chennai Super Kings (CSK)</option>
+            <option value="MI">Mumbai Indians (MI)</option>
+            <option value="RCB">Royal Challengers Bangalore (RCB)</option>
+            <option value="KKR">Kolkata Knight Riders (KKR)</option>
+            <option value="GT">Gujarat Titans (GT)</option>
+            <option value="RR">Rajasthan Royals (RR)</option>
+            <option value="LSG">Lucknow Super Giants (LSG)</option>
+            <option value="DC">Delhi Capitals (DC)</option>
+            <option value="PBKS">Punjab Kings (PBKS)</option>
+          </select>
+        </div>
+
+        <div class="glass-card" style="padding:1.5rem; overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.95rem;">
+            <thead>
+              <tr style="border-bottom:2px solid rgba(255,255,255,0.1); color:var(--primary-indigo-light);">
+                <th style="padding:1rem;">Player Name</th>
+                <th style="padding:1rem;">Franchise Team</th>
+                <th style="padding:1rem;">Role</th>
+                <th style="padding:1rem;">Matches</th>
+                <th style="padding:1rem;">Total Runs</th>
+                <th style="padding:1rem;">Batting Avg</th>
+                <th style="padding:1rem;">Strike Rate</th>
+                <th style="padding:1rem;">Wickets</th>
+                <th style="padding:1rem;">Auction Value</th>
+              </tr>
+            </thead>
+            <tbody id="player-history-tbody">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 AthletiX IPL AI Technologies. All rights reserved.</div>
+        <div>Intelligent Sports Team Management Powered by Machine Learning</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/demo-data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHistoryTable();
+
+      const searchInput = document.getElementById('history-search-input');
+      const teamFilter = document.getElementById('history-team-filter');
+
+      if (searchInput) searchInput.addEventListener('input', renderHistoryTable);
+      if (teamFilter) teamFilter.addEventListener('change', renderHistoryTable);
+    });
+
+    function renderHistoryTable() {
+      const tbody = document.getElementById('player-history-tbody');
+      if (!tbody) return;
+
+      const search = (document.getElementById('history-search-input')?.value || '').toLowerCase();
+      const team = document.getElementById('history-team-filter')?.value || 'all';
+
+      const filtered = ATHLETIX_DATA.players.filter(p => {
+        const matchesSearch = p.name.toLowerCase().includes(search) || p.team.toLowerCase().includes(search);
+        const matchesTeam = team === 'all' || p.team === team;
+        return matchesSearch && matchesTeam;
+      });
+
+      tbody.innerHTML = filtered.map(p => `
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:1rem; font-weight:700; color:#fff; display:flex; align-items:center; gap:0.75rem;">
+            <div class="team-logo-avatar ${p.team.toLowerCase()}-avatar" style="width:34px; height:34px; font-size:0.75rem;">${p.avatar}</div>
+            <span>${p.name}</span>
+          </td>
+          <td style="padding:1rem; font-weight:600; color:var(--accent-cyan-light);">${p.team}</td>
+          <td style="padding:1rem; color:var(--text-muted);">${p.role}</td>
+          <td style="padding:1rem; font-weight:600; color:#fff;">${p.matches}</td>
+          <td style="padding:1rem; font-weight:700; color:#f59e0b;">${p.runs}</td>
+          <td style="padding:1rem; color:var(--text-muted);">${p.battingAvg}</td>
+          <td style="padding:1rem; font-weight:600; color:#fff;">${p.strikeRate}</td>
+          <td style="padding:1rem; font-weight:700; color:var(--accent-emerald-light);">${p.wickets}</td>
+          <td style="padding:1rem; font-weight:700; color:var(--primary-indigo-light);">₹${p.price} Cr</td>
+        </tr>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

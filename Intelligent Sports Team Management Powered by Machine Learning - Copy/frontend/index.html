@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     AthletiX IPL AI — Main Platform Homepage
+     File: frontend/index.html
+     Description: The main landing page for AthletiX IPL AI. Contains hero section,
+                  live match predictor visual preview, machine learning statistics,
+                  architecture node previews, and main navigation footer.
+     ========================================================================== -->
+<html lang="en">
+<head>
+  <!-- Character Encoding Declaration -->
+  <meta charset="UTF-8">
+  <!-- Mobile Responsive Viewport Meta Tag -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Page Title displayed in browser tab -->
+  <title>AthletiX IPL AI — Intelligent Sports Team Management & ML Analytics</title>
+  <!-- SEO Search Engine Meta Description -->
+  <meta name="description" content="State-of-the-art IPL T20 Machine Learning Analytics platform. Features AI match predictor, player biometric telemetry, franchise venue statistics, and trophy history.">
+  
+  <!-- Global Common Stylesheet (Design tokens, glassmorphism, header, footer) -->
+  <link rel="stylesheet" href="../css/common.css">
+  <!-- Page-Specific Stylesheet for index.html -->
+  <link rel="stylesheet" href="../css/index.css">
+  <!-- Inline SVG Favicon for browser tab icon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+
+  <!-- Background Animated Mesh Gradient Blobs -->
+  <div class="bg-mesh-container">
+    <div class="glow-blob glow-blob-1"></div> <!-- Purple top-left glowing ambient light -->
+    <div class="glow-blob glow-blob-2"></div> <!-- Cyan bottom-right glowing ambient light -->
+    <div class="glow-blob glow-blob-3"></div> <!-- Emerald center ambient light -->
+  </div>
+  <!-- Subtle Grid Pattern Overlay -->
+  <div class="bg-grid-overlay"></div>
+  <!-- Interactive 3D Canvas Particle Network Engine -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Sticky Glassmorphism Header Navigation Bar -->
+  <header class="header-nav">
+    <div class="container nav-container">
+      <!-- Brand Logo Link returning to Homepage -->
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box">⚡</div> <!-- Lightning icon box -->
+        <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+      </a>
+
+      <!-- Main Desktop Navigation Menu Links -->
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a> <!-- Active Link -->
+        <a href="winners.html" class="nav-link">IPL Winners</a>
+        <a href="teams.html" class="nav-link">Franchises</a>
+        <a href="performance.html" class="nav-link">Performance</a>
+        <a href="player-history.html" class="nav-link">Player History</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="about.html" class="nav-link">About ML</a>
+      </nav>
+
+      <!-- Navigation Action Badges & Buttons -->
+      <div class="nav-actions">
+        <div class="badge badge-emerald">
+          <span class="badge-pulse-dot"></span> <!-- Animated pulsing status dot -->
+          <span>ML Engine v2.4 Active</span>
+        </div>
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Launch Predictor</a>
+      </div>
+
+      <!-- Mobile Hamburger Drawer Menu Toggle Button -->
+      <div class="hamburger-btn" aria-label="Toggle Navigation Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Mobile Navigation Menu Drawer Overlay -->
+  <div class="mobile-menu-overlay">
+    <a href="index.html" class="nav-link active">Home</a>
+    <a href="winners.html" class="nav-link">IPL Trophy History</a>
+    <a href="teams.html" class="nav-link">Franchises & Venues</a>
+    <a href="performance.html" class="nav-link">Player Performance Radar</a>
+    <a href="player-history.html" class="nav-link">Player Career History</a>
+    <a href="dashboard.html" class="nav-link">Live Match Dashboard</a>
+    <a href="about.html" class="nav-link">About ML Architecture</a>
+    <a href="features.html" class="nav-link">Features & Capabilities</a>
+    <a href="projects.html" class="nav-link">Case Studies & Models</a>
+    <a href="pricing.html" class="nav-link">Franchise Plans</a>
+    <a href="contact.html" class="nav-link">Support & Inquiries</a>
+  </div>
+
+  <main>
+    <!-- Hero Banner Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <!-- Hero Text & Action Callouts Column -->
+        <div class="hero-content">
+          <div class="badge badge-indigo">
+            <span>⚡ 100% Dedicated IPL T20 Analytics</span>
+          </div>
+          <h1 class="hero-title">
+            Predict IPL Victories with <span class="text-gradient-primary">Machine Learning</span> Precision
+          </h1>
+          <p class="hero-description">
+            Empowering IPL franchises, analysts, and fans with real-time match outcome simulations, venue pitch Telemetry, dynamic biometric player radar analytics, and 17 years of IPL tournament history (2008–2024).
+          </p>
+          <div class="hero-cta-group">
+            <a href="dashboard.html" class="btn btn-primary">
+              ⚡ Open Live Simulator
+            </a>
+            <a href="winners.html" class="btn btn-secondary">
+              🏆 View IPL Winners Timeline
+            </a>
+          </div>
+
+          <!-- Hero Trust & Metric Numbers -->
+          <div class="hero-trust-metrics">
+            <div class="trust-item">
+              <span class="num stat-number" data-target="94.8">0</span>%
+              <span class="label">Prediction Accuracy</span>
+            </div>
+            <div class="trust-item">
+              <span class="num stat-number" data-target="10000">0</span>+
+              <span class="label">T20 Matches Modeled</span>
+            </div>
+            <div class="trust-item">
+              <span class="num">10</span>
+              <span class="label">IPL Franchises</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Visual Card Preview -->
+        <div class="hero-visual-wrapper">
+          <div class="hero-visual-card">
+            <div class="hero-visual-header">
+              <div class="header-dots">
+                <span></span><span></span><span></span> <!-- macOS window control dots -->
+              </div>
+              <span class="badge badge-cyan">Live Simulation Engine</span>
+            </div>
+
+            <!-- Match Clash Mockup Box -->
+            <div class="match-predict-preview">
+              <div class="teams-clash-box">
+                <div class="team-pill">
+                  <div class="team-logo-avatar csk-avatar">CSK</div>
+                  <span>Chennai SK</span>
+                </div>
+                <span class="vs-badge">VS</span>
+                <div class="team-pill">
+                  <div class="team-logo-avatar mi-avatar">MI</div>
+                  <span>Mumbai Ind.</span>
+                </div>
+              </div>
+
+              <!-- Win Probability Progress Bars -->
+              <div class="win-prob-wrapper">
+                <div class="win-prob-header">
+                  <span>CSK Win Prob: 64%</span>
+                  <span>MI Win Prob: 36%</span>
+                </div>
+                <div class="win-bar-track">
+                  <div class="win-bar-fill-a"></div>
+                  <div class="win-bar-fill-b"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Telemetry Glass Chips -->
+          <div class="floating-glass-chip chip-1">
+            <span>🎯 Venue Bias: Wankhede Chasing Advantage +12%</span>
+          </div>
+          <div class="floating-glass-chip chip-2">
+            <span>⚡ XGBoost Ensemble Model Active</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Features Highlight Section -->
+    <section class="section-padding container">
+      <div class="section-header">
+        <h2 class="section-title">Engineered for <span class="text-gradient-primary">IPL T20 Mastery</span></h2>
+        <p class="section-subtitle">Advanced machine learning modules tailored for high-stakes T20 team strategy and player evaluation.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature Card 1 -->
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrapper icon-purple">🎯</div>
+          <h3>Match Outcome Predictor</h3>
+          <p>Real-time win probability estimation incorporating stadium pitch moisture, toss decisions, and head-to-head franchise metrics.</p>
+          <a href="dashboard.html" class="link-gradient">Try Simulator →</a>
+        </div>
+
+        <!-- Feature Card 2 -->
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrapper icon-cyan">📊</div>
+          <h3>Biometric Radar Profiles</h3>
+          <p>6-axis dynamic SVG biometric radar profiles evaluating batting power, bowling economy, clutch performance, and physical strain.</p>
+          <a href="performance.html" class="link-gradient">View Player Radar →</a>
+        </div>
+
+        <!-- Feature Card 3 -->
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrapper icon-emerald">🏆</div>
+          <h3>IPL Winners Archive</h3>
+          <p>Comprehensive historical archive tracking every IPL champion from 2008 to 2024 alongside Monte Carlo season forecasting.</p>
+          <a href="winners.html" class="link-gradient">Explore Winners →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Banner Strip -->
+    <section class="container section-padding">
+      <div class="stats-banner">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-number text-gradient-primary" data-target="94.8">0</span>%
+            <span class="stat-label">Model Accuracy</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number text-gradient-emerald" data-target="10">0</span>
+            <span class="stat-label">IPL Franchises</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number text-gradient-cyan" data-target="17">0</span>
+            <span class="stat-label">Seasons Modeled (2008-24)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number text-gradient-amber" data-target="10000">0</span>+
+            <span class="stat-label">Monte Carlo Iterations</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon-box">⚡</div>
+          <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+        </a>
+        <p class="footer-description">
+          The industry benchmark in IPL Machine Learning match outcome forecasting and biometric player performance analytics.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="winners.html">IPL Winners</a></li>
+          <li><a href="teams.html">Franchises</a></li>
+          <li><a href="performance.html">Player Radar</a></li>
+          <li><a href="dashboard.html">Simulator</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="about.html">About ML Architecture</a></li>
+          <li><a href="features.html">Capability Matrix</a></li>
+          <li><a href="projects.html">Case Studies</a></li>
+          <li><a href="pricing.html">Pricing Plans</a></li>
+          <li><a href="contact.html">Support Form</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 AthletiX IPL AI. All Rights Reserved. 100% Dedicated IPL T20 Machine Learning Analytics.</p>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript Data Engine -->
+  <script src="../js/demo-data.js"></script>
+  <!-- Main Application Logic Script -->
+  <script src="../js/app.js"></script>
+  <!-- 3D Particle Mesh Background Canvas Engine -->
+  <script src="../js/particles.js"></script>
+</body>
+</html>

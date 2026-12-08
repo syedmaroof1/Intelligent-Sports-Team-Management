@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPL AI Auction Hub</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    .hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem;}
+    @media(max-width:700px){.hub-grid{grid-template-columns:1fr;}}
+    .hub-card{border-radius:14px;padding:2.5rem 2rem;color:#fff;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:1rem;transition:transform .18s,box-shadow .18s;}
+    .hub-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,.18);text-decoration:none;}
+    .hub-card .ico{font-size:3.5rem;}
+    .hub-card h2{font-size:1.6rem;font-weight:900;margin:0;}
+    .hub-card p{opacity:.88;font-size:.95rem;margin:0;}
+    .hub-card .stats{display:flex;gap:1.5rem;margin-top:.5rem;}
+    .hub-card .stat{text-align:center;}
+    .hub-card .stat .n{font-size:1.6rem;font-weight:900;}
+    .hub-card .stat .l{font-size:.75rem;opacity:.8;}
+    .hub-card .go{margin-top:.75rem;padding:.6rem 1.75rem;border-radius:999px;font-weight:800;font-size:1rem;border:2px solid #fff;background:rgba(255,255,255,.18);color:#fff;}
+    .ml-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:1rem 1.25rem;font-size:.88rem;color:#1e40af;margin-top:1.5rem;display:flex;align-items:center;gap:.75rem;}
+  </style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-brand">🏏 <span>IPL Manager</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="teams.html">Teams</a></li><li><a href="player-history.html">Players</a></li>
+    <li><a href="best-team.html">Best XI</a></li><li><a href="live-match.html">Live Match</a></li>
+    <li><a href="auction.html" class="active">Auction</a></li><li><a href="predictions.html">Predictions</a></li>
+  </ul>
+</div></nav>
+
+<div class="page-header"><div class="container">
+  <h1>💰 AI Auction Hub</h1>
+  <p>Select Men's IPL or Women's WPL auction — AI predicts every player's price using GradientBoosting ML model</p>
+</div></div>
+
+<div class="container">
+  <div class="ml-note">
+    <span style="font-size:1.5rem;">🤖</span>
+    <div><strong>AI Auction Engine:</strong> GradientBoosting model (R²=0.937) predicts each player's auction price from Performance Score, Recent Form, Fitness, Role, Age, Injury Count &amp; Nationality. 10 franchise bots bid using real squad needs and purse management.</div>
+  </div>
+
+  <div class="hub-grid">
+    <a href="auction-ipl.html" class="hub-card" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);">
+      <div class="ico">🏏</div>
+      <h2>Men's IPL Auction</h2>
+      <p>All 150 IPL players across 10 franchises — AI-predicted prices, live bidding simulation with 10 AI bots</p>
+      <div class="stats">
+        <div class="stat"><div class="n" id="ipl-count">150</div><div class="l">Players</div></div>
+        <div class="stat"><div class="n">10</div><div class="l">Franchises</div></div>
+        <div class="stat"><div class="n">₹120Cr</div><div class="l">Purse Each</div></div>
+      </div>
+      <div class="go">Enter Men's Auction →</div>
+    </a>
+
+    <a href="auction-wpl.html" class="hub-card" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">
+      <div class="ico">👩</div>
+      <h2>Women's WPL Auction</h2>
+      <p>All 90 WPL players across 5 franchises — AI-predicted prices, live bidding simulation with 5 AI bots</p>
+      <div class="stats">
+        <div class="stat"><div class="n" id="wpl-count">90</div><div class="l">Players</div></div>
+        <div class="stat"><div class="n">5</div><div class="l">Franchises</div></div>
+        <div class="stat"><div class="n">₹60Cr</div><div class="l">Purse Each</div></div>
+      </div>
+      <div class="go">Enter Women's Auction →</div>
+    </a>
+  </div>
+
+  <div style="margin-top:2rem;" class="card">
+    <div style="font-weight:800;font-size:1rem;margin-bottom:1rem;color:var(--primary-dark);">🤖 How the AI Auction Engine Works</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;font-size:.88rem;">
+      <div style="background:#f9fafb;padding:1rem;border-radius:8px;">
+        <div style="font-weight:700;color:var(--primary);margin-bottom:.4rem;">1. ML Price Prediction</div>
+        GradientBoosting model calculates each player's base auction price using 13 real data features from MongoDB.
+      </div>
+      <div style="background:#f9fafb;padding:1rem;border-radius:8px;">
+        <div style="font-weight:700;color:var(--primary);margin-bottom:.4rem;">2. AI Franchise Bots</div>
+        Each franchise bot tracks its remaining purse, squad composition, and role gaps — bids intelligently based on player value vs need.
+      </div>
+      <div style="background:#f9fafb;padding:1rem;border-radius:8px;">
+        <div style="font-weight:700;color:var(--primary);margin-bottom:.4rem;">3. Live Bidding War</div>
+        Teams compete in real-time. When a team can no longer afford or no longer needs a player, they drop out. Highest bidder wins.
+      </div>
+      <div style="background:#f9fafb;padding:1rem;border-radius:8px;">
+        <div style="font-weight:700;color:var(--primary);margin-bottom:.4rem;">4. Purse Management</div>
+        Every purchase deducts from team purse. Teams become conservative as purse drops, mimicking real IPL auction strategy.
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><strong>IPL Team Management System</strong> — AI-powered auction engine</footer>
+<script>
+  fetch('http://localhost:3000/api/players?limit=1').then(r=>r.json()).then(j=>{ if(j.count) document.getElementById('ipl-count').textContent=150; }).catch(()=>{});
+  fetch('http://localhost:3000/api/wpl?limit=1').then(r=>r.json()).then(j=>{ if(j.count) document.getElementById('wpl-count').textContent=j.count||90; }).catch(()=>{});
+</script>
+</body>
+</html>

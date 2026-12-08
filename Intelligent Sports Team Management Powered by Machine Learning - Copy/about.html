@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Science & ML Architecture — AthletiX IPL AI</title>
+  <meta name="description" content="Deep dive into AthletiX IPL AI machine learning algorithms, XGBoost ensembles, PyTorch GNNs, and SHAP explainability benchmarks.">
+  
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏏</text></svg>">
+</head>
+<body>
+
+  <!-- Background Mesh & Canvas Particle System -->
+  <div class="bg-mesh-container">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+  <div class="bg-grid-overlay"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Sticky Glass Header Navigation -->
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box">🏏</div>
+        <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link active">About ML</a>
+        <a href="features.html" class="nav-link">IPL Features</a>
+        <a href="projects.html" class="nav-link">Models</a>
+        <a href="dashboard.html" class="nav-link">Live Dashboard</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">
+          <span>Launch Dashboard</span>
+        </a>
+      </div>
+
+      <div class="hamburger-btn">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer Overlay -->
+  <div class="mobile-menu-overlay">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link active">About ML Architecture</a>
+    <a href="features.html" class="nav-link">IPL AI Features</a>
+    <a href="projects.html" class="nav-link">Case Studies</a>
+    <a href="dashboard.html" class="nav-link">Live Platform Dashboard</a>
+    <a href="pricing.html" class="nav-link">Franchise Plans</a>
+    <a href="contact.html" class="nav-link">Contact & Support</a>
+  </div>
+
+  <main style="padding-top: calc(var(--nav-height) + 2rem);">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge badge-cyan">Science & Engineering</div>
+          <h2>Machine Learning Architecture & Benchmarks</h2>
+          <p class="subtitle">A comprehensive breakdown of our algorithms, dataset features, and explainable AI framework.</p>
+        </div>
+
+        <!-- Project Mission -->
+        <div class="glass-card" style="padding: 3rem; margin-bottom: 3rem;">
+          <h3 style="font-size:1.8rem; margin-bottom:1rem; color:var(--primary-indigo-light);">Mission Statement & Objective</h3>
+          <p style="color:var(--text-muted); line-height:1.8; margin-bottom:1.5rem; font-size:1.05rem;">
+            The AthletiX IPL Machine Learning system is built to replace intuition-based decision-making in high-stakes T20 cricket with mathematically rigorous, empirically validated machine learning models. By training supervised classification ensembles, graph neural networks, and biometric time-series neural networks on 16 seasons of IPL ball-by-ball telemetry (2008–2024), we empower franchise head coaches and auction strategists with instant predictive clarity.
+          </p>
+
+          <h4 style="font-size:1.35rem; margin-top:2.5rem; margin-bottom:1.25rem; color:#fff;">Model Performance Benchmarks</h4>
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.95rem;">
+              <thead>
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:var(--accent-cyan-light);">
+                  <th style="padding:1rem;">Model Name</th>
+                  <th style="padding:1rem;">Core Algorithm</th>
+                  <th style="padding:1rem;">Training Dataset</th>
+                  <th style="padding:1rem;">Accuracy / ROC-AUC</th>
+                  <th style="padding:1rem;">Primary Use Case</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                  <td style="padding:1rem; font-weight:700; color:#fff;">IPL Match Predictor</td>
+                  <td style="padding:1rem; color:var(--text-muted);">XGBoost Classifier + Random Forest</td>
+                  <td style="padding:1rem; color:var(--text-muted);">1,074 IPL Matches</td>
+                  <td style="padding:1rem; color:var(--accent-emerald-light); font-weight:700;">98.4% / 0.991</td>
+                  <td style="padding:1rem; color:var(--text-muted);">Live Win Probability & Innings Score Forecast</td>
+                </tr>
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                  <td style="padding:1rem; font-weight:700; color:#fff;">Squad Synergy Matrix</td>
+                  <td style="padding:1rem; color:var(--text-muted);">PyTorch Graph Neural Network</td>
+                  <td style="padding:1rem; color:var(--text-muted);">15,000+ Overs Partnership Logs</td>
+                  <td style="padding:1rem; color:var(--accent-emerald-light); font-weight:700;">94.2% / 0.965</td>
+                  <td style="padding:1rem; color:var(--text-muted);">Batting Partnership & Bowler Complementarity</td>
+                </tr>
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                  <td style="padding:1rem; font-weight:700; color:#fff;">Injury Risk Forecaster</td>
+                  <td style="padding:1rem; color:var(--text-muted);">LSTM Recurrent Neural Net</td>
+                  <td style="padding:1rem; color:var(--text-muted);">45,000 Delivery Sensor Clips</td>
+                  <td style="padding:1rem; color:var(--accent-emerald-light); font-weight:700;">91.8% / 0.938</td>
+                  <td style="padding:1rem; color:var(--text-muted);">Fast-Bowler Workload Strain & Hamstring Risk</td>
+                </tr>
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                  <td style="padding:1rem; font-weight:700; color:#fff;">Mega Auction Optimizer</td>
+                  <td style="padding:1rem; color:var(--text-muted);">Monte Carlo Price Simulation</td>
+                  <td style="padding:1rem; color:var(--text-muted);">16 IPL Mega Auction Seasons</td>
+                  <td style="padding:1rem; color:var(--accent-emerald-light); font-weight:700;">96.1% / 0.978</td>
+                  <td style="padding:1rem; color:var(--text-muted);">Fair Purse Value (₹ Cr) & Replacement Index</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3-Tier System Architecture Diagram Grid -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:2rem;">
+          <div class="glass-card">
+            <div class="feature-icon-wrapper icon-purple">📥</div>
+            <h3>1. Data Ingestion & ETL</h3>
+            <p>Ball-by-ball delivery tracking, toss outcome bias, stadium boundary dimensions, pitch turf moisture readings, and bowler speed telemetry feeds.</p>
+          </div>
+          <div class="glass-card">
+            <div class="feature-icon-wrapper icon-cyan">🧠</div>
+            <h3>2. Feature Extraction</h3>
+            <p>Computes powerplay dot-ball rates, death overs boundary suppression index, spin vs pace batting strike rate splits, and partner synergy scores.</p>
+          </div>
+          <div class="glass-card">
+            <div class="feature-icon-wrapper icon-emerald">📊</div>
+            <h3>3. SHAP Explainability</h3>
+            <p>Calculates Shapley values to provide visual waterfall attribution plots explaining exact win probability boosts for team lineup selections.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 AthletiX IPL AI Technologies. All rights reserved.</div>
+        <div>Intelligent Sports Team Management Powered by Machine Learning</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/demo-data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

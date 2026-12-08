@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Page-Specific Stylesheet: about.html (About ML Architecture)
+   ========================================================================== */
+
+.benchmarks-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.benchmarks-table th, .benchmarks-table td {
+  padding: 1rem;
+}
+
+.benchmarks-table tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}

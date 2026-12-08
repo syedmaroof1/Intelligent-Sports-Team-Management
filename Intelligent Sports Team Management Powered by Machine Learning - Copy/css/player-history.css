@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Page-Specific Stylesheet: player-history.html (Player Career History)
+   ========================================================================== */
+
+.player-search-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.history-table-wrapper {
+  padding: 1.5rem;
+  overflow-x: auto;
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPL Franchise Teams & Squad Profiles — AthletiX IPL AI</title>
+  <meta name="description" content="Explore all 10 official IPL franchises, home stadium venues, captains, title records, and Machine Learning squad strength ratings.">
+  
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/teams.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+
+  <div class="bg-mesh-container">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+  <div class="bg-grid-overlay"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box">🛡️</div>
+        <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="winners.html" class="nav-link">IPL Winners</a>
+        <a href="teams.html" class="nav-link active">Franchises</a>
+        <a href="performance.html" class="nav-link">Performance</a>
+        <a href="player-history.html" class="nav-link">Player History</a>
+        <a href="squad-builder.html" class="nav-link">My XI Builder</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="about.html" class="nav-link">About ML</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Launch Dashboard</a>
+      </div>
+
+      <div class="hamburger-btn">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="winners.html" class="nav-link">IPL Trophy History</a>
+    <a href="teams.html" class="nav-link active">Franchises</a>
+    <a href="performance.html" class="nav-link">Performance Analytics</a>
+    <a href="player-history.html" class="nav-link">Player Career History</a>
+    <a href="squad-builder.html" class="nav-link">My XI Squad Builder</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+  </div>
+
+  <main style="padding-top: calc(var(--nav-height) + 2rem);">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge badge-emerald">Official Roster</div>
+          <h2>All 10 IPL Franchises & Squad Profiles</h2>
+          <p class="subtitle">Home stadium venues, captains, title tallies, historical win rates, and squad ratings.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:2rem;">
+          <!-- Team Cards -->
+          <div class="glass-card" style="border-top:4px solid #f59e0b;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <div class="team-logo-avatar csk-avatar" style="width:46px; height:46px;">CSK</div>
+              <div style="font-weight:800; color:#f59e0b;">5 Titles 🏆</div>
+            </div>
+            <h3 style="font-size:1.5rem; margin-bottom:0.3rem;">Chennai Super Kings</h3>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Captain: Ruturaj Gaikwad</div>
+            <div style="font-size:0.88rem; display:flex; flex-direction:column; gap:0.4rem; background:rgba(255,255,255,0.02); padding:1rem; border-radius:var(--radius-md);">
+              <div>📍 <strong>Home Stadium:</strong> MA Chidambaram (Chepauk)</div>
+              <div>📈 <strong>Historical Win Rate:</strong> 61.4%</div>
+              <div>⚡ <strong>ML Synergy Rating:</strong> 96.8 / 100</div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="border-top:4px solid #0284c7;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <div class="team-logo-avatar mi-avatar" style="width:46px; height:46px;">MI</div>
+              <div style="font-weight:800; color:#0284c7;">5 Titles 🏆</div>
+            </div>
+            <h3 style="font-size:1.5rem; margin-bottom:0.3rem;">Mumbai Indians</h3>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Captain: Hardik Pandya</div>
+            <div style="font-size:0.88rem; display:flex; flex-direction:column; gap:0.4rem; background:rgba(255,255,255,0.02); padding:1rem; border-radius:var(--radius-md);">
+              <div>📍 <strong>Home Stadium:</strong> Wankhede Stadium</div>
+              <div>📈 <strong>Historical Win Rate:</strong> 58.2%</div>
+              <div>⚡ <strong>ML Synergy Rating:</strong> 95.4 / 100</div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="border-top:4px solid #ef4444;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg, #ef4444, #b91c1c); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800;">RCB</div>
+              <div style="font-weight:800; color:#ef4444;">3 Finals 🥈</div>
+            </div>
+            <h3 style="font-size:1.5rem; margin-bottom:0.3rem;">Royal Challengers Bangalore</h3>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Captain: Faf du Plessis</div>
+            <div style="font-size:0.88rem; display:flex; flex-direction:column; gap:0.4rem; background:rgba(255,255,255,0.02); padding:1rem; border-radius:var(--radius-md);">
+              <div>📍 <strong>Home Stadium:</strong> M. Chinnaswamy Stadium</div>
+              <div>📈 <strong>Historical Win Rate:</strong> 49.5%</div>
+              <div>⚡ <strong>ML Synergy Rating:</strong> 91.2 / 100</div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="border-top:4px solid #8b5cf6;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg, #8b5cf6, #6d28d9); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800;">KKR</div>
+              <div style="font-weight:800; color:#8b5cf6;">3 Titles 🏆</div>
+            </div>
+            <h3 style="font-size:1.5rem; margin-bottom:0.3rem;">Kolkata Knight Riders</h3>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Captain: Shreyas Iyer</div>
+            <div style="font-size:0.88rem; display:flex; flex-direction:column; gap:0.4rem; background:rgba(255,255,255,0.02); padding:1rem; border-radius:var(--radius-md);">
+              <div>📍 <strong>Home Stadium:</strong> Eden Gardens, Kolkata</div>
+              <div>📈 <strong>Historical Win Rate:</strong> 53.8%</div>
+              <div>⚡ <strong>ML Synergy Rating:</strong> 94.6 / 100</div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="border-top:4px solid #0f766e;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg, #0f766e, #115e59); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800;">GT</div>
+              <div style="font-weight:800; color:#0f766e;">1 Title 🏆</div>
+            </div>
+            <h3 style="font-size:1.5rem; margin-bottom:0.3rem;">Gujarat Titans</h3>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Captain: Shubman Gill</div>
+            <div style="font-size:0.88rem; display:flex; flex-direction:column; gap:0.4rem; background:rgba(255,255,255,0.02); padding:1rem; border-radius:var(--radius-md);">
+              <div>📍 <strong>Home Stadium:</strong> Narendra Modi Stadium</div>
+              <div>📈 <strong>Historical Win Rate:</strong> 63.5%</div>
+              <div>⚡ <strong>ML Synergy Rating:</strong> 95.0 / 100</div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="border-top:4px solid #f97316;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg, #f97316, #ea580c); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800;">SRH</div>
+              <div style="font-weight:800; color:#f97316;">1 Title 🏆</div>
+            </div>
+            <h3 style="font-size:1.5rem; margin-bottom:0.3rem;">Sunrisers Hyderabad</h3>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Captain: Pat Cummins</div>
+            <div style="font-size:0.88rem; display:flex; flex-direction:column; gap:0.4rem; background:rgba(255,255,255,0.02); padding:1rem; border-radius:var(--radius-md);">
+              <div>📍 <strong>Home Stadium:</strong> Rajiv Gandhi Stadium</div>
+              <div>📈 <strong>Historical Win Rate:</strong> 52.0%</div>
+              <div>⚡ <strong>ML Synergy Rating:</strong> 93.8 / 100</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 AthletiX IPL AI Technologies. All rights reserved.</div>
+        <div>Intelligent Sports Team Management Powered by Machine Learning</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/demo-data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

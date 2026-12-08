@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPL Player Performance Analytics & Radar — AthletiX IPL AI</title>
+  <meta name="description" content="Deep dive into IPL player telemetry, strike rates against spin vs pace, death overs economy, and biometric radar comparison metrics.">
+  
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/performance.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+</head>
+<body>
+
+  <div class="bg-mesh-container">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+  <div class="bg-grid-overlay"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box">📊</div>
+        <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="winners.html" class="nav-link">IPL Winners</a>
+        <a href="teams.html" class="nav-link">Franchises</a>
+        <a href="performance.html" class="nav-link active">Performance</a>
+        <a href="player-history.html" class="nav-link">Player History</a>
+        <a href="squad-builder.html" class="nav-link">My XI Builder</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="about.html" class="nav-link">About ML</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Launch Dashboard</a>
+      </div>
+
+      <div class="hamburger-btn">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="winners.html" class="nav-link">IPL Trophy History</a>
+    <a href="teams.html" class="nav-link">Franchises</a>
+    <a href="performance.html" class="nav-link active">Performance Analytics</a>
+    <a href="player-history.html" class="nav-link">Player Career History</a>
+    <a href="squad-builder.html" class="nav-link">My XI Squad Builder</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+  </div>
+
+  <main style="padding-top: calc(var(--nav-height) + 2rem);">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge badge-cyan">Telemetry & Biometrics</div>
+          <h2>IPL Player Performance Radar & Analytics</h2>
+          <p class="subtitle">Granular strike rate analysis, spin vs pace splits, powerplay boundary efficiency, and death overs bowling economy.</p>
+        </div>
+
+        <!-- Radar Selector Container -->
+        <div class="glass-card" style="padding:2.5rem; margin-bottom:3rem;">
+          <div style="margin-bottom:2rem;">
+            <label style="font-size:0.9rem; color:var(--text-muted); display:block; margin-bottom:0.5rem; font-weight:600;">Select Marquee IPL Player for Biometric Telemetry</label>
+            <select id="profile-player-select" style="width:100%; padding:1rem; background:rgba(255,255,255,0.05); border:1px solid var(--border-glass); border-radius:var(--radius-md); color:#fff; font-weight:700; font-size:1.05rem;">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:center;">
+            <div style="background:rgba(255,255,255,0.02); padding:2rem; border-radius:var(--radius-lg); border:1px solid var(--border-glass); text-align:center;">
+              <div id="radar-player-name" style="font-size:2rem; font-weight:800; color:#fff;">Virat Kohli</div>
+              <div id="radar-player-role" style="font-size:1rem; color:var(--accent-cyan-light); margin-bottom:1.5rem;">RCB • Batter</div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; text-align:left;">
+                <div style="background:rgba(255,255,255,0.03); padding:1rem; border-radius:var(--radius-md);">
+                  <div style="font-size:0.78rem; color:var(--text-muted);">Batting Average</div>
+                  <div id="radar-bat-avg" style="font-size:1.5rem; font-weight:800; color:#fff;">38.8</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03); padding:1rem; border-radius:var(--radius-md);">
+                  <div style="font-size:0.78rem; color:var(--text-muted);">Strike Rate</div>
+                  <div id="radar-strike-rate" style="font-size:1.5rem; font-weight:800; color:#fff;">131.9</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03); padding:1rem; border-radius:var(--radius-md);">
+                  <div style="font-size:0.78rem; color:var(--text-muted);">Synergy Index</div>
+                  <div id="radar-synergy-index" style="font-size:1.5rem; font-weight:800; color:var(--accent-emerald-light);">96</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03); padding:1rem; border-radius:var(--radius-md);">
+                  <div style="font-size:0.78rem; color:var(--text-muted);">Auction Value</div>
+                  <div id="radar-valuation" style="font-size:1.5rem; font-weight:800; color:#f59e0b;">₹15.0 Cr</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SVG Radar Visual -->
+            <div style="display:flex; justify-content:center; align-items:center; flex-direction:column;">
+              <svg width="300" height="300" viewBox="0 0 200 200">
+                <polygon points="100,10 185,60 185,150 100,190 15,150 15,60" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+                <polygon points="100,35 160,72 160,135 100,165 40,135 40,72" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                <polygon points="100,20 170,68 150,140 100,175 30,140 45,68" fill="rgba(99,102,241,0.25)" stroke="#818cf8" stroke-width="2.5"/>
+                <circle cx="100" cy="20" r="5" fill="#38bdf8"/>
+                <circle cx="170" cy="68" r="5" fill="#38bdf8"/>
+                <circle cx="150" cy="140" r="5" fill="#38bdf8"/>
+                <circle cx="100" cy="175" r="5" fill="#38bdf8"/>
+                <circle cx="30" cy="140" r="5" fill="#38bdf8"/>
+                <circle cx="45" cy="68" r="5" fill="#38bdf8"/>
+              </svg>
+              <div style="font-size:0.85rem; color:var(--text-muted); margin-top:1rem;">Six-Axis Metrics: Powerplay, Death Overs, Spin Index, Pace Index, Boundary %, Catch Efficiency</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 AthletiX IPL AI Technologies. All rights reserved.</div>
+        <div>Intelligent Sports Team Management Powered by Machine Learning</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/demo-data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

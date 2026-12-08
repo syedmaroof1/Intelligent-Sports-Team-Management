@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Page-Specific Stylesheet: dashboard.html (Live IPL Management Dashboard)
+   ========================================================================== */
+
+.platform-demo-container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.demo-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.demo-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: left;
+  transition: var(--transition-fast);
+}
+
+.demo-tab-btn.active, .demo-tab-btn:hover {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: var(--primary-indigo-light);
+  color: #ffffff;
+}
+
+.demo-content-panel {
+  min-height: 550px;
+}
+
+.demo-subpanel {
+  display: none;
+}
+
+.demo-subpanel.active {
+  display: block;
+  animation: fadeInView 0.4s ease forwards;
+}
+
+@keyframes fadeInView {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.win-bar-track {
+  height: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  display: flex;
+}
+
+.win-bar-fill-a {
+  height: 100%;
+  background: var(--grad-amber);
+  width: 64%;
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.win-bar-fill-b {
+  height: 100%;
+  background: var(--grad-cyan);
+  width: 36%;
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 1024px) {
+  .platform-demo-container {
+    grid-template-columns: 1fr;
+  }
+}

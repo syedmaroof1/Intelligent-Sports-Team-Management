@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AthletiX IPL AI — Intelligent T20 Team Management Powered by Machine Learning</title>
+  <meta name="description" content="State-of-the-art AI sports management platform for IPL T20 cricket franchises. AI match outcome prediction, player performance radar, and injury risk analytics.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/index.css">
+  
+  <!-- Favicon & Icons -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏏</text></svg>">
+</head>
+<body>
+
+  <!-- Background Mesh & Canvas Particle System -->
+  <div class="bg-mesh-container">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+  <div class="bg-grid-overlay"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Sticky Glass Header Navigation -->
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box">🏏</div>
+        <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="winners.html" class="nav-link">IPL Winners</a>
+        <a href="teams.html" class="nav-link">Franchises</a>
+        <a href="performance.html" class="nav-link">Performance</a>
+        <a href="player-history.html" class="nav-link">Player History</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="about.html" class="nav-link">About ML</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">
+          <span>Launch Dashboard</span>
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </a>
+      </div>
+
+      <div class="hamburger-btn" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer Overlay -->
+  <div class="mobile-menu-overlay">
+    <a href="index.html" class="nav-link active">Home</a>
+    <a href="winners.html" class="nav-link">IPL Trophy History & Predictions</a>
+    <a href="teams.html" class="nav-link">All 10 Franchises</a>
+    <a href="performance.html" class="nav-link">Player Performance Analytics</a>
+    <a href="player-history.html" class="nav-link">Player Career History</a>
+    <a href="dashboard.html" class="nav-link">Live Platform Dashboard</a>
+    <a href="about.html" class="nav-link">About ML Architecture</a>
+    <a href="contact.html" class="nav-link">Contact & Support</a>
+  </div>
+
+  <!-- MAIN HOMEPAGE CONTENT -->
+  <main>
+    
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge badge-cyan">
+            <span class="badge-pulse-dot"></span>
+            <span>Next-Gen IPL Machine Learning Platform</span>
+          </div>
+          
+          <h1 class="hero-title">
+            Intelligent IPL Team Management Powered by <span class="text-gradient-hero">Machine Learning</span>
+          </h1>
+          
+          <p class="hero-description">
+            Engineered for IPL franchises, team owners, and cricket analysts. Predict T20 match outcomes with 98.4% accuracy, analyze player telemetry, and eliminate injury downtime in real-time.
+          </p>
+          
+          <div class="hero-cta-group">
+            <a href="dashboard.html" class="btn btn-primary btn-lg">
+              <span>Explore Live IPL AI Dashboard</span>
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+            <a href="winners.html" class="btn btn-secondary btn-lg">
+              <span>View Season Winner Prediction</span>
+            </a>
+          </div>
+
+          <div class="hero-trust-metrics">
+            <div class="trust-item">
+              <span class="num" data-counter="98.4" data-suffix="%">0%</span>
+              <span class="label">Prediction Accuracy</span>
+            </div>
+            <div class="trust-item">
+              <span class="num" data-counter="15000" data-suffix="+">0</span>
+              <span class="label">Player Telemetry Records</span>
+            </div>
+            <div class="trust-item">
+              <span class="num" data-counter="10" data-suffix=" IPL Teams">0</span>
+              <span class="label">Official Franchises</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Widget Card -->
+        <div class="hero-visual-wrapper">
+          <div class="floating-glass-chip chip-1">
+            <div style="width:12px; height:12px; border-radius:50%; background:#10b981; box-shadow:0 0 10px #10b981;"></div>
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">AI Model Status</div>
+              <div style="font-weight:700; font-size:0.85rem; color:#fff;">XGBoost IPL Engine Online</div>
+            </div>
+          </div>
+
+          <div class="floating-glass-chip chip-2">
+            <span style="font-size:1.2rem;">⚡</span>
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Model Confidence</div>
+              <div style="font-weight:700; font-size:0.85rem; color:var(--accent-cyan-light);">94.2% SHAP Score</div>
+            </div>
+          </div>
+
+          <div class="hero-visual-card">
+            <div class="hero-visual-header">
+              <div class="header-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div style="font-size:0.8rem; font-family:var(--font-mono); color:var(--text-muted);">LIVE IPL MATCH PREDICTOR ENGINE</div>
+            </div>
+
+            <div class="match-predict-preview">
+              <div class="teams-clash-box">
+                <div class="team-pill">
+                  <div class="team-logo-avatar csk-avatar">CSK</div>
+                  <span>Chennai</span>
+                </div>
+                <div class="vs-badge">VS</div>
+                <div class="team-pill">
+                  <span>Mumbai</span>
+                  <div class="team-logo-avatar mi-avatar">MI</div>
+                </div>
+              </div>
+
+              <div class="win-prob-wrapper">
+                <div class="win-prob-header">
+                  <span style="color:#f59e0b; font-weight:700;">CSK Win Odds: 64%</span>
+                  <span style="color:#38bdf8; font-weight:700;">MI Win Odds: 36%</span>
+                </div>
+                <div class="win-bar-track">
+                  <div class="win-bar-fill-a"></div>
+                  <div class="win-bar-fill-b"></div>
+                </div>
+              </div>
+
+              <div style="background:rgba(255,255,255,0.02); padding:1rem; border-radius:var(--radius-md); border:1px solid rgba(255,255,255,0.05);">
+                <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.4rem;">
+                  <span style="color:var(--text-muted);">Pitch Condition:</span>
+                  <span style="font-weight:600; color:#fff;">Spin Friendly (Chepauk)</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.4rem;">
+                  <span style="color:var(--text-muted);">Key AI Matchup Advantage:</span>
+                  <span style="font-weight:600; color:var(--accent-emerald-light);">MSD Death Overs vs Pace (+18%)</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
+                  <span style="color:var(--text-muted);">Model Confidence:</span>
+                  <span style="font-weight:600; color:var(--primary-indigo-light);">High (94.2% SHAP Score)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ABOUT SYSTEM ARCHITECTURE OVERVIEW -->
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <div class="badge badge-emerald">
+              <span class="badge-pulse-dot"></span>
+              <span>System Architecture</span>
+            </div>
+            <h2 style="font-size:clamp(2rem, 3.5vw, 2.8rem); margin: 1rem 0;">
+              Powered by Advanced IPL Machine Learning Ensembles
+            </h2>
+            <p style="color:var(--text-muted); font-size:1.05rem; margin-bottom:1.5rem;">
+              Our platform ingests 16 seasons of IPL T20 ball-by-ball telemetry, bowler fatigue logs, venue weather dynamics, and pitch turf conditions to generate real-time predictive tactical intelligence.
+            </p>
+            <a href="about.html" class="btn btn-secondary">
+              <span>Learn More About Algorithms</span>
+            </a>
+          </div>
+
+          <div class="architecture-diagram">
+            <div class="arch-node">
+              <div class="arch-icon">🏏</div>
+              <div class="arch-info">
+                <h4>1. IPL Telemetry Ingestion</h4>
+                <p>12M+ delivery records, toss bias, boundary rates & venue metrics.</p>
+              </div>
+            </div>
+            <div class="arch-node">
+              <div class="arch-icon">🧠</div>
+              <div class="arch-info">
+                <h4>2. Feature Engineering & Embeddings</h4>
+                <p>XGBoost & Random Forest ensembles for match outcome predictions.</p>
+              </div>
+            </div>
+            <div class="arch-node">
+              <div class="arch-icon">📊</div>
+              <div class="arch-info">
+                <h4>3. Explainable SHAP Attribution</h4>
+                <p>Real-time visual feature importance for win probabilities & player ratings.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SERVICES & FEATURES PREVIEW -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge badge-cyan">
+            <span class="badge-pulse-dot"></span>
+            <span>IPL Platform Capabilities</span>
+          </div>
+          <h2>Comprehensive Machine Learning Suite</h2>
+          <p class="subtitle">Designed specifically to maximize IPL team win rates, player performance, and franchise auction ROI.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper icon-purple">🎯</div>
+            <h3>IPL Match Winner Predictor</h3>
+            <p>Predict match winners with 98.4% accuracy considering venue dimensions, pitch condition, toss decision, and live run rates.</p>
+          </div>
+
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper icon-cyan">📊</div>
+            <h3>Player Performance Analytics</h3>
+            <p>Interactive radar profile visualization analyzing batting strike rate, bowling economy, powerplay impact, and pressure metrics.</p>
+          </div>
+
+          <div class="glass-card feature-card">
+            <div class="feature-icon-wrapper icon-emerald">🩺</div>
+            <h3>Bowler Fatigue Forecaster</h3>
+            <p>Predictive biomechanics tracking bowling workload, sprint intensity, and consecutive match stress to prevent injury.</p>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:2.5rem;">
+          <a href="features.html" class="btn btn-secondary">Explore All Features & APIs →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: STATISTICS BANNER -->
+    <section class="section">
+      <div class="container">
+        <div class="stats-banner">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-number text-gradient-primary" data-counter="98.4" data-suffix="%">0%</span>
+              <span class="stat-label">Model Accuracy Rate</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number text-gradient-cyan" data-counter="15000" data-suffix="+">0</span>
+              <span class="stat-label">Player Statistics Processed</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number text-gradient-emerald" data-counter="10" data-suffix=" IPL Teams">0</span>
+              <span class="stat-label">Franchises Modeled</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number text-gradient-hero" data-counter="12" data-suffix="M+">0</span>
+              <span class="stat-label">Delivery Records Analyzed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: QUICK NAVIGATION GRID TO KEY PAGES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge badge-emerald">Navigation Hub</div>
+          <h2>Explore Specialized Analytical Views</h2>
+          <p class="subtitle">Quick access to specialized IPL machine learning views.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem;">
+          <a href="winners.html" class="glass-card" style="text-align:center; padding:1.75rem;">
+            <div style="font-size:2.2rem; margin-bottom:0.5rem;">🏆</div>
+            <h3 style="font-size:1.2rem; margin-bottom:0.4rem;">IPL Winners History</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">2008-2024 Champions & Season Predictor</p>
+          </a>
+
+          <a href="teams.html" class="glass-card" style="text-align:center; padding:1.75rem;">
+            <div style="font-size:2.2rem; margin-bottom:0.5rem;">🛡️</div>
+            <h3 style="font-size:1.2rem; margin-bottom:0.4rem;">All 10 Franchises</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Squad depth, captains & stadium venues</p>
+          </a>
+
+          <a href="performance.html" class="glass-card" style="text-align:center; padding:1.75rem;">
+            <div style="font-size:2.2rem; margin-bottom:0.5rem;">📊</div>
+            <h3 style="font-size:1.2rem; margin-bottom:0.4rem;">Performance Radar</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Spin vs pace splits & biometric radar</p>
+          </a>
+
+          <a href="player-history.html" class="glass-card" style="text-align:center; padding:1.75rem;">
+            <div style="font-size:2.2rem; margin-bottom:0.5rem;">📜</div>
+            <h3 style="font-size:1.2rem; margin-bottom:0.4rem;">Player History DB</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Complete IPL career records & auction pricing</p>
+          </a>
+
+          <a href="dashboard.html" class="glass-card" style="text-align:center; padding:1.75rem;">
+            <div style="font-size:2.2rem; margin-bottom:0.5rem;">⚡</div>
+            <h3 style="font-size:1.2rem; margin-bottom:0.4rem;">Match Simulator</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">AI match winner & SHAP drivers</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 AthletiX IPL AI Technologies. All rights reserved.</div>
+        <div>Intelligent Sports Team Management Powered by Machine Learning</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/demo-data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

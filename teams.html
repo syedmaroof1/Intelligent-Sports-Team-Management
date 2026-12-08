@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams — IPL & WPL Manager</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/teams.css">
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-brand">🏏 <span>Sports Manager</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="teams.html" class="active">Teams</a></li><li><a href="player-history.html">Players</a></li>
+    <li><a href="best-team.html">Best XI</a></li><li><a href="live-match.html">Live Match</a></li>
+    <li><a href="auction.html">Auction</a></li><li><a href="predictions.html">Predictions</a></li>
+  </ul>
+</div></nav>
+
+<div class="page-header"><div class="container">
+  <h1>🛡️ All Teams &amp; Squads</h1>
+  <p>10 IPL + 5 WPL franchises — full player rosters from MongoDB</p>
+</div></div>
+
+<div class="container">
+  <!-- League switch -->
+  <div style="display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+    <button class="btn btn-primary btn-sm league-btn active" data-league="ipl">🏏 Men's IPL (10 Teams)</button>
+    <button class="btn btn-outline btn-sm league-btn" data-league="wpl">👩 Women's WPL (5 Teams)</button>
+  </div>
+
+  <div class="team-tabs" id="team-tabs"><button class="team-tab active" data-team="all">All Teams</button></div>
+  <div id="teams-loading" class="spinner">Loading...</div>
+  <div id="teams-container" style="display:flex;flex-direction:column;gap:1.5rem;"></div>
+</div>
+
+<footer class="footer"><strong>Sports Team Management System</strong> — IPL &amp; WPL Live Data</footer>
+
+<script>
+const IPL_META={
+  'Chennai Super Kings':          {code:'CSK', color:'#f59e0b',titles:5, captain:'Ruturaj Gaikwad',  stadium:'MA Chidambaram Stadium, Chennai'},
+  'Mumbai Indians':               {code:'MI',  color:'#0284c7',titles:5, captain:'Hardik Pandya',    stadium:'Wankhede Stadium, Mumbai'},
+  'Royal Challengers Bangalore':  {code:'RCB', color:'#ef4444',titles:0, captain:'Faf du Plessis',   stadium:'M. Chinnaswamy Stadium, Bengaluru'},
+  'Kolkata Knight Riders':        {code:'KKR', color:'#7c3aed',titles:3, captain:'Shreyas Iyer',     stadium:'Eden Gardens, Kolkata'},
+  'Gujarat Titans':               {code:'GT',  color:'#0f766e',titles:1, captain:'Shubman Gill',     stadium:'Narendra Modi Stadium, Ahmedabad'},
+  'Sunrisers Hyderabad':          {code:'SRH', color:'#f97316',titles:1, captain:'Pat Cummins',      stadium:'Rajiv Gandhi Int. Stadium, Hyderabad'},
+  'Rajasthan Royals':             {code:'RR',  color:'#ec4899',titles:1, captain:'Sanju Samson',     stadium:'Sawai Mansingh Stadium, Jaipur'},
+  'Delhi Capitals':               {code:'DC',  color:'#3b82f6',titles:0, captain:'Rishabh Pant',     stadium:'Arun Jaitley Stadium, Delhi'},
+  'Lucknow Super Giants':         {code:'LSG', color:'#06b6d4',titles:0, captain:'KL Rahul',         stadium:'BRSABV Ekana Stadium, Lucknow'},
+  'Punjab Kings':                 {code:'PBKS',color:'#e11d48',titles:0, captain:'Shikhar Dhawan',   stadium:'PCA Stadium, Mohali'},
+};
+const WPL_META={
+  'Royal Challengers Bangalore Women':{code:'RCB-W',color:'#ef4444',titles:0,captain:'Smriti Mandhana',  stadium:'M. Chinnaswamy Stadium, Bengaluru'},
+  'Delhi Capitals Women':             {code:'DC-W', color:'#3b82f6',titles:0,captain:'Meg Lanning',      stadium:'Arun Jaitley Stadium, Delhi'},
+  'Mumbai Indians Women':             {code:'MI-W', color:'#0284c7',titles:1,captain:'Harmanpreet Kaur', stadium:'Wankhede Stadium, Mumbai'},
+  'UP Warriorz':                      {code:'UPW',  color:'#f97316',titles:0,captain:'Deepti Sharma',    stadium:'BRSABV Ekana Stadium, Lucknow'},
+  'Gujarat Giants Women':             {code:'GG-W', color:'#059669',titles:0,captain:'Beth Mooney',      stadium:'Narendra Modi Stadium, Ahmedabad'},
+};
+
+const IPL_ORDER=['Chennai Super Kings','Mumbai Indians','Royal Challengers Bangalore','Kolkata Knight Riders','Gujarat Titans','Sunrisers Hyderabad','Rajasthan Royals','Delhi Capitals','Lucknow Super Giants','Punjab Kings'];
+const WPL_ORDER=['Mumbai Indians Women','Royal Challengers Bangalore Women','Delhi Capitals Women','UP Warriorz','Gujarat Giants Women'];
+
+let currentLeague='ipl', allPlayers=[], META={}, ORDER=[];
+const sc=v=>{const c=v>=90?'#059669':v>=75?'#d97706':'#dc2626';return c;};
+
+function rb(r){
+  const map={'Batsman':'#dbeafe:color:#1d4ed8','Bowler':'#d1fae5:color:#065f46','All-Rounder':'#fef3c7:color:#92400e','Wicketkeeper-Batsman':'#ede9fe:color:#5b21b6'};
+  const s=map[r]||'#f3f4f6:color:#374151'; const [bg,c]=s.split(':');
+  return `<span style="background:${bg};${c};padding:1px 7px;border-radius:999px;font-size:.7rem;font-weight:700;">${r||'—'}</span>`;
+}
+
+function card(team, players){
+  const m=META[team]||{code:team.substring(0,3).toUpperCase(),color:'#374151',titles:0,captain:'—',stadium:'—'};
+  return `<div class="team-card" data-team="${team}">
+    <div class="team-card-header" style="border-left:5px solid ${m.color};">
+      <div class="team-logo" style="background:${m.color};">${m.code}</div>
+      <div>
+        <h2>${team}</h2>
+        <div class="meta">Captain: <strong>${m.captain}</strong> &nbsp;|&nbsp; Titles: <strong>${m.titles?m.titles+' 🏆':'None yet'}</strong> &nbsp;|&nbsp; 📍 ${m.stadium}</div>
+      </div>
+    </div>
+    <div class="team-card-body">
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem;font-size:.85rem;">
+        <span>👥 <strong>${players.length}</strong> players</span>
+        <span>🏏 <strong>${players.filter(p=>p.role==='Batsman').length}</strong> Batsmen</span>
+        <span>🎯 <strong>${players.filter(p=>p.role==='Bowler').length}</strong> Bowlers</span>
+        <span>⚡ <strong>${players.filter(p=>p.role==='All-Rounder').length}</strong> All-Rounders</span>
+        <span>🧤 <strong>${players.filter(p=>p.role==='Wicketkeeper-Batsman').length}</strong> WK</span>
+      </div>
+      <button class="toggle-players-btn" onclick="tog(this)">▶ Show ${players.length} Players</button>
+      <div class="players-section">
+        <table class="team-players-table">
+          <thead><tr><th>#</th><th>Player</th><th>Role</th><th>Nat.</th><th>Age</th><th>Matches</th><th>Runs</th><th>Bat Avg</th><th>Strike Rate</th><th>Wickets</th><th>Economy</th><th>Fitness</th><th>Form</th><th>Score</th></tr></thead>
+          <tbody>${players.map((p,i)=>`<tr>
+            <td style="color:var(--text-muted)">${i+1}</td>
+            <td style="font-weight:700;color:var(--primary-dark)">${p.name}${p.is_captain?' 👑':''}</td>
+            <td>${rb(p.role)}</td>
+            <td><span style="background:${p.nationality==='Indian'?'#dbeafe':'#fef3c7'};color:${p.nationality==='Indian'?'#1d4ed8':'#92400e'};padding:1px 6px;border-radius:999px;font-size:.7rem;font-weight:700;">${p.nationality||'Indian'}</span></td>
+            <td>${p.age||'—'}</td><td>${p.matches||0}</td>
+            <td style="font-weight:700">${p.runs||0}</td>
+            <td>${p.batting_avg||'—'}</td><td>${p.strike_rate||'—'}</td>
+            <td style="color:#059669;font-weight:700">${p.wickets||0}</td>
+            <td>${p.economy||'—'}</td>
+            <td>${p.fitness_score||'—'}</td>
+            <td>${p.recent_form||'—'}</td>
+            <td><strong style="color:${sc(p.performance_score||0)}">${p.performance_score||0}</strong></td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+}
+
+function tog(btn){
+  const s=btn.nextElementSibling;
+  s.classList.toggle('open');
+  const n=btn.textContent.match(/\d+/)?.[0]||'';
+  btn.textContent=s.classList.contains('open')?'▼ Hide Players':`▶ Show ${n} Players`;
+}
+
+let activeTeam='all';
+function render(){
+  const show=activeTeam==='all'?ORDER:[activeTeam];
+  document.getElementById('teams-container').innerHTML=show.map(t=>
+    card(t,allPlayers.filter(p=>p.team===t).sort((a,b)=>(b.performance_score||0)-(a.performance_score||0)))
+  ).join('');
+}
+
+function buildTabs(){
+  const tabs=document.getElementById('team-tabs');
+  tabs.innerHTML='<button class="team-tab active" data-team="all" onclick="setTab(\'all\',this)">All Teams</button>'
+    +ORDER.map(name=>{
+      const m=META[name]||{code:'???',color:'#374151'};
+      return `<button class="team-tab" data-team="${name}" onclick="setTab('${name}',this)" style="border-color:${m.color}">${m.code}</button>`;
+    }).join('');
+}
+
+function setTab(team, btn){
+  document.querySelectorAll('.team-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  activeTeam=team; render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function loadLeague(league){
+  document.getElementById('teams-loading').style.display='flex';
+  document.getElementById('teams-container').innerHTML='';
+  const url=league==='ipl'
+    ?'http://localhost:3000/api/players?limit=200'
+    :'http://localhost:3000/api/wpl?limit=200';
+  try{
+    const j=await fetch(url).then(r=>r.json());
+    allPlayers=j.data||[];
+    META=league==='ipl'?IPL_META:WPL_META;
+    ORDER=league==='ipl'?IPL_ORDER:WPL_ORDER;
+    document.getElementById('teams-loading').style.display='none';
+    activeTeam='all';
+    buildTabs();
+    render();
+  }catch(e){
+    document.getElementById('teams-loading').innerHTML='<div class="alert alert-error">Cannot connect — run <code>node server.js</code></div>';
+  }
+}
+
+document.querySelectorAll('.league-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.league-btn').forEach(b=>{b.classList.remove('btn-primary','active');b.classList.add('btn-outline');});
+  btn.classList.add('btn-primary','active'); btn.classList.remove('btn-outline');
+  currentLeague=btn.dataset.league;
+  loadLeague(currentLeague);
+}));
+
+document.addEventListener('DOMContentLoaded',()=>loadLeague('ipl'));
+</script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women's WPL AI Auction</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    .ml-banner{background:linear-gradient(135deg,#6d28d9,#a855f7);color:#fff;padding:1rem 1.5rem;border-radius:10px;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+    .au-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+    .au-tab{padding:.5rem 1.25rem;border-radius:999px;border:1.5px solid var(--border);background:#fff;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .15s;}
+    .au-tab.active{background:#7c3aed;color:#fff;border-color:#7c3aed;}
+    .au-panel{display:none;}.au-panel.active{display:block;}
+    .tier-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:.6rem;margin-bottom:1rem;}
+    .tier-box{text-align:center;padding:.6rem;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:all .15s;}
+    .tier-box:hover,.tier-box.sel{transform:scale(1.04);border-color:currentColor;}
+    .au-filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem;background:#fff;padding:.85rem 1rem;border:1px solid var(--border);border-radius:8px;align-items:flex-end;}
+    .au-filters label{font-size:.76rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:3px;}
+    .price-badge{display:inline-block;padding:.22rem .7rem;border-radius:999px;font-weight:800;font-size:.86rem;}
+    .te{background:#fef3c7;color:#92400e;}.tt{background:#d1fae5;color:#065f46;}
+    .tm{background:#dbeafe;color:#1d4ed8;}.tb{background:#f3f4f6;color:#374151;}
+    .au-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.9rem;display:flex;align-items:center;gap:.9rem;transition:box-shadow .15s;margin-bottom:.5rem;}
+    .au-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);}
+    .a-num{width:34px;height:34px;border-radius:50%;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;flex-shrink:0;}
+    .a-info{flex:1;min-width:0;}
+    .a-name{font-weight:800;color:var(--primary-dark);font-size:.93rem;}
+    .a-sub{font-size:.75rem;color:var(--text-muted);}
+    .ml-reason{font-size:.72rem;color:#7c3aed;background:#fdf4ff;padding:2px 7px;border-radius:4px;margin-top:3px;display:inline-block;}
+    .bid-card{background:linear-gradient(135deg,#6d28d9,#a855f7);color:#fff;border-radius:10px;padding:1.5rem;text-align:center;margin-bottom:1rem;}
+    .bid-name{font-size:1.4rem;font-weight:900;}
+    .bid-price{font-size:2.5rem;font-weight:900;color:#fbbf24;margin:.4rem 0;}
+    .bid-teams{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.6rem;}
+    .bid-chip{padding:.25rem .7rem;border-radius:999px;font-size:.75rem;font-weight:700;border:2px solid transparent;}
+    .bid-chip.on{border-color:#fbbf24;}.bid-chip.out{opacity:.35;text-decoration:line-through;}
+    .bid-log{background:#0f172a;color:#c4b5fd;font-family:monospace;font-size:.8rem;padding:.85rem;border-radius:8px;height:150px;overflow-y:auto;}
+    .bid-log .bl{padding:.1rem 0;border-bottom:1px solid rgba(255,255,255,.04);}
+    .purse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;}
+    .purse-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;}
+    .purse-bar{height:8px;background:#f3f4f6;border-radius:999px;overflow:hidden;margin:4px 0;}
+    .purse-fill{height:100%;border-radius:999px;}
+  </style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-brand">🏏 <span>IPL Manager</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="teams.html">Teams</a></li><li><a href="player-history.html">Players</a></li>
+    <li><a href="best-team.html">Best XI</a></li><li><a href="live-match.html">Live Match</a></li>
+    <li><a href="auction.html" class="active">Auction</a></li><li><a href="predictions.html">Predictions</a></li>
+  </ul>
+</div></nav>
+
+<div class="page-header" style="background:linear-gradient(135deg,#6d28d9,#a855f7);">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+    <div><h1>👩 Women's WPL AI Auction</h1><p>All 90 WPL players across 5 franchises — AI price prediction + live bidding with 5 AI bots</p></div>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+      <div id="ml-st" style="padding:.4rem .9rem;border-radius:999px;background:rgba(255,255,255,.15);font-size:.82rem;font-weight:700;">Checking ML...</div>
+      <div id="db-st" style="padding:.4rem .9rem;border-radius:999px;background:rgba(255,255,255,.15);font-size:.82rem;font-weight:700;">Checking DB...</div>
+      <a href="auction.html" style="padding:.4rem .9rem;border-radius:999px;background:rgba(255,255,255,.18);font-size:.82rem;font-weight:700;color:#fff;text-decoration:none;">← Back to Hub</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="ml-banner">
+    <div style="font-size:1.8rem;">🤖</div>
+    <div style="flex:1;">
+      <strong>AI Engine: GradientBoosting (R²=0.937)</strong> — Same model used for IPL. Price = Score×0.40 + Form×0.25 + Fitness×0.15 + Role Bonus − Injury Risk. WPL purse: ₹60Cr per franchise.
+    </div>
+    <div id="total-badge" style="padding:.4rem 1rem;border-radius:999px;background:rgba(255,255,255,.2);font-weight:800;font-size:.9rem;white-space:nowrap;">90 Players</div>
+  </div>
+
+  <div class="au-tabs">
+    <button class="au-tab active" data-p="val">📊 AI Valuations</button>
+    <button class="au-tab" data-p="sim">🔴 Live Auction Sim</button>
+    <button class="au-tab" data-p="purse">💼 Team Purse</button>
+    <button class="au-tab" data-p="results">📋 Results</button>
+  </div>
+
+  <!-- VALUATIONS -->
+  <div class="au-panel active" id="au-panel-val">
+    <div class="tier-strip">
+      <div class="tier-box" style="background:#fef3c7;color:#92400e;" onclick="ft('elite')"><strong>Elite</strong><div style="font-size:.72rem;">₹10Cr+</div><strong id="c-e" style="font-size:1.4rem;">—</strong></div>
+      <div class="tier-box" style="background:#d1fae5;color:#065f46;" onclick="ft('top')"><strong>Top</strong><div style="font-size:.72rem;">₹5–10Cr</div><strong id="c-t" style="font-size:1.4rem;">—</strong></div>
+      <div class="tier-box" style="background:#dbeafe;color:#1d4ed8;" onclick="ft('mid')"><strong>Mid</strong><div style="font-size:.72rem;">₹2–5Cr</div><strong id="c-m" style="font-size:1.4rem;">—</strong></div>
+      <div class="tier-box" style="background:#f3f4f6;color:#374151;" onclick="ft('base')"><strong>Base</strong><div style="font-size:.72rem;">₹0.5–2Cr</div><strong id="c-b" style="font-size:1.4rem;">—</strong></div>
+      <div class="tier-box" style="background:#fdf4ff;color:#7c3aed;" onclick="ft('')"><strong>All</strong></div>
+    </div>
+    <div class="au-filters">
+      <div><label>Search</label><input type="search" id="au-s" placeholder="Name or team..." style="min-width:180px;" oninput="renderV()"></div>
+      <div><label>Team</label><select id="au-t" style="min-width:220px;" onchange="renderV()"><option value="">All Teams</option></select></div>
+      <div><label>Role</label><select id="au-r" style="min-width:150px;" onchange="renderV()"><option value="">All</option><option>Batsman</option><option>Bowler</option><option>All-Rounder</option><option>Wicketkeeper-Batsman</option></select></div>
+      <div><label>Nat.</label><select id="au-n" style="min-width:120px;" onchange="renderV()"><option value="">All</option><option>Indian</option><option>Foreign</option></select></div>
+      <button class="btn btn-outline btn-sm" onclick="ft('')">Reset</button>
+    </div>
+    <div id="au-loading" class="spinner">Loading WPL players from MongoDB...</div>
+    <div id="au-ct" style="font-size:.84rem;color:var(--text-muted);margin-bottom:.6rem;"></div>
+    <div id="au-list"></div>
+  </div>
+
+  <!-- LIVE SIM -->
+  <div class="au-panel" id="au-panel-sim">
+    <div class="alert alert-info" style="margin-bottom:1rem;">🤖 5 WPL franchise bots compete using AI valuations, squad needs, and purse management.</div>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+      <button class="btn" style="background:#7c3aed;color:#fff;" id="btn-start">▶ Start WPL Auction</button>
+      <button class="btn btn-outline" id="btn-next" disabled>⏭ Next Player</button>
+      <button class="btn btn-outline" id="btn-auto" disabled>⚡ Auto-Run All</button>
+      <button class="btn btn-secondary btn-sm" id="btn-reset-auction" style="display:none;">🔄 Reset</button>
+      <span id="au-prog" style="font-size:.84rem;color:var(--text-muted);align-self:center;"></span>
+    </div>
+    <div id="bid-stage" style="display:none;">
+      <div class="bid-card">
+        <div style="font-size:.8rem;opacity:.7;">LOT <span id="lot-n">1</span> OF <span id="lot-tot">90</span></div>
+        <div class="bid-name" id="bid-nm">—</div>
+        <div style="font-size:.82rem;opacity:.8;" id="bid-sb">—</div>
+        <div class="bid-price" id="bid-pr">₹0 Cr</div>
+        <div style="font-size:.8rem;opacity:.7;">ML Base Value: <strong id="bid-ml">₹0 Cr</strong></div>
+        <div class="bid-teams" id="bid-chips"></div>
+      </div>
+      <div class="bid-log" id="bid-log"></div>
+    </div>
+  </div>
+
+  <!-- PURSE -->
+  <div class="au-panel" id="au-panel-purse">
+    <div class="alert alert-info" style="margin-bottom:1rem;">Each WPL franchise starts with ₹60 Crore. Run the Live Auction to see real-time deductions.</div>
+    <div class="purse-grid" id="purse-grid"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="au-panel" id="au-panel-results">
+    <div class="alert alert-info" style="margin-bottom:1rem;">Complete auction results appear after the Live Auction Sim runs.</div>
+    <div id="results-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem;margin-bottom:1rem;"></div>
+    <div class="card table-wrapper">
+      <table><thead><tr><th>#</th><th>Player</th><th>Team</th><th>Role</th><th>Nat.</th><th>Sold To</th><th>ML Price</th><th>Final Price</th><th>Δ</th></tr></thead>
+      <tbody id="res-tbody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><strong>IPL Team Management System</strong> — Women's WPL AI Auction powered by ML</footer>
+
+<script>
+const API_WPL='http://localhost:3000/api/wpl', ML='http://localhost:3000/api/ml';
+const PURSE_MAX=60; // WPL purse ₹60 Cr per team
+
+const TClr={
+  'Royal Challengers Bangalore Women':'#ef4444',
+  'Delhi Capitals Women':'#3b82f6',
+  'Mumbai Indians Women':'#0284c7',
+  'UP Warriorz':'#f97316',
+  'Gujarat Giants Women':'#059669',
+};
+const TC={
+  'Royal Challengers Bangalore Women':'RCB-W',
+  'Delhi Capitals Women':'DC-W',
+  'Mumbai Indians Women':'MI-W',
+  'UP Warriorz':'UPW',
+  'Gujarat Giants Women':'GG-W',
+};
+const TEAMS=Object.keys(TClr);
+
+let enriched=[],activeTier='',aQueue=[],aIdx=0,purses={},squads={},results=[],autoRun=false;
+
+function roleClr(r){return r==='Batsman'?'#dbeafe':r==='Bowler'?'#d1fae5':r==='All-Rounder'?'#fef3c7':'#ede9fe';}
+function sc(v){return v>=90?'#059669':v>=75?'#d97706':'#dc2626';}
+
+// WPL tiers are slightly lower than IPL
+function tierOf(p){return p>=10?{l:'Elite',c:'te'}:p>=5?{l:'Top',c:'tt'}:p>=2?{l:'Mid',c:'tm'}:{l:'Base',c:'tb'};}
+
+function fallbackPrice(p){
+  let pr=(p.performance_score||50)*.40+(p.recent_form||70)*.25+(p.fitness_score||75)*.15;
+  if(p.role==='All-Rounder')pr*=1.12;else if(p.role==='Wicketkeeper-Batsman')pr*=1.08;
+  pr-=(p.injury_count||0)*2.5;
+  if((p.age||28)<24)pr*=1.1;else if((p.age||28)>34)pr*=.88;
+  if(p.nationality==='Foreign')pr*=.93;
+  // WPL prices are ~40% of IPL
+  return Math.max(.3,Math.round(((pr-55)*.22)*0.4*10)/10);
+}
+
+function aiReason(p){
+  const r=[];
+  if((p.performance_score||0)>=90)r.push('Elite performer');
+  if((p.recent_form||0)>=90)r.push('Peak form');
+  if((p.injury_count||0)===0)r.push('Injury-free');
+  if(p.role==='All-Rounder')r.push('Dual-skill value');
+  if((p.age||28)<24)r.push('Youth potential');
+  if((p.age||28)>34)r.push('Age risk factored');
+  if(p.is_captain)r.push('Team captain');
+  return r.slice(0,3).join(' · ')||'Standard valuation';
+}
+
+function ft(t){
+  activeTier=t;
+  document.querySelectorAll('.tier-box').forEach(b=>b.classList.remove('sel'));
+  if(t) document.querySelector(`[onclick="ft('${t}')"]`)?.classList.add('sel');
+  renderV();
+}
+
+function renderV(){
+  const s=document.getElementById('au-s').value.toLowerCase();
+  const t=document.getElementById('au-t').value;
+  const r=document.getElementById('au-r').value;
+  const nat=document.getElementById('au-n').value;
+  const list=enriched.filter(p=>{
+    const tl=tierOf(p._price).l.toLowerCase();
+    return(!s||p.name.toLowerCase().includes(s)||(p.team||'').toLowerCase().includes(s))
+      &&(!t||p.team===t)&&(!r||p.role===r)&&(!nat||p.nationality===nat)
+      &&(!activeTier||tl===activeTier);
+  });
+  document.getElementById('au-ct').innerHTML=`<strong>${list.length}</strong> players · Total ML value: <strong>₹${list.reduce((s,p)=>s+p._price,0).toFixed(1)} Cr</strong>`;
+  document.getElementById('au-list').innerHTML=list.map((p,i)=>{
+    const {l,c}=tierOf(p._price);
+    return `<div class="au-card">
+      <div class="a-num">${i+1}</div>
+      <div class="a-info">
+        <div class="a-name">${p.name}${p.is_captain?' 👑':''}</div>
+        <div class="a-sub"><span style="background:${roleClr(p.role)};padding:1px 6px;border-radius:999px;font-size:.7rem;font-weight:700;">${p.role||'—'}</span>
+        &nbsp;${p.team||'—'}&nbsp;|&nbsp;${p.nationality||'Indian'}&nbsp;|&nbsp;Age ${p.age||'—'}&nbsp;|&nbsp;Runs: ${p.runs||0}&nbsp;|&nbsp;Wkts: ${p.wickets||0}&nbsp;|&nbsp;Form: ${p.recent_form||'—'}</div>
+        <div class="ml-reason">🤖 ${p._reason}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
+        <span class="price-badge ${c}">₹${p._price} Cr</span>
+        <div style="font-size:.73rem;color:var(--text-muted);">Score:<strong style="color:${sc(p.performance_score||0)}">${p.performance_score||0}</strong></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function initPurses(){TEAMS.forEach(t=>{purses[t]=PURSE_MAX;squads[t]=[];});renderPurse();}
+function renderPurse(){
+  document.getElementById('purse-grid').innerHTML=TEAMS.map(t=>{
+    const sp=PURSE_MAX-purses[t],pct=Math.round(sp/PURSE_MAX*100);
+    return `<div class="purse-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:.86rem;">${TC[t]||t}</strong>
+        <span style="font-size:.76rem;font-weight:700;color:#7c3aed;">₹${purses[t].toFixed(1)}Cr left</span>
+      </div>
+      <div class="purse-bar"><div class="purse-fill" style="width:${pct}%;background:${TClr[t]||'#7c3aed'}"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:.74rem;color:var(--text-muted);">
+        <span>Spent: ₹${sp.toFixed(1)}Cr</span><span>${squads[t].length} players</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function blog(msg){const d=document.getElementById('bid-log');d.innerHTML+=`<div class="bl">${msg}</div>`;d.scrollTop=d.scrollHeight;}
+
+async function runOne(){
+  if(aIdx>=aQueue.length){
+    document.getElementById('au-prog').textContent='🏁 Auction complete!';
+    document.getElementById('btn-next').disabled=true;
+    document.getElementById('btn-auto').disabled=true;
+    document.getElementById('btn-reset-auction').style.display='inline-flex';
+    renderResults(); return;
+  }
+  const p=aQueue[aIdx];
+  document.getElementById('bid-stage').style.display='block';
+  document.getElementById('bid-log').innerHTML='';
+  document.getElementById('lot-n').textContent=aIdx+1;
+  document.getElementById('bid-nm').textContent=p.name+(p.is_captain?' 👑':'');
+  document.getElementById('bid-sb').textContent=`${p.role} · ${p.team} · ${p.nationality||'Indian'} · Age ${p.age||'—'} · Score: ${p.performance_score}`;
+  document.getElementById('bid-pr').textContent=`₹${p._price} Cr`;
+  document.getElementById('bid-ml').textContent=`₹${p._price} Cr`;
+  document.getElementById('au-prog').textContent=`Player ${aIdx+1} / ${aQueue.length}`;
+
+  let interested=TEAMS.filter(t=>{
+    const hasRole=squads[t].filter(x=>x.role===p.role).length;
+    const need=p.role==='Bowler'?hasRole<3:p.role==='Batsman'?hasRole<4:hasRole<2;
+    return purses[t]>=p._price && need;
+  });
+  if(interested.length<2) interested=TEAMS.filter(t=>purses[t]>=p._price).slice(0,Math.min(4,TEAMS.length));
+  if(!interested.length){
+    blog(`[UNSOLD] No franchise could afford ₹${p._price}Cr for ${p.name}`);
+    results.push({p,sold:false,finalPrice:0,soldTo:'Unsold'}); aIdx++; return;
+  }
+
+  document.getElementById('bid-chips').innerHTML=interested.map(t=>
+    `<div class="bid-chip on" id="chip-${t.replace(/\s/g,'_')}" style="background:${TClr[t]||'#7c3aed'}33;color:${TClr[t]||'#7c3aed'};">${TC[t]||t}</div>`
+  ).join('');
+
+  let cur=p._price, leader=null, active=[...interested], round=1;
+  blog(`[START] ${p.name} — Base ₹${cur}Cr · ${active.length} bidders`);
+
+  while(active.length>1 && round<=18){
+    await new Promise(r=>setTimeout(r,autoRun?40:150));
+    const newA=[]; let hBid=cur, hBidder=null;
+    for(const team of active){
+      const valuation=p._price*(0.80+Math.random()*.65);
+      const budgetFactor=purses[team]/PURSE_MAX;
+      const rolePriority=squads[team].filter(x=>x.role===p.role).length<2?1.3:0.9;
+      // Caption premium
+      const captainBonus=p.is_captain?1.15:1.0;
+      const willingness=valuation*budgetFactor*rolePriority*captainBonus*(0.7+Math.random()*.5);
+      const nextBid=Math.round((cur+(round<4?.3:round<8?.5:1))*10)/10;
+      if(willingness>=nextBid && purses[team]>=nextBid){
+        if(nextBid>hBid){hBid=nextBid;hBidder=team;}
+        newA.push(team);
+      } else {
+        document.getElementById('chip-'+team.replace(/\s/g,'_'))?.classList.replace('on','out');
+        blog(`[PASS] ${TC[team]||team} drops at ₹${cur}Cr`);
+      }
+    }
+    if(hBidder){cur=hBid;leader=hBidder;document.getElementById('bid-pr').textContent=`₹${cur} Cr`;blog(`[BID] ${TC[hBidder]||hBidder} → ₹${cur}Cr`);}
+    active=newA.length?newA:[leader].filter(Boolean); round++;
+  }
+
+  if(leader){
+    purses[leader]=Math.max(0,purses[leader]-cur);
+    squads[leader].push(p);
+    blog(`[SOLD] ✅ ${p.name} → ${TC[leader]||leader} for ₹${cur}Cr`);
+    results.push({p,sold:true,finalPrice:cur,soldTo:leader});
+  } else {
+    blog(`[UNSOLD] ${p.name} went unsold`);
+    results.push({p,sold:false,finalPrice:0,soldTo:'Unsold'});
+  }
+  aIdx++; renderPurse();
+}
+
+function renderResults(){
+  const sold=results.filter(r=>r.sold);
+  const totalSpent=sold.reduce((s,r)=>s+r.finalPrice,0);
+  const biggestBuy=sold.length?[...sold].sort((a,b)=>b.finalPrice-a.finalPrice)[0]:null;
+  document.getElementById('results-summary').innerHTML=`
+    <div class="stat-box"><div class="stat-num">${results.length}</div><div class="stat-label">Total Players</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:#059669;">${sold.length}</div><div class="stat-label">Sold</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:#dc2626;">${results.length-sold.length}</div><div class="stat-label">Unsold</div></div>
+    <div class="stat-box"><div class="stat-num">₹${totalSpent.toFixed(1)}Cr</div><div class="stat-label">Total Spent</div></div>
+    <div class="stat-box"><div class="stat-num" style="font-size:1rem;">${biggestBuy?.p?.name||'—'}</div><div class="stat-label">Biggest Buy ₹${biggestBuy?.finalPrice||0}Cr</div></div>
+  `;
+  document.getElementById('res-tbody').innerHTML=results.map((r,i)=>{
+    const d=r.sold?((r.finalPrice-r.p._price).toFixed(1)):0;
+    const dc=d>0?'#059669':d<0?'#dc2626':'#374151';
+    return `<tr>
+      <td>${i+1}</td><td><strong>${r.p.name}${r.p.is_captain?' 👑':''}</strong></td>
+      <td style="font-size:.8rem;">${r.p.team||'—'}</td>
+      <td style="font-size:.8rem;">${r.p.role||'—'}</td>
+      <td><span class="badge badge-gray">${r.p.nationality||'Indian'}</span></td>
+      <td style="font-weight:700;color:${r.sold?TClr[r.soldTo]||'#7c3aed':'#dc2626'}">${TC[r.soldTo]||r.soldTo}</td>
+      <td>₹${r.p._price}Cr</td>
+      <td style="font-weight:800;color:${r.sold?'#059669':'#dc2626'}">${r.sold?'₹'+r.finalPrice.toFixed(1)+'Cr':'Unsold'}</td>
+      <td style="font-weight:700;color:${dc}">${r.sold?(d>=0?'+':'')+d+'Cr':'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', async()=>{
+  try{
+    const h=await fetch('http://localhost:3000/api/health').then(r=>r.json());
+    document.getElementById('db-st').textContent=h.db==='connected'?'🟢 DB Connected':'🔴 DB Offline';
+    document.getElementById('db-st').style.background=h.db==='connected'?'rgba(16,185,129,.25)':'rgba(239,68,68,.25)';
+  }catch{document.getElementById('db-st').textContent='🔴 Server Offline';}
+
+  try{
+    await fetch(`${ML}/health`).then(r=>r.json());
+    document.getElementById('ml-st').textContent='🟢 ML Online';
+    document.getElementById('ml-st').style.background='rgba(16,185,129,.25)';
+  }catch{document.getElementById('ml-st').textContent='🔴 ML Offline';document.getElementById('ml-st').style.background='rgba(239,68,68,.25)';}
+
+  document.getElementById('au-loading').style.display='flex';
+  try{
+    const j=await fetch(`${API_WPL}?limit=200`).then(r=>r.json());
+    const players=j.data||[];
+    document.getElementById('au-loading').style.display='none';
+    document.getElementById('total-badge').textContent=`${players.length} Players`;
+
+    // Batch ML predict
+    let preds=[];
+    try{
+      const br=await fetch(`${ML}/predict-all`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(players)}).then(r=>r.json());
+      preds=br.predictions||[];
+    }catch{}
+
+    const sorted=[...players].sort((a,b)=>(b.performance_score||0)-(a.performance_score||0));
+    enriched=sorted.map(p=>{
+      const pr=preds.find(x=>x.player_id===p.player_id);
+      // WPL prices are ~40% of IPL
+      const basePrice=pr?.ml_price??fallbackPrice(p);
+      const price=Math.max(.3,Math.round(basePrice*10)/10);
+      return{...p,_price:price,_reason:aiReason(p)};
+    });
+
+    // Team dropdown
+    const sel=document.getElementById('au-t');
+    [...new Set(players.map(p=>p.team).filter(Boolean))].sort().forEach(t=>{
+      const o=document.createElement('option');o.value=o.textContent=t;sel.appendChild(o);
+    });
+
+    document.getElementById('c-e').textContent=enriched.filter(p=>p._price>=10).length;
+    document.getElementById('c-t').textContent=enriched.filter(p=>p._price>=5&&p._price<10).length;
+    document.getElementById('c-m').textContent=enriched.filter(p=>p._price>=2&&p._price<5).length;
+    document.getElementById('c-b').textContent=enriched.filter(p=>p._price<2).length;
+
+    renderV();
+    initPurses();
+    aQueue=[...enriched].sort((a,b)=>b._price-a._price);
+    document.getElementById('lot-tot').textContent=aQueue.length;
+  }catch(e){
+    document.getElementById('au-loading').innerHTML=`<div class="alert alert-error">Cannot connect. Run: <code>node server.js</code></div>`;
+  }
+});
+
+document.querySelectorAll('.au-tab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('.au-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.au-panel').forEach(p=>p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById('au-panel-'+tab.dataset.p).classList.add('active');
+}));
+
+document.getElementById('btn-start').onclick=()=>{
+  aIdx=0;results=[];initPurses();
+  document.getElementById('btn-start').disabled=true;
+  document.getElementById('btn-next').disabled=false;
+  document.getElementById('btn-auto').disabled=false;
+  document.getElementById('bid-stage').style.display='block';
+  runOne();
+};
+document.getElementById('btn-next').onclick=()=>runOne();
+document.getElementById('btn-auto').onclick=async function(){
+  autoRun=true;this.disabled=true;
+  while(aIdx<aQueue.length){await runOne();await new Promise(r=>setTimeout(r,20));}
+  autoRun=false;
+};
+document.getElementById('btn-reset-auction').onclick=()=>{
+  aIdx=0;results=[];initPurses();
+  document.getElementById('btn-start').disabled=false;
+  document.getElementById('btn-next').disabled=true;
+  document.getElementById('btn-auto').disabled=true;
+  document.getElementById('btn-reset-auction').style.display='none';
+  document.getElementById('bid-stage').style.display='none';
+  document.getElementById('au-prog').textContent='';
+  document.getElementById('res-tbody').innerHTML='';
+  document.getElementById('results-summary').innerHTML='';
+};
+</script>
+</body>
+</html>

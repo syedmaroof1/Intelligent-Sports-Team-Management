@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     AthletiX IPL AI — Machine Learning Architecture & Explainability
+     File: frontend/about.html
+     Description: Explains technical AI pipeline stages, XGBoost model benchmarks,
+                  and SHAP (SHapley Additive exPlanations) feature weighting.
+     ========================================================================== -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Machine Learning Architecture — AthletiX IPL AI</title>
+  <meta name="description" content="Technical overview of AthletiX IPL AI: XGBoost pipelines, SHAP explainability, feature engineering, and model benchmarks.">
+  
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/about.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+</head>
+<body>
+
+  <!-- Ambient Mesh Gradient Blobs -->
+  <div class="bg-mesh-container">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+  <div class="bg-grid-overlay"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Header Nav -->
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box">⚡</div>
+        <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="winners.html" class="nav-link">IPL Winners</a>
+        <a href="teams.html" class="nav-link">Franchises</a>
+        <a href="performance.html" class="nav-link">Performance</a>
+        <a href="player-history.html" class="nav-link">Player History</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="about.html" class="nav-link active">About ML</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Launch Predictor</a>
+      </div>
+
+      <div class="hamburger-btn" aria-label="Toggle Navigation Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer Overlay -->
+  <div class="mobile-menu-overlay">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="winners.html" class="nav-link">IPL Trophy History</a>
+    <a href="teams.html" class="nav-link">Franchises</a>
+    <a href="performance.html" class="nav-link">Performance Analytics</a>
+    <a href="player-history.html" class="nav-link">Player Career History</a>
+    <a href="dashboard.html" class="nav-link">Live Match Dashboard</a>
+    <a href="about.html" class="nav-link active">About ML Architecture</a>
+    <a href="features.html" class="nav-link">Features & Capabilities</a>
+    <a href="projects.html" class="nav-link">Case Studies & Models</a>
+    <a href="pricing.html" class="nav-link">Franchise Plans</a>
+    <a href="contact.html" class="nav-link">Support & Inquiries</a>
+  </div>
+
+  <main class="container page-wrapper">
+    <!-- Header Title Section -->
+    <div class="section-header">
+      <div class="badge badge-indigo">🧠 Technical Architecture</div>
+      <h1 class="page-title">Machine Learning Architecture</h1>
+      <p class="page-subtitle">Inside the predictive pipelines, feature extraction models, and explainability algorithms powering AthletiX IPL AI.</p>
+    </div>
+
+    <!-- 4-Stage Pipeline Grid -->
+    <div class="pipeline-grid margin-bottom-xl">
+      <div class="glass-card pipeline-node">
+        <div class="node-num">01</div>
+        <h4>Data Ingestion</h4>
+        <p>Ball-by-ball IPL match telemetry (2008–2024), stadium weather logs, pitch moisture indices, and player biomechanics.</p>
+      </div>
+
+      <div class="glass-card pipeline-node">
+        <div class="node-num">02</div>
+        <h4>Feature Engineering</h4>
+        <p>140+ extracted features including venue chasing bias, death-over boundary frequency, spin choke index, and toss decision impact.</p>
+      </div>
+
+      <div class="glass-card pipeline-node">
+        <div class="node-num">03</div>
+        <h4>XGBoost Ensembling</h4>
+        <p>Gradient boosted decision tree algorithms tuned for hyperparameter optimization to minimize cross-entropy loss.</p>
+      </div>
+
+      <div class="glass-card pipeline-node">
+        <div class="node-num">04</div>
+        <h4>SHAP Explainability</h4>
+        <p>SHapley Additive exPlanations quantify exact feature contributions for every match prediction made.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>© 2026 AthletiX IPL AI. All Rights Reserved. 100% Dedicated IPL T20 Machine Learning Analytics.</p>
+    </div>
+  </footer>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/particles.js"></script>
+</body>
+</html>

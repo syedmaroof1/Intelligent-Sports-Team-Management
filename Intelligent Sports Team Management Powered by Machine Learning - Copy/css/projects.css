@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Page-Specific Stylesheet: projects.html (Case Studies & Models)
+   ========================================================================== */
+
+.portfolio-filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}

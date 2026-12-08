@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best 18 Squad — IPL & WPL Manager</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    .role-section { margin-bottom:1.75rem; }
+    .role-title { font-size:1rem; font-weight:800; color:var(--primary-dark); margin-bottom:0.75rem; padding:0.4rem 0.75rem; background:#f3f4f6; border-left:4px solid var(--primary); border-radius:4px; }
+    .player-row { display:flex; align-items:center; justify-content:space-between; padding:0.65rem 1rem; background:#fff; border:1px solid var(--border); border-radius:8px; margin-bottom:0.5rem; }
+    .player-row:hover { background:#f9fafb; }
+    .p-num { width:28px; height:28px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.82rem; flex-shrink:0; }
+    .p-info { flex:1; margin-left:0.75rem; }
+    .p-name { font-weight:700; color:var(--primary-dark); font-size:0.95rem; }
+    .p-sub  { font-size:0.78rem; color:var(--text-muted); }
+    .p-score { font-size:1.3rem; font-weight:900; }
+    .p-stats { display:flex; gap:1.25rem; font-size:0.8rem; color:var(--text-muted); }
+    .p-stats span strong { color:var(--text); }
+    .controls { display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.5rem; align-items:flex-end; }
+    .summary-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:0.75rem; margin-bottom:1.5rem; }
+    .s-box { background:#fff; border:1px solid var(--border); border-radius:8px; padding:0.85rem; text-align:center; box-shadow:var(--shadow); }
+    .s-box .n { font-size:1.6rem; font-weight:800; color:var(--primary); }
+    .s-box .l { font-size:0.78rem; color:var(--text-muted); margin-top:0.1rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar"><div class="nav-inner">
+    <a href="index.html" class="nav-brand">🏏 <span>IPL Manager</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="teams.html">Teams</a></li><li><a href="player-history.html">Players</a></li>
+      <li><a href="best-team.html" class="active">Best XI</a></li><li><a href="live-match.html">Live Match</a></li>
+      <li><a href="auction.html">Auction</a></li><li><a href="predictions.html">Predictions</a></li>
+    </ul>
+  </div></nav>
+
+  <div class="page-header"><div class="container"><h1>⭐ Best 18-Player Squad Builder</h1><p>Auto-pick for IPL or WPL — 5 Batsmen · 2 WK · 4 All-Rounders · 7 Bowlers</p></div></div>
+
+  <div class="container">
+    <!-- League tabs -->
+    <div style="display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm bt-league active" data-league="ipl">🏏 Men's IPL</button>
+      <button class="btn btn-outline btn-sm bt-league" data-league="wpl">👩 Women's WPL</button>
+    </div>
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="controls">
+        <div>
+          <label style="font-size:0.82rem;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px;">Batting Team (from)</label>
+          <select id="sel-team" style="padding:0.55rem 0.9rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;min-width:260px;">
+            <option value="all">All Teams (Best of All Players)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.82rem;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px;">Sort Priority</label>
+          <select id="sel-priority" style="padding:0.55rem 0.9rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;">
+            <option value="score">Performance Score</option>
+            <option value="form">Recent Form</option>
+            <option value="fitness">Fitness Score</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-lg" id="btn-build">⭐ Build Best 18 Squad</button>
+      </div>
+    </div>
+
+    <div id="result" style="display:none;">
+      <div class="summary-bar" id="summary-bar"></div>
+      <div id="squad-out"></div>
+      <div class="alert alert-info" style="margin-top:1rem;">
+        💡 <strong>Squad composition:</strong> 5 Batsmen · 2 Wicketkeeper-Batsmen · 4 All-Rounders · 7 Bowlers = 18 players
+      </div>
+    </div>
+    <div id="bt-loading" class="spinner" style="display:none;"></div>
+  </div>
+
+  <footer class="footer"><strong>IPL Team Management System</strong> — Live data from MongoDB</footer>
+
+  <script>
+  let allPlayers=[];
+  const sc=v=>{const c=v>=90?'#059669':v>=75?'#d97706':'#dc2626';return c;};
+
+  function pick(players, role, n, key){
+    return players.filter(p=>p.role===role).sort((a,b)=>(b[key]||0)-(a[key]||0)).slice(0,n);
+  }
+
+  function buildSquad(){
+    const team = document.getElementById('sel-team').value;
+    const pri  = document.getElementById('sel-priority').value;
+    const keyMap = { score:'performance_score', form:'recent_form', fitness:'fitness_score' };
+    const key = keyMap[pri];
+
+    const pool = team==='all' ? allPlayers : allPlayers.filter(p=>p.team===team);
+    const squad = [
+      ...pick(pool,'Batsman',5,key),
+      ...pick(pool,'Wicketkeeper-Batsman',2,key),
+      ...pick(pool,'All-Rounder',4,key),
+      ...pick(pool,'Bowler',7,key),
+    ].slice(0,18);
+
+    if(!squad.length){ alert('No players found for this selection.'); return; }
+
+    // Summary
+    const avgScore   = Math.round(squad.reduce((s,p)=>s+(p.performance_score||0),0)/squad.length);
+    const avgFitness = Math.round(squad.reduce((s,p)=>s+(p.fitness_score||0),0)/squad.length);
+    const avgForm    = Math.round(squad.reduce((s,p)=>s+(p.recent_form||0),0)/squad.length);
+    const totalRuns  = squad.reduce((s,p)=>s+(p.runs||0),0);
+    const totalWkts  = squad.reduce((s,p)=>s+(p.wickets||0),0);
+
+    document.getElementById('summary-bar').innerHTML=`
+      <div class="s-box"><div class="n" style="color:#059669">${avgScore}</div><div class="l">Avg Performance Score</div></div>
+      <div class="s-box"><div class="n" style="color:#0284c7">${avgFitness}</div><div class="l">Avg Fitness Score</div></div>
+      <div class="s-box"><div class="n" style="color:#7c3aed">${avgForm}</div><div class="l">Avg Recent Form</div></div>
+      <div class="s-box"><div class="n">${totalRuns.toLocaleString()}</div><div class="l">Combined Runs</div></div>
+      <div class="s-box"><div class="n">${totalWkts}</div><div class="l">Combined Wickets</div></div>
+      <div class="s-box"><div class="n">18</div><div class="l">Players Selected</div></div>
+    `;
+
+    const groups = [
+      {label:'🏏 Batsmen (5)', roles:['Batsman']},
+      {label:'🧤 Wicketkeeper-Batsmen (2)', roles:['Wicketkeeper-Batsman']},
+      {label:'⚡ All-Rounders (4)', roles:['All-Rounder']},
+      {label:'🎯 Bowlers (7)', roles:['Bowler']},
+    ];
+
+    let num=1;
+    document.getElementById('squad-out').innerHTML = groups.map(g=>{
+      const gPlayers = squad.filter(p=>g.roles.includes(p.role));
+      return `<div class="role-section">
+        <div class="role-title">${g.label}</div>
+        ${gPlayers.map(p=>`
+          <div class="player-row">
+            <div class="p-num">${num++}</div>
+            <div class="p-info">
+              <div class="p-name">${p.name}</div>
+              <div class="p-sub">${p.team||'—'} · ${p.nationality||'Indian'} · Age ${p.age||'—'}</div>
+            </div>
+            <div class="p-stats">
+              <span>Runs <strong>${p.runs||0}</strong></span>
+              <span>Avg <strong>${p.batting_avg||'—'}</strong></span>
+              <span>SR <strong>${p.strike_rate||'—'}</strong></span>
+              <span>Wkts <strong>${p.wickets||0}</strong></span>
+              <span>Fitness <strong>${p.fitness_score||'—'}</strong></span>
+              <span>Form <strong>${p.recent_form||'—'}</strong></span>
+            </div>
+            <div class="p-score" style="color:${sc(p.performance_score||0)}">${p.performance_score||0}</div>
+          </div>`).join('')}
+      </div>`;
+    }).join('');
+
+    document.getElementById('result').style.display='block';
+    document.getElementById('result').scrollIntoView({behavior:'smooth'});
+  }
+
+  document.addEventListener('DOMContentLoaded', async()=>{
+    document.getElementById('bt-loading').style.display='flex';
+    // Wire league tabs
+    document.querySelectorAll('.bt-league').forEach(btn=>btn.addEventListener('click',async()=>{
+      document.querySelectorAll('.bt-league').forEach(b=>{b.classList.remove('btn-primary','active');b.classList.add('btn-outline');});
+      btn.classList.add('btn-primary','active'); btn.classList.remove('btn-outline');
+      await loadLeague(btn.dataset.league);
+    }));
+    await loadLeague('ipl');
+  });
+
+  async function loadLeague(league){
+    document.getElementById('bt-loading').style.display='flex';
+    const url=league==='ipl'?'http://localhost:3000/api/players?limit=200':'http://localhost:3000/api/wpl?limit=200';
+    try{
+      const j=await fetch(url).then(r=>r.json());
+      allPlayers=j.data||[];
+      document.getElementById('bt-loading').style.display='none';
+      const sel=document.getElementById('sel-team');
+      sel.innerHTML=`<option value="all">All Teams (Best of All ${allPlayers.length})</option>`;
+      const teams=[...new Set(allPlayers.map(p=>p.team).filter(Boolean))].sort();
+      teams.forEach(t=>{const o=document.createElement('option');o.value=o.textContent=t;sel.appendChild(o);});
+    } catch(e){ document.getElementById('bt-loading').innerHTML='<div class="alert alert-error">Cannot connect — run node server.js</div>'; }
+  }
+
+  document.getElementById('btn-build').onclick=buildSquad;
+  </script>
+</body>
+</html>

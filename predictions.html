@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML Predictions — IPL & WPL</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    .ml-banner{background:linear-gradient(135deg,#1e3a8a,#1a56db);color:#fff;padding:1.1rem 1.5rem;border-radius:10px;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+    .pred-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+    .pred-tab{padding:.45rem 1.1rem;border-radius:999px;border:1.5px solid var(--border);background:#fff;font-size:.86rem;font-weight:600;cursor:pointer;transition:all .15s;}
+    .pred-tab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+    .panel{display:none;}.panel.active{display:block;}
+    .pred-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;margin-bottom:.55rem;}
+    .pred-rank{width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex-shrink:0;}
+    .pred-info{flex:1;}
+    .pred-name{font-weight:700;color:var(--primary-dark);}
+    .pred-sub{font-size:.77rem;color:var(--text-muted);}
+    .ml-tag{font-size:.7rem;background:#eff6ff;color:#1d4ed8;padding:2px 6px;border-radius:4px;font-weight:700;}
+    .scores{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+    .cur-s{font-size:1.2rem;font-weight:900;}
+    .ml-s{font-size:.82rem;font-weight:700;}
+    .up{color:#059669;}.down{color:#dc2626;}.same{color:#d97706;}
+    .team-pred-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:1.1rem;margin-bottom:.6rem;display:flex;align-items:center;gap:1rem;}
+    .tlogo{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;color:#fff;flex-shrink:0;}
+    .prog-bar{height:8px;background:#f3f4f6;border-radius:999px;overflow:hidden;margin:4px 0;}
+    .prog-fill{height:100%;border-radius:999px;}
+    .insight-box{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #bfdbfe;border-radius:8px;padding:1.1rem;margin-bottom:.75rem;}
+    .insight-box h4{color:#1d4ed8;font-size:.92rem;margin-bottom:.35rem;}
+    .insight-box p{font-size:.83rem;color:#374151;margin:0;}
+  </style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+  <a href="index.html" class="nav-brand">🏏 <span>Sports Manager</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="teams.html">Teams</a></li><li><a href="player-history.html">Players</a></li>
+    <li><a href="best-team.html">Best XI</a></li><li><a href="live-match.html">Live Match</a></li>
+    <li><a href="auction.html">Auction</a></li><li><a href="predictions.html" class="active">Predictions</a></li>
+  </ul>
+</div></nav>
+
+<div class="page-header"><div class="container">
+  <h1>🔮 ML Predictions — IPL &amp; WPL</h1>
+  <p>RandomForest (R²=0.993) · Rising stars, declining form, team rankings for both leagues</p>
+</div></div>
+
+<div class="container">
+
+  <div class="ml-banner">
+    <div style="font-size:2rem;">🤖</div>
+    <div style="flex:1;">
+      <strong>Scikit-learn RandomForest &amp; GradientBoosting · Trained on 150 IPL + 90 WPL players</strong>
+      <div style="font-size:.8rem;opacity:.85;margin-top:.2rem;">Features: Runs · Bat Avg · Strike Rate · Wickets · Economy · Fitness · Form · Age · Injuries · Role</div>
+    </div>
+    <div id="ml-status" style="padding:.35rem .85rem;border-radius:999px;background:rgba(255,255,255,.18);font-size:.8rem;font-weight:700;white-space:nowrap;">Checking ML...</div>
+  </div>
+
+  <!-- League switch -->
+  <div style="display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+    <button class="btn btn-primary btn-sm pred-league active" data-league="ipl">🏏 IPL Predictions</button>
+    <button class="btn btn-outline btn-sm pred-league" data-league="wpl" style="border-color:#7c3aed;color:#7c3aed;">👩 WPL Predictions</button>
+  </div>
+
+  <div class="pred-tabs" id="pred-tabs">
+    <button class="pred-tab active" data-panel="rising">📈 Rising Stars</button>
+    <button class="pred-tab" data-panel="declining">📉 Risk Players</button>
+    <button class="pred-tab" data-panel="teams">🏆 Team Rankings</button>
+    <button class="pred-tab" data-panel="insights">💡 Key Insights</button>
+  </div>
+
+  <div id="pd-loading" class="spinner">Loading predictions...</div>
+
+  <div class="panel active" id="panel-rising">
+    <div class="alert alert-info" style="margin-bottom:1rem;">Players with high fitness &amp; form, low injuries — ML predicts growth next season</div>
+    <div id="rising-list"></div>
+  </div>
+  <div class="panel" id="panel-declining">
+    <div class="alert alert-warn" style="margin-bottom:1rem;">High injury count or form dropping — monitor carefully</div>
+    <div id="declining-list"></div>
+  </div>
+  <div class="panel" id="panel-teams">
+    <div class="alert alert-info" style="margin-bottom:1rem;">Team strength ranked by ML-predicted average score</div>
+    <div id="teams-list"></div>
+  </div>
+  <div class="panel" id="panel-insights">
+    <div id="insights-list"></div>
+  </div>
+
+</div>
+<footer class="footer"><strong>Sports Team Management System</strong> — ML-powered predictions</footer>
+
+<script>
+const ML='http://localhost:3000/api/ml';
+const TClr_IPL={'Chennai Super Kings':'#f59e0b','Mumbai Indians':'#0284c7','Royal Challengers Bangalore':'#ef4444','Kolkata Knight Riders':'#7c3aed','Gujarat Titans':'#0f766e','Sunrisers Hyderabad':'#f97316','Rajasthan Royals':'#ec4899','Delhi Capitals':'#3b82f6','Lucknow Super Giants':'#06b6d4','Punjab Kings':'#e11d48'};
+const TC_IPL={'Chennai Super Kings':'CSK','Mumbai Indians':'MI','Royal Challengers Bangalore':'RCB','Kolkata Knight Riders':'KKR','Gujarat Titans':'GT','Sunrisers Hyderabad':'SRH','Rajasthan Royals':'RR','Delhi Capitals':'DC','Lucknow Super Giants':'LSG','Punjab Kings':'PBKS'};
+const TClr_WPL={'Royal Challengers Bangalore Women':'#ef4444','Delhi Capitals Women':'#3b82f6','Mumbai Indians Women':'#0284c7','UP Warriorz':'#f97316','Gujarat Giants Women':'#059669'};
+const TC_WPL={'Royal Challengers Bangalore Women':'RCB-W','Delhi Capitals Women':'DC-W','Mumbai Indians Women':'MI-W','UP Warriorz':'UPW','Gujarat Giants Women':'GG-W'};
+
+let currentLeague='ipl';
+
+function sc(v){return v>=90?'#059669':v>=75?'#d97706':'#dc2626';}
+function arrow(d){return d>=2?`<span class="up">▲ +${d}</span>`:d<=-2?`<span class="down">▼ ${d}</span>`:`<span class="same">→ Stable</span>`;}
+
+function futureScore(p){
+  const s=p.performance_score||50,f=p.recent_form||70,fi=p.fitness_score||75,inj=p.injury_count||0,age=p.age||28;
+  const youth=age<24?3:age>34?-3:0;
+  return Math.round(Math.min(99,Math.max(40,s*.5+f*.4+fi*.1+youth-inj*2)));
+}
+
+function predCard(p,mlScore,rank){
+  const cur=p.performance_score||0,diff=Math.round(mlScore-cur);
+  return `<div class="pred-card">
+    <div class="pred-rank">${rank}</div>
+    <div class="pred-info">
+      <div class="pred-name">${p.name} <span class="ml-tag">ML</span></div>
+      <div class="pred-sub">${p.team||'—'} · ${p.role||'—'} · Age ${p.age||'—'} · Fitness: ${p.fitness_score||'—'} · Form: ${p.recent_form||'—'} · Injuries: ${p.injury_count||0}</div>
+    </div>
+    <div class="scores">
+      <div class="cur-s" style="color:${sc(mlScore)}">${mlScore}</div>
+      <div class="ml-s">DB: ${cur} ${arrow(diff)}</div>
+    </div>
+  </div>`;
+}
+
+async function loadPredictions(league){
+  currentLeague=league;
+  document.getElementById('pd-loading').style.display='flex';
+  ['rising-list','declining-list','teams-list','insights-list'].forEach(id=>document.getElementById(id).innerHTML='');
+
+  const url=league==='ipl'?'http://localhost:3000/api/players?limit=200':'http://localhost:3000/api/wpl?limit=200';
+  const TClr=league==='ipl'?TClr_IPL:TClr_WPL;
+  const TC=league==='ipl'?TC_IPL:TC_WPL;
+
+  const j=await fetch(url).then(r=>r.json()).catch(()=>({data:[]}));
+  const players=j.data||[];
+  document.getElementById('pd-loading').style.display='none';
+
+  // Try ML batch predict
+  let preds=[];
+  try{
+    const br=await fetch(`${ML}/predict-all`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(players)}).then(r=>r.json());
+    preds=br.predictions||[];
+  }catch{}
+
+  const enriched=players.map(p=>{
+    const pr=preds.find(x=>x.player_id===p.player_id);
+    const ml=pr?.ml_score??futureScore(p);
+    return{...p,_ml:ml,_price:pr?.ml_price??0};
+  });
+
+  // Rising
+  const rising=[...enriched].filter(p=>(p.injury_count||0)<=1&&(p.fitness_score||0)>=83)
+    .sort((a,b)=>(b._ml-b.performance_score)-(a._ml-a.performance_score)).slice(0,20);
+  document.getElementById('rising-list').innerHTML=rising.map((p,i)=>predCard(p,p._ml,i+1)).join('');
+
+  // Declining
+  const declining=[...enriched].filter(p=>(p.injury_count||0)>=1||(p._ml-(p.performance_score||70))<-2)
+    .sort((a,b)=>(a._ml-a.performance_score)-(b._ml-b.performance_score)).slice(0,20);
+  document.getElementById('declining-list').innerHTML=declining.map((p,i)=>predCard(p,p._ml,i+1)).join('');
+
+  // Teams
+  const teams=[...new Set(players.map(p=>p.team).filter(Boolean))];
+  const teamData=teams.map(t=>{
+    const sq=enriched.filter(p=>p.team===t);
+    const curAvg=Math.round(sq.reduce((s,p)=>s+(p.performance_score||0),0)/Math.max(1,sq.length));
+    const futAvg=Math.round(sq.reduce((s,p)=>s+p._ml,0)/Math.max(1,sq.length));
+    const top=[...sq].sort((a,b)=>b._ml-a._ml)[0];
+    return{t,curAvg,futAvg,top,count:sq.length};
+  }).sort((a,b)=>b.futAvg-a.futAvg);
+
+  document.getElementById('teams-list').innerHTML=teamData.map((td,i)=>{
+    const col=TClr[td.t]||'#374151', code=TC[td.t]||'???', pct=Math.min(100,td.futAvg);
+    const diff=td.futAvg-td.curAvg;
+    return `<div class="team-pred-card">
+      <div class="tlogo" style="background:${col}">${code}</div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${td.t}</strong>
+          <span style="font-size:.8rem;font-weight:700;color:${sc(td.futAvg)}">ML: ${td.futAvg} ${arrow(diff)}</span>
+        </div>
+        <div style="font-size:.77rem;color:var(--text-muted);margin:2px 0 5px;">Rank #${i+1} · ${td.count} players · Current avg: ${td.curAvg} · Top: <strong>${td.top?.name||'—'}</strong></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${col}"></div></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Insights
+  const topRiser=[...enriched].sort((a,b)=>(b._ml-b.performance_score)-(a._ml-a.performance_score))[0];
+  const bigDrop=[...enriched].sort((a,b)=>(a._ml-a.performance_score)-(b._ml-b.performance_score))[0];
+  const bestFit=[...players].sort((a,b)=>(b.fitness_score||0)-(a.fitness_score||0))[0];
+  const topRuns=[...players].sort((a,b)=>(b.runs||0)-(a.runs||0))[0];
+  const topWkts=[...players].sort((a,b)=>(b.wickets||0)-(a.wickets||0))[0];
+  const mostInj=[...players].sort((a,b)=>(b.injury_count||0)-(a.injury_count||0)).slice(0,3).map(p=>p.name).join(', ');
+  const best=teamData[0];
+
+  document.getElementById('insights-list').innerHTML=`
+    <div class="insight-box"><h4>🔥 ML Top Rising Star</h4><p><strong>${topRiser?.name}</strong> (${topRiser?.team}) — DB: ${topRiser?.performance_score} → ML: <strong>${topRiser?._ml}</strong>. High fitness (${topRiser?.fitness_score}) and low injuries (${topRiser?.injury_count||0}).</p></div>
+    <div class="insight-box" style="background:linear-gradient(135deg,#fff7ed,#fed7aa);border-color:#fdba74;"><h4 style="color:#c2410c;">⚠️ Risk Alert</h4><p><strong>${bigDrop?.name}</strong> (${bigDrop?.team}) — ML predicts drop from ${bigDrop?.performance_score} → ${bigDrop?._ml}. Injury count: ${bigDrop?.injury_count}.</p></div>
+    <div class="insight-box"><h4>💪 Peak Fitness</h4><p><strong>${bestFit?.name}</strong> (${bestFit?.team}) — Fitness score: <strong>${bestFit?.fitness_score}</strong>. ML rewards high fitness with better auction value.</p></div>
+    <div class="insight-box"><h4>🏆 Strongest Team (ML)</h4><p><strong>${best?.t}</strong> — ML avg: <strong>${best?.futAvg}</strong>. Best player: <strong>${best?.top?.name}</strong> (ML: ${best?.top?._ml}).</p></div>
+    <div class="insight-box"><h4>🏏 Top Run Scorer</h4><p><strong>${topRuns?.name}</strong> (${topRuns?.team}) — ${topRuns?.runs?.toLocaleString()} runs. Bat avg: ${topRuns?.batting_avg}. ML price: ₹${enriched.find(p=>p.player_id===topRuns?.player_id)?._price||'—'}Cr.</p></div>
+    <div class="insight-box"><h4>🎯 Top Wicket-Taker</h4><p><strong>${topWkts?.name}</strong> (${topWkts?.team}) — ${topWkts?.wickets} wickets. Economy: ${topWkts?.economy}.</p></div>
+    <div class="insight-box" style="background:linear-gradient(135deg,#fdf4ff,#e9d5ff);border-color:#d8b4fe;"><h4 style="color:#6d28d9;">⚡ Injury Watch</h4><p>High injury players: <strong>${mostInj}</strong>. Each injury penalises ML score by −2.5 points.</p></div>
+  `;
+}
+
+// Tab switching
+document.querySelectorAll('.pred-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.pred-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-'+tab.dataset.panel).classList.add('active');
+  });
+});
+
+// League switching
+document.querySelectorAll('.pred-league').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.pred-league').forEach(b=>{b.classList.remove('btn-primary','active');b.classList.add('btn-outline');});
+    btn.classList.add('btn-primary','active'); btn.classList.remove('btn-outline');
+    if(btn.dataset.league==='wpl'){btn.style.background='#7c3aed';btn.style.borderColor='#7c3aed';}
+    loadPredictions(btn.dataset.league);
+  });
+});
+
+document.addEventListener('DOMContentLoaded', async()=>{
+  try{
+    const h=await fetch(`${ML}/health`).then(r=>r.json());
+    document.getElementById('ml-status').textContent='🟢 ML Online';
+    document.getElementById('ml-status').style.background='rgba(16,185,129,.25)';
+  }catch{
+    document.getElementById('ml-status').textContent='🔴 ML Offline';
+    document.getElementById('ml-status').style.background='rgba(239,68,68,.25)';
+  }
+  loadPredictions('ipl');
+});
+</script>
+</body>
+</html>

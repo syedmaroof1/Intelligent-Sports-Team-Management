@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     AthletiX IPL AI — Searchable Player Career Record Database
+     File: frontend/player-history.html
+     Description: Searchable statistical table tracking IPL player career records,
+                  matches played, runs, wickets, strike rates, and centuries.
+     ========================================================================== -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Searchable Player Career Database — AthletiX IPL AI</title>
+  <meta name="description" content="Searchable database of IPL career records: Matches, runs scored, wickets taken, strike rates, economy rates, and centuries.">
+  
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/player-history.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📋</text></svg>">
+</head>
+<body>
+
+  <!-- Ambient Mesh Gradient Blobs -->
+  <div class="bg-mesh-container">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+  <div class="bg-grid-overlay"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Sticky Glass Navigation Header -->
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box">⚡</div>
+        <span>AthletiX<span class="text-gradient-primary"> IPL.AI</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="winners.html" class="nav-link">IPL Winners</a>
+        <a href="teams.html" class="nav-link">Franchises</a>
+        <a href="performance.html" class="nav-link">Performance</a>
+        <a href="player-history.html" class="nav-link active">Player History</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="about.html" class="nav-link">About ML</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Launch Predictor</a>
+      </div>
+
+      <div class="hamburger-btn" aria-label="Toggle Navigation Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer Overlay -->
+  <div class="mobile-menu-overlay">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="winners.html" class="nav-link">IPL Trophy History</a>
+    <a href="teams.html" class="nav-link">Franchises</a>
+    <a href="performance.html" class="nav-link">Performance Analytics</a>
+    <a href="player-history.html" class="nav-link active">Player Career History</a>
+    <a href="dashboard.html" class="nav-link">Live Match Dashboard</a>
+    <a href="about.html" class="nav-link">About ML Architecture</a>
+    <a href="features.html" class="nav-link">Features & Capabilities</a>
+    <a href="projects.html" class="nav-link">Case Studies & Models</a>
+    <a href="pricing.html" class="nav-link">Franchise Plans</a>
+    <a href="contact.html" class="nav-link">Support & Inquiries</a>
+  </div>
+
+  <main class="container page-wrapper">
+    <!-- Section Header Title -->
+    <div class="section-header">
+      <div class="badge badge-indigo">📋 Comprehensive Career Telemetry</div>
+      <h1 class="page-title">IPL Player Career Database</h1>
+      <p class="page-subtitle">Search and filter historical IPL player career statistics from 2008 to 2024.</p>
+    </div>
+
+    <!-- Search Input Control Box -->
+    <div class="glass-card search-control-card margin-bottom-lg">
+      <div class="form-group">
+        <label for="player-search-input">Search Player or Franchise</label>
+        <input type="text" id="player-search-input" class="form-input" placeholder="Type player name (e.g. Virat Kohli, Bumrah, Dhoni) or team code (CSK, MI, RCB)...">
+      </div>
+    </div>
+
+    <!-- Career Stats Table Card -->
+    <div class="glass-card table-card">
+      <div class="table-responsive">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Player Name</th>
+              <th>Primary Franchise</th>
+              <th>Role</th>
+              <th>Matches</th>
+              <th>Total Runs</th>
+              <th>Strike Rate</th>
+              <th>Wickets</th>
+              <th>Economy</th>
+            </tr>
+          </thead>
+          <tbody id="player-history-tbody">
+            <!-- Row 1: Virat Kohli -->
+            <tr>
+              <td><strong class="text-gradient-primary">Virat Kohli</strong></td>
+              <td><span class="badge rcb-badge">RCB</span></td>
+              <td>Batter</td>
+              <td>252</td>
+              <td>8,004</td>
+              <td>131.97</td>
+              <td>4</td>
+              <td>8.79</td>
+            </tr>
+            <!-- Row 2: Jasprit Bumrah -->
+            <tr>
+              <td><strong class="text-gradient-cyan">Jasprit Bumrah</strong></td>
+              <td><span class="badge mi-badge">MI</span></td>
+              <td>Bowler</td>
+              <td>133</td>
+              <td>67</td>
+              <td>98.50</td>
+              <td>165</td>
+              <td>7.30</td>
+            </tr>
+            <!-- Row 3: MS Dhoni -->
+            <tr>
+              <td><strong class="text-gradient-amber">MS Dhoni</strong></td>
+              <td><span class="badge csk-badge">CSK</span></td>
+              <td>Wicketkeeper / Batter</td>
+              <td>264</td>
+              <td>5,243</td>
+              <td>137.53</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <!-- Row 4: Sunil Narine -->
+            <tr>
+              <td><strong class="text-gradient-emerald">Sunil Narine</strong></td>
+              <td><span class="badge kkr-badge">KKR</span></td>
+              <td>All-Rounder</td>
+              <td>177</td>
+              <td>1,534</td>
+              <td>165.70</td>
+              <td>180</td>
+              <td>6.73</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>© 2026 AthletiX IPL AI. All Rights Reserved. 100% Dedicated IPL T20 Machine Learning Analytics.</p>
+    </div>
+  </footer>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/particles.js"></script>
+</body>
+</html>

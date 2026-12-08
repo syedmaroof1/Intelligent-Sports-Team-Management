@@ -1,0 +1,91 @@
+Player_ID,Player_Name,Team,Role,Nationality,Age,WPL_Seasons,Matches,Innings_Bat,Runs,Batting_Avg,Strike_Rate,Fifties,Hundreds,Fours,Sixes,Highest_Score,Innings_Bowl,Wickets,Bowling_Avg,Economy,Best_Bowling,Catches,Fitness_Score,Recent_Form,Injury_Count,Performance_Score
+W001,Smriti Mandhana,Royal Challengers Bangalore Women,Batsman,Indian,27,2,22,22,712,35.6,138.5,6,1,98,32,114,0,0,0.0,0.0,0/0,12,94,95,0,95
+W002,Ellyse Perry,Royal Challengers Bangalore Women,All-Rounder,Foreign,34,2,20,18,445,28.5,118.4,3,0,54,8,89,18,16,22.4,7.1,4/15,10,88,86,1,88
+W003,Richa Ghosh,Royal Challengers Bangalore Women,Wicketkeeper-Batsman,Indian,21,2,22,20,398,24.8,142.6,2,0,44,18,76,0,0,0.0,0.0,0/0,24,91,89,0,89
+W004,Sophie Devine,Royal Challengers Bangalore Women,Batsman,Foreign,35,2,18,18,524,32.75,134.9,4,0,66,14,98,0,0,0.0,0.0,0/0,8,85,84,1,85
+W005,Renuka Singh Thakur,Royal Challengers Bangalore Women,Bowler,Indian,28,2,22,0,0,0.0,0.0,0,0,0,0,0,22,28,18.6,6.8,4/18,6,89,91,0,90
+W006,Sabbhineni Meghana,Royal Challengers Bangalore Women,Batsman,Indian,26,2,19,19,342,22.8,126.6,2,0,42,8,74,0,0,0.0,0.0,0/0,8,86,84,1,84
+W007,Heather Knight,Royal Challengers Bangalore Women,All-Rounder,Foreign,34,2,16,15,298,22.9,114.2,1,0,36,6,67,14,10,28.4,7.6,3/18,8,82,80,2,80
+W008,Megan Schutt,Royal Challengers Bangalore Women,Bowler,Foreign,32,2,18,0,0,0.0,0.0,0,0,0,0,0,18,20,21.4,7.2,3/14,4,84,82,1,82
+W009,Kate Cross,Royal Challengers Bangalore Women,Bowler,Foreign,33,2,14,0,0,0.0,0.0,0,0,0,0,0,14,15,24.6,7.8,3/16,3,80,78,2,78
+W010,Danni Wyatt,Royal Challengers Bangalore Women,Batsman,Foreign,33,2,16,16,286,21.9,132.4,1,0,34,10,68,0,0,0.0,0.0,0/0,6,83,82,1,82
+W011,Shafali Verma,Delhi Capitals Women,Batsman,Indian,20,2,22,22,648,32.4,152.8,4,1,86,38,114,0,0,0.0,0.0,0/0,8,93,96,0,94
+W012,Jemimah Rodrigues,Delhi Capitals Women,Batsman,Indian,24,2,21,20,512,28.4,136.5,3,0,62,16,88,0,0,0.0,0.0,0/0,10,90,91,0,91
+W013,Alice Capsey,Delhi Capitals Women,All-Rounder,Foreign,21,2,20,18,384,24.0,138.2,2,0,46,14,78,16,12,24.8,7.4,3/12,8,88,90,0,89
+W014,Marizanne Kapp,Delhi Capitals Women,All-Rounder,Foreign,34,2,20,16,312,22.3,128.6,1,0,38,8,68,18,18,20.6,7.0,4/14,10,86,85,1,86
+W015,Radha Yadav,Delhi Capitals Women,Bowler,Indian,27,2,22,0,0,0.0,0.0,0,0,0,0,0,22,24,19.4,6.6,4/20,8,88,89,0,89
+W016,Alyssa Healy,Delhi Capitals Women,Wicketkeeper-Batsman,Foreign,34,2,18,18,412,25.75,144.6,3,0,52,16,84,0,0,0.0,0.0,0/0,22,86,84,1,85
+W017,Shikha Pandey,Delhi Capitals Women,Bowler,Indian,34,2,16,0,0,0.0,0.0,0,0,0,0,0,16,16,25.6,8.2,3/18,4,80,78,2,78
+W018,Poonam Yadav,Delhi Capitals Women,Bowler,Indian,33,2,18,2,8,4.0,80.0,0,0,1,0,8,18,18,22.8,7.4,4/22,6,80,80,2,80
+W019,Taniyaa Bhatia,Delhi Capitals Women,Wicketkeeper-Batsman,Indian,26,2,16,15,248,18.9,122.4,1,0,28,6,52,0,0,0.0,0.0,0/0,16,83,82,1,82
+W020,Laura Wolvaardt,Delhi Capitals Women,Batsman,Foreign,25,2,16,16,384,28.0,130.4,2,0,44,8,82,0,0,0.0,0.0,0/0,6,84,86,0,85
+W021,Harmanpreet Kaur,Mumbai Indians Women,Batsman,Indian,35,2,21,21,586,32.5,142.4,4,1,72,24,103,4,2,38.5,8.8,1/12,10,89,88,1,89
+W022,Nat Sciver-Brunt,Mumbai Indians Women,All-Rounder,Foreign,32,2,20,18,468,29.25,136.8,3,0,56,14,92,16,14,24.2,7.6,3/16,10,88,87,1,88
+W023,Hayley Matthews,Mumbai Indians Women,All-Rounder,Foreign,26,2,22,20,512,28.4,148.2,3,0,62,22,96,20,22,19.6,7.0,4/12,12,91,92,0,92
+W024,Yastika Bhatia,Mumbai Indians Women,Wicketkeeper-Batsman,Indian,24,2,21,20,448,25.6,134.5,3,0,54,12,86,0,0,0.0,0.0,0/0,22,89,90,0,89
+W025,Amelia Kerr,Mumbai Indians Women,All-Rounder,Foreign,24,2,20,16,324,24.9,132.4,2,0,38,10,74,18,22,18.4,6.8,5/14,8,90,91,0,91
+W026,Isabelle Wong,Mumbai Indians Women,Bowler,Foreign,24,2,16,2,12,6.0,80.0,0,0,1,0,12,16,16,24.6,8.2,3/16,4,82,82,1,82
+W027,Pooja Vastrakar,Mumbai Indians Women,All-Rounder,Indian,24,2,18,14,218,18.1,128.6,1,0,24,6,52,16,14,24.4,8.0,3/18,6,84,84,1,84
+W028,Chloe Tryon,Mumbai Indians Women,Batsman,Foreign,30,2,16,14,286,22.0,154.6,1,0,32,18,68,8,6,32.4,9.6,2/18,6,83,84,0,83
+W029,Dhara Gujjar,Mumbai Indians Women,Bowler,Indian,27,2,16,0,0,0.0,0.0,0,0,0,0,0,16,14,26.8,8.4,3/20,4,80,80,1,80
+W030,Saika Ishaque,Mumbai Indians Women,Bowler,Indian,25,2,18,0,0,0.0,0.0,0,0,0,0,0,18,20,21.6,7.0,4/16,6,84,86,0,84
+W031,Deepti Sharma,UP Warriorz,All-Rounder,Indian,27,2,22,20,448,25.6,122.6,3,0,52,8,88,20,24,18.6,6.4,5/12,12,90,91,0,91
+W032,Grace Harris,UP Warriorz,Batsman,Foreign,30,2,20,18,412,25.75,148.6,2,0,48,18,86,8,6,32.4,9.4,2/14,8,86,86,0,86
+W033,Sophie Ecclestone,UP Warriorz,Bowler,Foreign,25,2,20,2,8,4.0,72.0,0,0,1,0,8,20,26,16.4,5.8,5/9,8,88,90,0,89
+W034,Tahlia McGrath,UP Warriorz,All-Rounder,Foreign,29,2,18,16,312,22.3,128.6,1,0,36,8,68,14,12,24.8,7.8,3/14,6,84,84,1,84
+W035,Kiran Navgire,UP Warriorz,Batsman,Indian,28,2,19,18,386,24.1,152.4,2,0,44,18,86,0,0,0.0,0.0,0/0,8,86,88,0,86
+W036,Anjali Sarvani,UP Warriorz,Bowler,Indian,24,2,18,0,0,0.0,0.0,0,0,0,0,0,18,18,22.6,7.4,3/16,4,82,82,1,82
+W037,Chamari Athapaththu,UP Warriorz,Batsman,Foreign,34,2,16,16,374,26.7,138.4,2,0,44,12,86,8,4,42.4,9.6,1/14,6,84,82,2,82
+W038,Gouher Sultana,UP Warriorz,Bowler,Indian,36,2,14,0,0,0.0,0.0,0,0,0,0,0,14,13,24.8,8.0,3/18,2,78,76,2,76
+W039,Sune Luus,UP Warriorz,All-Rounder,Foreign,30,2,16,14,268,19.9,122.4,1,0,30,6,58,12,10,26.4,8.2,3/16,4,80,80,1,80
+W040,Rajeshwari Gayakwad,UP Warriorz,Bowler,Indian,32,2,18,0,0,0.0,0.0,0,0,0,0,0,18,16,24.0,7.6,3/22,4,80,80,2,80
+W041,Beth Mooney,Gujarat Giants Women,Wicketkeeper-Batsman,Foreign,30,2,22,22,648,33.5,138.6,5,1,82,16,116,0,0,0.0,0.0,0/0,24,91,92,0,92
+W042,Ashleigh Gardner,Gujarat Giants Women,All-Rounder,Foreign,27,2,20,18,422,26.4,142.4,2,0,52,16,86,16,16,22.4,7.2,4/16,8,89,88,0,89
+W043,Dayalan Hemalatha,Gujarat Giants Women,All-Rounder,Indian,28,2,21,19,398,24.8,132.4,2,0,46,8,82,14,10,28.4,8.2,3/14,8,86,86,1,86
+W044,Kim Garth,Gujarat Giants Women,All-Rounder,Foreign,30,2,16,12,218,19.8,122.6,1,0,24,4,52,14,14,22.8,7.4,3/12,6,82,82,1,82
+W045,Tanuja Kanwar,Gujarat Giants Women,Bowler,Indian,24,2,18,0,0,0.0,0.0,0,0,0,0,0,18,18,22.4,7.2,3/16,4,82,84,0,83
+W046,Harleen Deol,Gujarat Giants Women,Batsman,Indian,27,2,19,18,342,21.9,128.4,2,0,38,6,72,0,0,0.0,0.0,0/0,8,84,84,1,83
+W047,Lea Tahuhu,Gujarat Giants Women,Bowler,Foreign,34,2,14,0,0,0.0,0.0,0,0,0,0,0,14,14,22.8,7.6,3/14,2,78,76,2,76
+W048,Katerina Klokotova,Gujarat Giants Women,Batsman,Foreign,28,2,12,12,224,20.4,126.4,1,0,24,4,58,0,0,0.0,0.0,0/0,4,78,78,1,78
+W049,Meghna Singh,Gujarat Giants Women,Bowler,Indian,25,2,16,0,0,0.0,0.0,0,0,0,0,0,16,14,24.6,8.0,3/18,2,80,80,1,80
+W050,Priya Punia,Gujarat Giants Women,Batsman,Indian,29,2,14,13,246,20.5,120.4,1,0,28,4,58,0,0,0.0,0.0,0/0,4,78,78,2,77
+W051,Smriti Mandhana,Mumbai Indians Women,Batsman,Indian,27,2,4,4,114,38.0,142.5,1,0,14,4,88,0,0,0.0,0.0,0/0,2,94,95,0,94
+W052,Alyssa Healy,Royal Challengers Bangalore Women,Wicketkeeper-Batsman,Foreign,34,1,6,6,142,27.5,138.4,1,0,18,4,72,0,0,0.0,0.0,0/0,8,86,84,1,85
+W053,Meg Lanning,Mumbai Indians Women,Batsman,Foreign,32,2,18,18,524,32.75,134.8,4,0,64,10,98,0,0,0.0,0.0,0/0,8,88,86,1,88
+W054,Deandra Dottin,Mumbai Indians Women,All-Rounder,Foreign,34,2,16,14,298,24.8,152.6,1,0,36,16,76,10,8,28.4,9.0,2/14,6,82,82,2,82
+W055,Shabnim Ismail,Mumbai Indians Women,Bowler,Foreign,34,2,18,0,0,0.0,0.0,0,0,0,0,0,18,22,19.4,6.8,4/16,4,82,82,2,82
+W056,Nida Dar,UP Warriorz,All-Rounder,Foreign,36,2,16,12,218,19.8,114.6,1,0,24,4,52,12,10,26.4,8.0,3/16,4,78,78,2,78
+W057,Faye Tunnicliffe,UP Warriorz,Bowler,Foreign,28,2,12,0,0,0.0,0.0,0,0,0,0,0,12,12,24.6,8.2,2/14,2,76,76,1,76
+W058,Poonam Khemnar,Gujarat Giants Women,Wicketkeeper-Batsman,Indian,28,2,14,13,224,19.5,118.6,1,0,24,4,52,0,0,0.0,0.0,0/0,14,80,80,1,79
+W059,Sneh Rana,Delhi Capitals Women,All-Rounder,Indian,30,2,18,14,248,19.1,118.4,1,0,28,4,56,16,14,24.6,7.8,3/16,6,82,82,1,82
+W060,Tara Norris,Delhi Capitals Women,Bowler,Foreign,30,2,14,0,0,0.0,0.0,0,0,0,0,0,14,14,22.8,7.6,3/16,2,78,78,1,78
+W061,Athapaththu Chamari,Royal Challengers Bangalore Women,Batsman,Foreign,34,1,8,8,224,32.0,148.6,2,0,28,10,88,4,2,36.0,9.0,1/12,4,84,84,2,83
+W062,Georgia Wareham,Melbourne Renegades,Bowler,Foreign,25,1,8,2,18,9.0,90.0,0,0,2,0,14,8,10,20.4,7.0,3/12,2,80,80,0,80
+W063,Annabel Sutherland,Gujarat Giants Women,All-Rounder,Foreign,23,2,16,12,248,22.5,136.4,1,0,28,8,64,12,12,22.4,7.4,3/14,4,84,86,0,85
+W064,Hannah Darlington,UP Warriorz,Bowler,Foreign,24,2,14,0,0,0.0,0.0,0,0,0,0,0,14,14,22.8,7.6,2/14,2,80,80,0,80
+W065,Yui Tsukiyama,Royal Challengers Bangalore Women,Bowler,Foreign,24,1,6,0,0,0.0,0.0,0,0,0,0,0,6,6,22.0,7.4,2/12,0,76,76,0,76
+W066,Priya Mishra,UP Warriorz,Bowler,Indian,22,2,16,0,0,0.0,0.0,0,0,0,0,0,16,14,24.4,7.8,3/18,2,80,82,0,81
+W067,Mithali Raj,UP Warriorz,Batsman,Indian,41,1,10,10,268,30.9,108.4,2,0,28,4,68,0,0,0.0,0.0,0/0,4,74,72,2,72
+W068,Jhulan Goswami,Mumbai Indians Women,Bowler,Indian,41,1,8,0,0,0.0,0.0,0,0,0,0,0,8,8,24.6,8.2,2/18,0,70,68,3,68
+W069,Veda Krishnamurthy,Gujarat Giants Women,Batsman,Indian,32,2,14,12,218,19.8,124.6,1,0,24,6,58,0,0,0.0,0.0,0/0,4,78,78,2,77
+W070,Poonam Raut,Mumbai Indians Women,Batsman,Indian,35,2,12,12,218,19.8,112.4,1,0,22,2,58,0,0,0.0,0.0,0/0,4,74,72,2,72
+W071,Trisha Chetty,Delhi Capitals Women,Wicketkeeper-Batsman,Foreign,36,1,8,8,148,19.5,114.6,0,0,16,2,42,0,0,0.0,0.0,0/0,8,72,70,2,70
+W072,Sasha Moloney,Gujarat Giants Women,All-Rounder,Foreign,26,2,14,10,198,22.0,132.4,1,0,22,8,58,10,8,26.4,8.6,2/14,2,80,80,1,80
+W073,Nigar Sultana,UP Warriorz,Wicketkeeper-Batsman,Foreign,27,2,14,13,224,19.5,118.6,1,0,24,4,52,0,0,0.0,0.0,0/0,16,80,80,1,79
+W074,Alana King,Royal Challengers Bangalore Women,Bowler,Foreign,29,2,16,0,0,0.0,0.0,0,0,0,0,0,16,16,22.4,7.2,3/14,4,82,82,1,82
+W075,Georgia Adams,Delhi Capitals Women,Batsman,Foreign,30,2,14,13,246,20.5,120.4,1,0,24,4,58,0,0,0.0,0.0,0/0,4,78,78,1,78
+W076,Shabnim Ismail,Delhi Capitals Women,Bowler,Foreign,34,1,6,0,0,0.0,0.0,0,0,0,0,0,6,8,19.0,6.6,3/14,2,82,82,1,82
+W077,Ashleigh Gardner,UP Warriorz,All-Rounder,Foreign,27,1,6,5,98,24.5,138.4,0,0,12,4,52,4,4,24.0,7.6,2/12,2,89,88,0,88
+W078,Lauren Winfield-Hill,Gujarat Giants Women,Batsman,Foreign,33,2,12,11,198,19.8,120.4,1,0,22,4,56,0,0,0.0,0.0,0/0,4,76,74,2,74
+W079,Claire Nicholas,UP Warriorz,Bowler,Foreign,26,1,10,0,0,0.0,0.0,0,0,0,0,0,10,10,22.0,7.4,2/14,0,78,78,0,78
+W080,Shweta Sehrawat,Royal Challengers Bangalore Women,Batsman,Indian,20,2,16,15,312,22.3,142.4,2,0,36,12,74,0,0,0.0,0.0,0/0,4,86,88,0,87
+W081,Mansi Joshi,Mumbai Indians Women,Bowler,Indian,30,2,16,0,0,0.0,0.0,0,0,0,0,0,16,14,24.6,8.0,3/16,4,80,80,1,80
+W082,Minnu Mani,Royal Challengers Bangalore Women,Bowler,Indian,24,2,14,2,12,6.0,86.0,0,0,1,0,12,14,14,22.8,7.4,3/14,2,80,82,0,81
+W083,Taniya Bhatia,Royal Challengers Bangalore Women,Wicketkeeper-Batsman,Indian,27,1,6,5,98,22.0,122.4,0,0,10,2,46,0,0,0.0,0.0,0/0,6,80,80,1,80
+W084,Chinelle Henry,UP Warriorz,All-Rounder,Foreign,32,2,14,10,188,19.8,138.4,0,0,22,10,56,10,8,26.4,9.2,2/14,2,78,78,2,77
+W085,Deepti Sharma,Royal Challengers Bangalore Women,All-Rounder,Indian,27,1,6,5,98,24.5,118.4,0,0,10,2,46,6,6,22.0,7.2,2/14,2,88,88,0,88
+W086,Ayabonga Khaka,Gujarat Giants Women,Bowler,Foreign,32,2,14,0,0,0.0,0.0,0,0,0,0,0,14,13,24.8,8.2,3/16,2,76,74,2,74
+W087,Rishabha Nair,Gujarat Giants Women,Batsman,Indian,22,2,12,11,198,19.8,124.6,0,0,20,4,54,0,0,0.0,0.0,0/0,2,78,80,0,79
+W088,Sajeevan Sajana,Mumbai Indians Women,Batsman,Indian,22,2,14,13,234,19.5,132.4,1,0,26,8,62,0,0,0.0,0.0,0/0,4,80,82,0,81
+W089,Jasy Sansoni,Delhi Capitals Women,All-Rounder,Foreign,25,2,12,9,164,19.3,124.6,0,0,18,4,52,8,6,26.4,8.4,2/14,2,76,76,1,76
+W090,Falak Naz,UP Warriorz,Bowler,Foreign,24,2,12,0,0,0.0,0.0,0,0,0,0,0,12,11,24.8,8.0,2/14,2,76,76,1,76
